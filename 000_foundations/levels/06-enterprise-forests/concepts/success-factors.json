@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l06-success-factors",
+  "description": "Level 06 concept: success-factors.",
+  "body": {
+    "success-factors": "<success-factors>Success factors with metric + consciousness requirement, as listed in source.</success-factors>",
+    "concept": "<concept>success-factors (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/06_enterprise_forests.md",
+    "source_filename": "06_enterprise_forests.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/06_enterprise_forests.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

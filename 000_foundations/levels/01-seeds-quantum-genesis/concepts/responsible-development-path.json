@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l01-responsible-development-path",
+  "description": "Level 01 concept: responsible development path.",
+  "body": {
+    "responsible-development-path": "<responsible-development-path>Research-validation 2-3y / market-validation 3-5y / ecosystem-development 5-10y. Realistic expectations in source: modest improvements (10-50%) rather than revolutionary gains (10,000x).</responsible-development-path>",
+    "phase": "<phase name=\"research-validation\" timeline=\"2-3y\">Empirical validation before claims.</phase><phase name=\"market-validation\" timeline=\"3-5y\">Adoption testing.</phase><phase name=\"ecosystem-development\" timeline=\"5-10y\">Scale only if prior phases succeed.</phase>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"hypothetical\">Short-term $1-10M efficiency gains for early adopters; medium-term $100M-1B market value if adoption succeeds; long-term $10-100B potential at global scale — source caveats: require successful execution and market acceptance</claim></etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/01_seeds_quantum_genesis.md",
+    "source_filename": "01_seeds_quantum_genesis.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/01_seeds_quantum_genesis.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

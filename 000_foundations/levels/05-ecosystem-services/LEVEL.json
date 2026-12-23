@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-05-ecosystem-services",
+  "description": "Quantum Rainforest level 05 — Ecosystem services: Web3 service orchestration across DeFi, Anoma and Plume. Converted from 000_foundations/05_ecosystem_services.md, kept untouched.",
+  "body": {
+    "module-metadata": "<module-metadata><title>Ecosystem Services — Service Consciousness</title><version>3.0-ecosystem-services (anthropic:version)</version><classification>Speculative framework material (source carries a DOCUMENTATION STATUS section; see legal-disclaimer)</classification><research-status>Unvalidated</research-status><module-dependencies>Levels 01-04; service topology: 3-ecosystem DeFi / Anoma / Plume; symbiosis level: enterprise-production (source metadata claim)</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source labels carried in substance: consciousness language metaphorical; ETD hours unmeasured and underived (W4 R-12); production/enterprise claims are source claims, not validation.</legal-disclaimer>",
+    "level": "<level ordinal=\"5\" forest-stage=\"ecosystem-services\" consciousness-band=\"gamma-delta\">Source metadata: gamma-delta-service-synthesis; elevation gamma to delta. CLAUDE.md mapping (W2 s4): 05-06 to gamma-delta.</level>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-12\">$50M — 333,333 hours/year x $150 (root attribute etd-generation=\"$50000000\"), split $16.7M / $16.7M / $16.6M across DeFi / Anoma / Plume; split sums to the total; hours unmeasured and underived</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/executive-summary.json\">Executive summary</concept><concept file=\"concepts/service-defi-liquidity.json\">Service: DeFi resource allocation</concept><concept file=\"concepts/service-anoma-privacy-coordination.json\">Service: Anoma privacy coordination</concept><concept file=\"concepts/service-plume-rwa-tokenization.json\">Service: Plume RWA tokenization</concept><concept file=\"concepts/etd-split.json\">ETD split</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>Source has NO module-completion block: it closes with an anthropic:conclusion (delta) and a deployment call-to-action. Absence recorded, not back-filled.</completion-status></module-completion>",
+    "next-module": "<next-module>06_enterprise_forests (sequence position; source conclusion points to cross-ecosystem / planetary-scale coordination)</next-module>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/05_ecosystem_services.md",
+    "source_filename": "05_ecosystem_services.md",
+    "canonical_name": "05-ecosystem-services",
+    "name_matches_content": true,
+    "tail_read": "complete",
+    "discrepancies": [
+      "No module-completion block in source — closes with anthropic:conclusion; recorded as absence",
+      "Root element <ecosystem-services is not closed with > before <anthropic:metadata> follows (banner-inside-root breakage, same family as levels 02/03/06/07) — recorded, source untouched",
+      "In-text daily figure $137.2K daily ($50.1M annually) differs slightly from the $50M headline — carried in etd-split concept, not harmonised"
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/05_ecosystem_services.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

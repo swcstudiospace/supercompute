@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l04-research-validation",
+  "description": "Level 04 concept: research-validation (converted from Markdown headings).",
+  "body": {
+    "research-validation": "<research-validation>Empirical/statistical research validation framework (source s7): ResearchValidationFramework + StatisticalSignificanceTest in Python (see implementation.json). NOTE the tension recorded in LEVEL.json provenance: source also labels itself UNVALIDATED.</research-validation>",
+    "concept": "<concept>research-validation (P9 concept slot; heading-derived)</concept>",
+    "benefits": "<benefits>Source-claimed only.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/04_mature_trees_canopy_intelligence.md",
+    "source_filename": "04_mature_trees_canopy_intelligence.md",
+    "converted_from_headings": true
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/04_mature_trees_canopy_intelligence.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

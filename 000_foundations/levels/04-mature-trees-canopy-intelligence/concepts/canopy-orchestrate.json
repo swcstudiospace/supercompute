@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l04-canopy-orchestrate",
+  "description": "Level 04 concept: the canopy.orchestrate P1 protocol.",
+  "body": {
+    "canopy.orchestrate": "<canopy.orchestrate>The set's clearest P1 instance, quoted from source s1: /canopy.orchestrate{ intent=\"Execute enterprise-scale collective intelligence\", process=[ /analyze, /plan, /execute, /synthesize, /adapt ] }.</canopy.orchestrate>",
+    "protocol": "<protocol id=\"canopy.orchestrate\"><intent>Execute enterprise-scale collective intelligence</intent></protocol>",
+    "intent": "<intent>Enterprise-scale collective intelligence orchestration.</intent>",
+    "input": "<input>Enterprise problem + branch specialisations.</input>",
+    "process": "<process><step action=\"analyze\">Deep multi-domain investigation</step><step action=\"plan\">Strategic coordination and resource allocation</step><step action=\"execute\">Parallel branch processing</step><step action=\"synthesize\">Collective knowledge integration</step><step action=\"adapt\">Continuous learning and optimization</step></process>",
+    "output": "<output>Collective solution with field-dynamics adaptation.</output>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/04_mature_trees_canopy_intelligence.md",
+    "source_filename": "04_mature_trees_canopy_intelligence.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/04_mature_trees_canopy_intelligence.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

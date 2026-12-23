@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l01-implementation-architecture",
+  "description": "Level 01 concept: implementation architecture and Julia code.",
+  "body": {
+    "implementation-architecture": "<implementation-architecture consciousness=\"gamma\">Julia core (Dagger.jl, MLJ.jl, JuMP.jl); Web3 layer (Polygon, Polyhedra ZK, ChainGPT, OORT, Aethir, WeaveVM, Oasis, IoTeX); QuantumSeeds.jl package sketch.</implementation-architecture>",
+    "code-example": "<code-example language=\"julia\">module QuantumSeedProcessing — THEORETICAL IMPLEMENTATION, REQUIRES EXTENSIVE DEVELOPMENT (source note). germinate_seed(seed): distributes on Polygon/OORT/Aethir, selects via ChainGPT, anchors via Polyhedra proof + WeaveVM storage, adapts via IoTeX. [Abridged summary; full source code remains in the source record.]</code-example>",
+    "julia-implementation": "<julia-implementation consciousness=\"gamma\">Source Julia blocks carried in substance above; the source file is the verbatim record.</julia-implementation>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/01_seeds_quantum_genesis.md",
+    "source_filename": "01_seeds_quantum_genesis.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/01_seeds_quantum_genesis.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

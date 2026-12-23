@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l03-consciousness-premium",
+  "description": "Level 03 concept: consciousness-premium.",
+  "body": {
+    "consciousness-premium": "<consciousness-premium>Per-level consciousness premium multiplier record: source states e.g. ETD $12,875/day with consciousness premium — multiplier claims unvalidated.</consciousness-premium>",
+    "concept": "<concept>consciousness-premium (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/03_saplings_growth_trajectories.md",
+    "source_filename": "03_saplings_growth_trajectories.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/03_saplings_growth_trajectories.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

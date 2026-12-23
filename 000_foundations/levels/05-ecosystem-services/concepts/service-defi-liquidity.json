@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l05-service-defi-liquidity",
+  "description": "Level 05 service: DeFi resource allocation (Uniswap / Aave / Compound; Curve Finance stablecoin liquidity for ETD backing).",
+  "body": {
+    "service": "<service>DeFi resource allocation (Uniswap / Aave / Compound; Curve Finance stablecoin liquidity for ETD backing). Source annual ETD generation: 111,111 hours/year x $150 = $16.7M (source figures; provenance-label aspirational-unbased, record R-12).</service>",
+    "etd-split": "<etd-split>$16.7M of the $50M total (R-12).</etd-split>",
+    "concept": "<concept>One ecosystem service with its ETD split (P9).</concept>",
+    "implementation": "<implementation>Source supplies Python/TypeScript-shaped orchestration sketches (EcosystemServiceClient.orchestrateService in TS); carried as code-example in etd-split concept. No execution evidence in source.</implementation>",
+    "benefits": "<benefits>Source-claimed only.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/05_ecosystem_services.md",
+    "source_filename": "05_ecosystem_services.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/05_ecosystem_services.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}
