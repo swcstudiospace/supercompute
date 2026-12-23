@@ -97,8 +97,8 @@ pub fn native_statistical_analysis(data: &[f64]) -> RAnalysisResult {
     summary.insert("mean".into(), mean);
     summary.insert("median".into(), crate::etd_validator::median(data));
     summary.insert("std".into(), sd);
-    summary.insert("min".into(), data.iter().copied().fold(f64::INFINITY, f64::min));
-    summary.insert("max".into(), data.iter().copied().fold(f64::NEG_INFINITY, f64::max));
+    summary.insert("min".into(), if data.is_empty() { 0.0 } else { data.iter().copied().fold(f64::INFINITY, f64::min) });
+    summary.insert("max".into(), if data.is_empty() { 0.0 } else { data.iter().copied().fold(f64::NEG_INFINITY, f64::max) });
     summary.insert("count".into(), data.len() as f64);
     let t_stat = if sd > 0.0 && !data.is_empty() { mean / (sd / (data.len() as f64).sqrt()) } else { 0.0 };
     summary.insert("t_statistic_vs_zero".into(), t_stat);

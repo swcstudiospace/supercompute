@@ -32,12 +32,14 @@ fn c_add(a: Cplx, b: Cplx) -> Cplx { (a.0 + b.0, a.1 + b.1) }
 fn c_mul(a: Cplx, b: Cplx) -> Cplx { (a.0 * b.0 - a.1 * b.1, a.0 * b.1 + a.1 * b.0) }
 fn c_conj(a: Cplx) -> Cplx { (a.0, -a.1) }
 
-/// Matrix multiply for the (re, im) matrix form; dimension mismatch yields
-/// an empty matrix rather than a panic (the Julia code indexed defensively
-/// in several places; callers here always pass square matrices).
+/// Matrix multiply for the (re, im) matrix form; dimension mismatch or
+/// ragged input yields an empty matrix rather than a panic (the Julia
+/// code indexed defensively in several places; callers here always pass
+/// square matrices).
 pub fn mat_mul(a: &CMatrix, b: &CMatrix) -> CMatrix {
     if a.is_empty() || b.is_empty() { return Vec::new(); }
     let (n, k, m) = (a.len(), b.len(), b[0].len());
+    if a.iter().any(|r| r.len() != k) || b.iter().any(|r| r.len() != m) { return Vec::new(); }
     let mut out = vec![vec![(0.0, 0.0); m]; n];
     for i in 0..n { for j in 0..m { let mut acc = (0.0, 0.0); for t in 0..k { acc = c_add(acc, c_mul(a[i][t], b[t][j])); } out[i][j] = acc; } }
     out

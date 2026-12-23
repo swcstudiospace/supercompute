@@ -1,0 +1,343 @@
+{
+  "briefHash": "789f7615ef758bf78e07587b9603eca45a582499e0af58ab893e557d588c49c9",
+  "verdict": {
+    "briefHash": "789f7615ef758bf78e07587b9603eca45a582499e0af58ab893e557d588c49c9",
+    "repo": "swcstudiospace/supercompute",
+    "pr": 38,
+    "headSha": "f1d36ec9e8715145db85531409454b41e7b81c4a",
+    "round": 1,
+    "score": {
+      "score": 1,
+      "rubricVersion": "v2",
+      "openBlockers": 0,
+      "openMajors": 4,
+      "openMinors": 0,
+      "openNits": 0,
+      "minorDeduction": 0,
+      "caps": [],
+      "missingStages": [
+        "incumbent"
+      ],
+      "stagesComplete": false
+    },
+    "findings": [
+      {
+        "id": "F-1",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "f1d36ec9e8715145db85531409454b41e7b81c4a",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-supercompute-r/src/dimensional_monitor.rs::calculate_system_stability counts stable dimensions over all dimensions but divides by only >=20-sample dimensions, so result can exceed 1.0 (e.g. ",
+        "body": "crates/qr-supercompute-r/src/dimensional_monitor.rs::calculate_system_stability counts stable dimensions over all dimensions but divides by only >=20-sample dimensions, so result can exceed 1.0 (e.g. 11/2=5.5).",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-2",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "f1d36ec9e8715145db85531409454b41e7b81c4a",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-supercompute-r/src/xml_transformer.rs::parse_xml (and count_elements/find_all/calculate_xml_depth) recurses without depth limit; deeply nested untrusted XML can stack-overflow/abort the proc",
+        "body": "crates/qr-supercompute-r/src/xml_transformer.rs::parse_xml (and count_elements/find_all/calculate_xml_depth) recurses without depth limit; deeply nested untrusted XML can stack-overflow/abort the process (DoS).",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "f1d36ec9e8715145db85531409454b41e7b81c4a",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-warp-revenue/src/revenue_science.rs::OlsTrainer::train panics on ragged x rows (indexes full[i] using first row width) instead of returning Err; crates/qr-warp-revenue/src/value_maximizer.rs",
+        "body": "crates/qr-warp-revenue/src/revenue_science.rs::OlsTrainer::train panics on ragged x rows (indexes full[i] using first row width) instead of returning Err; crates/qr-warp-revenue/src/value_maximizer.rs::find_best_pattern_match panics via patterns[\"basic\"] if that key is absent.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-4",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "f1d36ec9e8715145db85531409454b41e7b81c4a",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-warp-terminal/src/warp_speed_terminal.rs::parse_dot_p_command treats missing closing '}' (strip_suffix returns None) as parsed=true with params silently dropped, accepting malformed commands",
+        "body": "crates/qr-warp-terminal/src/warp_speed_terminal.rs::parse_dot_p_command treats missing closing '}' (strip_suffix returns None) as parsed=true with params silently dropped, accepting malformed commands.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      }
+    ],
+    "stageRuns": [
+      {
+        "stage": "kb-context",
+        "status": "ran",
+        "detail": "6 parts across 28 files"
+      },
+      {
+        "stage": "ember",
+        "status": "ran",
+        "detail": "score 3 confidence 0.75"
+      },
+      {
+        "stage": "claude",
+        "status": "failed",
+        "detail": "claude review failed (exit 127): env: ‘claude’: No such file or directory"
+      },
+      {
+        "stage": "security",
+        "status": "ran",
+        "detail": "0 trio findings"
+      },
+      {
+        "stage": "sca",
+        "status": "ran",
+        "detail": "no dependency manifest or lockfile changes"
+      },
+      {
+        "stage": "opengrep",
+        "status": "ran",
+        "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine cache)"
+      },
+      {
+        "stage": "ai-security",
+        "status": "ran",
+        "detail": "0 AI finding(s) after ceiling enforcement"
+      },
+      {
+        "stage": "adversary",
+        "status": "failed",
+        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/supercompute/supercompute (cwd default)\nmuse: warning: rules file at /home/runner/work/supercompute/supercompute/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project rules\nmuse: Age)"
+      }
+    ],
+    "panelComplete": false,
+    "gateEligible": false,
+    "enforcement": {
+      "stages": [
+        {
+          "stage": "sca",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "opengrep",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "aiSecurity",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "trex",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "panel",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        }
+      ]
+    },
+    "synthesisAt": 1798063437976,
+    "signature": "129c9ce4c374617a4acbef1e13a6e97777bc8551122e6d7e0391d9ba0c2801ec"
+  },
+  "panelScore": {
+    "score": 1,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 4,
+    "openMinors": 0,
+    "openNits": 0,
+    "minorDeduction": 0,
+    "caps": [],
+    "missingStages": [
+      "incumbent"
+    ],
+    "stagesComplete": false
+  },
+  "incumbentScore": {
+    "score": 0,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 4,
+    "openMinors": 5,
+    "openNits": 0,
+    "minorDeduction": 2,
+    "caps": [],
+    "missingStages": [],
+    "stagesComplete": true
+  },
+  "incumbentStageRuns": [
+    {
+      "stage": "incumbent",
+      "status": "ran"
+    },
+    {
+      "stage": "sca",
+      "status": "ran",
+      "detail": "no dependency manifest or lockfile changes"
+    },
+    {
+      "stage": "opengrep",
+      "status": "ran",
+      "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine pinned-download)"
+    },
+    {
+      "stage": "ai-security",
+      "status": "ran",
+      "detail": "2 AI finding(s) after ceiling enforcement"
+    }
+  ],
+  "diff": {
+    "agreed": [],
+    "panelOnly": [
+      "|correctness|crates/qr-supercompute-r/src/dimensional_monitor.rs::calculate_system_stability counts stable dimensions over all dimens",
+      "|correctness|crates/qr-supercompute-r/src/xml_transformer.rs::parse_xml (and count_elements/find_all/calculate_xml_depth) recurses wi",
+      "|correctness|crates/qr-warp-revenue/src/revenue_science.rs::OlsTrainer::train panics on ragged x rows (indexes full[i] using first ro",
+      "|correctness|crates/qr-warp-terminal/src/warp_speed_terminal.rs::parse_dot_p_command treats missing closing '}' (strip_suffix returns"
+    ],
+    "incumbentOnly": [
+      "crates/qr-rainforest-core/src/demonstration_learning.rs|correctness|cluster_nodes with n_clusters=0 still creates a cluster: first item has no best centroid so it pushes one, returning 1 c",
+      "crates/qr-supercompute-r/src/dimensional_monitor.rs|correctness|calculate_system_stability can return >1.0: numerator counts stable dimensions across all dimensions while denominator o",
+      "crates/qr-supercompute-r/src/r_integration.rs|correctness|native_statistical_analysis returns min=+inf and max=-inf for empty input due to fold initial values, instead of a defin",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|XML parser recurses in parse_element, count_elements, calculate_xml_depth and find_all with no depth limit, so deeply ne",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|XML size check does not prevent stack exhaustion: recursive parser and recursive tree walks allow deeply nested or eleme",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|transform_to_data_science_format and transform_simple parse without enforcing max_file_size_mb, while only validate_xml_",
+      "crates/qr-warp-revenue/src/quantum_etd.rs|runtime|mat_mul documents dimension mismatch yields empty rather than panic, but indexes a[i][t] and b[t][j] and b[0] without ch",
+      "crates/qr-warp-revenue/src/revenue_science.rs|runtime|OlsTrainer::train checks x.len vs y.len but not row lengths: p is derived from x[0], then full[i]*full[j] panics on a sh",
+      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Substring-based identity and keyword-based ETD inflation combine with a validator that skips canonical-formula and prove"
+    ]
+  },
+  "perLens": [
+    {
+      "lens": "kb-context",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "ember",
+      "raised": 4,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "claude",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "security",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "adversary",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    }
+  ],
+  "spend": {
+    "runId": "ci-swcstudiospace/supercompute-38-f1d36ec9e871",
+    "phase": "panel-shadow",
+    "estimatedTokens": 96500
+  }
+}

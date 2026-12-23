@@ -112,12 +112,11 @@ pub fn calculate_dimensional_coherence(dimensions: &BTreeMap<i64, DimensionalMet
 }
 
 /// Julia `calculate_system_stability`: stable-trend share among
-/// dimensions with ≥20 samples; 1.0 when none qualify — as written, the
-/// numerator counts stable dimensions across all dimensions.
+/// dimensions with ≥20 samples; 1.0 when none qualify.
 pub fn calculate_system_stability(dimensions: &BTreeMap<i64, DimensionalMetric>) -> f64 {
     let total_with_trends = dimensions.values().filter(|m| m.sample_count >= 20).count();
     if total_with_trends == 0 { return 1.0; }
-    let stable = dimensions.values().filter(|m| m.trend_direction == "stable").count();
+    let stable = dimensions.values().filter(|m| m.sample_count >= 20 && m.trend_direction == "stable").count();
     stable as f64 / total_with_trends as f64
 }
 
@@ -272,6 +271,27 @@ mod tests {
         let m = DimensionalMonitorSystem::default();
         assert_eq!(calculate_dimensional_coherence(&m.dimensions), 1.0);
         assert_eq!(calculate_system_stability(&m.dimensions), 1.0);
+    }
+
+    #[test]
+    fn stability_counts_only_qualifying_dimensions() {
+        // 11 stable dimensions but only 2 with >=20 samples: stability
+        // must stay <= 1.0 (was 11/2 = 5.5 before the fix).
+        let mut dims = BTreeMap::new();
+        for id in 1..=11 {
+            let mut m = DimensionalMetric::new(id, &format!("d{id}"));
+            m.sample_count = if id <= 2 { 20 } else { 0 };
+            m.trend_direction = "stable".into();
+            dims.insert(id, m);
+        }
+        let stability = calculate_system_stability(&dims);
+        assert!((0.0..=1.0).contains(&stability));
+        assert_eq!(stability, 1.0);
+        // One qualifying non-stable + many non-qualifying stable -> 0.0.
+        let mut dims2 = dims.clone();
+        dims2.get_mut(&1).unwrap().trend_direction = "increasing".into();
+        dims2.get_mut(&2).unwrap().trend_direction = "increasing".into();
+        assert_eq!(calculate_system_stability(&dims2), 0.0);
     }
 
     #[test]

@@ -100,7 +100,7 @@ pub trait EtdModelTrainer {
 pub struct OlsTrainer;
 impl EtdModelTrainer for OlsTrainer {
     fn train(&self, model_type: &str, x: &[Vec<f64>], y: &[f64]) -> Result<EtdModel, String> {
-        if x.is_empty() || x.len() != y.len() { return Err("training data shape mismatch".into()); }
+        if x.is_empty() || x.len() != y.len() || x.iter().any(|r| r.len() != x[0].len()) { return Err("training data shape mismatch".into()); }
         let p = x[0].len() + 1; // + intercept
         // Build normal equations A^T A b = A^T y.
         let mut ata = vec![vec![0.0; p]; p];

@@ -217,6 +217,7 @@ pub fn build_knowledge_graph(demonstrations: &[Demonstration]) -> KnowledgeGraph
 /// clustering pass; MLJ-grade clustering is out of scope and not faked —
 /// this is the elementary algorithm, labelled as such).
 pub fn cluster_nodes(embeddings: &BTreeMap<String, Vec<f64>>, n_clusters: usize) -> BTreeMap<i64, Vec<String>> {
+    if n_clusters == 0 { return BTreeMap::new(); }
     let mut clusters: BTreeMap<i64, Vec<String>> = BTreeMap::new();
     let mut centroids: Vec<Vec<f64>> = Vec::new();
     for (id, emb) in embeddings {
