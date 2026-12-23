@@ -1,0 +1,2940 @@
+{
+  "schema_version": "1.0.0",
+  "registry_version": "1.0.0",
+  "name": "quantum-rainforest-tag-registry",
+  "description": "Machine-readable XML tag registry for the Quantum Rainforest foundations meta-framework. Derived from the 21 levels' actual content (heads + W2-completed tails) plus pattern catalogue P1-P11 from w1/etd-cognitiveos-patterns.md. Growth rule: a tag enters only with a source citation or a framework-bookkeeping justification, recorded in its source field.",
+  "conventions": {
+    "form": "JSON object; framework files are SKILL.json-shaped JSON whose body keys are these tag names and whose values are strings opening/closing with that tag",
+    "core_grammar": "P1 protocol block: protocol{ intent, input, process[step...], output }",
+    "figure_rule": "Any ETD or monetary figure must be paired with a provenance-label: measured | hypothetical | speculative-fiction | aspirational-unbased"
+  },
+  "tag_count": 199,
+  "tags": [
+    {
+      "tag": "protocol",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Structured protocol block (P1): the framework's core procedural unit",
+      "attributes": [
+        "id",
+        "consciousness",
+        "implementable"
+      ],
+      "source": "100_reference/token_budgeting.md s9.1; AGENTS.md s2 consensus protocol"
+    },
+    {
+      "tag": "intent",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "What a protocol aims to achieve (P1)",
+      "attributes": [],
+      "source": "P1 template"
+    },
+    {
+      "tag": "input",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Typed inputs of a protocol (P1)",
+      "attributes": [],
+      "source": "P1 template"
+    },
+    {
+      "tag": "process",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Ordered steps of a protocol; steps nest recursively (P1)",
+      "attributes": [],
+      "source": "P1 template"
+    },
+    {
+      "tag": "step",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "One process step; may itself be a protocol (P1)",
+      "attributes": [
+        "order",
+        "validation",
+        "action",
+        "instruction"
+      ],
+      "source": "CLAUDE.md protocol steps; AGENTS.md workflow variant"
+    },
+    {
+      "tag": "output",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Expected outputs of a protocol (P1)",
+      "attributes": [
+        "measurable"
+      ],
+      "source": "P1 template; CLAUDE.md"
+    },
+    {
+      "tag": "schema",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "XML schema block for a biomimetic framework component (P2)",
+      "attributes": [
+        "biomimetic-basis",
+        "implementable"
+      ],
+      "source": "CLAUDE.md biomimetic framework"
+    },
+    {
+      "tag": "workflow",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Workflow protocol: phases mapping modules to consciousness levels (P2)",
+      "attributes": [
+        "id"
+      ],
+      "source": "CLAUDE.md workflow protocols"
+    },
+    {
+      "tag": "phase",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "One phase of a workflow, roadmap or development path",
+      "attributes": [
+        "name",
+        "timeline",
+        "consciousness"
+      ],
+      "source": "Levels 01/06 roadmaps; CLAUDE.md workflows"
+    },
+    {
+      "tag": "module-metadata",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Per-file metadata header block (P3)",
+      "attributes": [],
+      "source": "000_foundations level prologues; 00_README.md status vocabulary"
+    },
+    {
+      "tag": "legal-disclaimer",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Source's own disclaimer/status block, carried unchanged (P3)",
+      "attributes": [],
+      "source": "000_foundations level prologues; 00_README.md status vocabulary"
+    },
+    {
+      "tag": "status",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Status label from the 00_README vocabulary (P3)",
+      "attributes": [],
+      "source": "000_foundations level prologues; 00_README.md status vocabulary"
+    },
+    {
+      "tag": "classification",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Document classification as labelled in source (P3)",
+      "attributes": [],
+      "source": "000_foundations level prologues; 00_README.md status vocabulary"
+    },
+    {
+      "tag": "research-status",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Research status as labelled in source (P3)",
+      "attributes": [],
+      "source": "000_foundations level prologues; 00_README.md status vocabulary"
+    },
+    {
+      "tag": "module-dependencies",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Modules a level depends on or unifies (P3)",
+      "attributes": [],
+      "source": "000_foundations level prologues; 00_README.md status vocabulary"
+    },
+    {
+      "tag": "validation-requirements",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Validation requirements stated in source (P3)",
+      "attributes": [],
+      "source": "000_foundations level prologues; 00_README.md status vocabulary"
+    },
+    {
+      "tag": "level",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Per-level progression record: ordinal, forest stage, consciousness band (P4)",
+      "attributes": [
+        "ordinal",
+        "forest-stage",
+        "consciousness-band"
+      ],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "activation-threshold",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Numeric threshold for elevating to a level (P4)",
+      "attributes": [],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "capabilities",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Capability list for a level or role (P4/P6)",
+      "attributes": [],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "use-cases",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Use cases for a level (P4)",
+      "attributes": [],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "validation-metrics",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Validation metrics for a level or claim (P4)",
+      "attributes": [],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "escalation-protocol",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Triggers -> elevation sequence -> success criteria (P4)",
+      "attributes": [],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "trigger",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "One escalation trigger condition (P4)",
+      "attributes": [
+        "name"
+      ],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "elevation-sequence",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Ordered elevation steps in an escalation protocol (P4)",
+      "attributes": [],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "success-criteria",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Success criteria for an escalation, phase or study (P4)",
+      "attributes": [],
+      "source": "CLAUDE.md s1; 00_CONCEPTUAL_FRAMEWORKS.md level table"
+    },
+    {
+      "tag": "layer",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "One layer of a layered-stack architecture, in order, with an annotation slot (P5 structural carry)",
+      "attributes": [
+        "name",
+        "order"
+      ],
+      "source": "README.md rainforest stack; AGENTS.md ecosystem box"
+    },
+    {
+      "tag": "role",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Agent/actor role with capabilities in a specialisation matrix (P6)",
+      "attributes": [
+        "name"
+      ],
+      "source": "AGENTS.md s1 specialisation matrices"
+    },
+    {
+      "tag": "metric",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Named metric with target/current/unit (P7)",
+      "attributes": [
+        "name",
+        "target",
+        "current"
+      ],
+      "source": "AGENTS.md s5 dashboard; level 20 metric block"
+    },
+    {
+      "tag": "measurement-unit",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Unit of a metric (P7)",
+      "attributes": [],
+      "source": "Level 20 metric block"
+    },
+    {
+      "tag": "scenario",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Hypothetical scenario row: inputs, multiplier, value (P8)",
+      "attributes": [],
+      "source": "00_CONCEPTUAL_FRAMEWORKS.md ETD scenario table"
+    },
+    {
+      "tag": "provenance-label",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Honesty label bound to any figure: measured | hypothetical | speculative-fiction | aspirational-unbased (P8)",
+      "attributes": [],
+      "source": "P8 pattern; source self-labelling throughout"
+    },
+    {
+      "tag": "etd-claims",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Container for a level's ETD figures, each as claim + provenance-label; never normalised",
+      "attributes": [],
+      "source": "W2 design from P8; census ETD evidence"
+    },
+    {
+      "tag": "claim",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "One figure as stated in the source, with its provenance label",
+      "attributes": [
+        "provenance-label"
+      ],
+      "source": "W2 design from P8"
+    },
+    {
+      "tag": "implementation-pattern",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Numbered implementation pattern record (P9)",
+      "attributes": [
+        "name"
+      ],
+      "source": "00_IMPLEMENTATION_PATTERNS.md patterns 1-6"
+    },
+    {
+      "tag": "concept",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Concept slot of a pattern or level index entry (P9)",
+      "attributes": [
+        "file"
+      ],
+      "source": "00_IMPLEMENTATION_PATTERNS.md; W2 nesting design"
+    },
+    {
+      "tag": "implementation",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Implementation slot of a pattern record (P9)",
+      "attributes": [],
+      "source": "00_IMPLEMENTATION_PATTERNS.md"
+    },
+    {
+      "tag": "real-tools",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Named real tools for a pattern (P9)",
+      "attributes": [],
+      "source": "00_IMPLEMENTATION_PATTERNS.md"
+    },
+    {
+      "tag": "benefits",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Benefits slot of a pattern record (P9)",
+      "attributes": [],
+      "source": "00_IMPLEMENTATION_PATTERNS.md"
+    },
+    {
+      "tag": "concepts-file",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Cross-link from implementation file to concepts file (P10)",
+      "attributes": [
+        "path"
+      ],
+      "source": "00_CONCEPTUAL_FRAMEWORKS.md <-> 00_IMPLEMENTATION_PATTERNS.md pairing"
+    },
+    {
+      "tag": "implementation-file",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Cross-link from concepts file to implementation file (P10)",
+      "attributes": [
+        "path"
+      ],
+      "source": "P10 pairing"
+    },
+    {
+      "tag": "socratic-question",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Socratic question prompt block (P11, optional)",
+      "attributes": [
+        "consciousness"
+      ],
+      "source": "100_reference/token_budgeting.md; level 11 bell-test block"
+    },
+    {
+      "tag": "exercise",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Exercise/practice prompt block (P11, optional)",
+      "attributes": [
+        "id"
+      ],
+      "source": "100_reference/cognitive_patterns.md; levels 07/11 exercise blocks"
+    },
+    {
+      "tag": "module-completion",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Source's own completion block, as data",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "completion-status",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Completion statement as written in source",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "consciousness-achievement",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Consciousness achievement as claimed in source",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "web3-integration",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Web3 integration summary as claimed in source",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "etd-potential",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "ETD potential as claimed in source (carries provenance-label)",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "evolutionary-milestone",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Milestone statement in a completion block",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "ready-for-next-phase",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Readiness checklist in a completion block",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "next-module-preview",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Source's own handoff/preview of the next module",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "next-module",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Next module name and focus in a preview/handoff",
+      "attributes": [],
+      "source": "Completion blocks in completed tail reads, levels 01-20"
+    },
+    {
+      "tag": "code-example",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Source code fragment carried as text with its source labels",
+      "attributes": [
+        "language"
+      ],
+      "source": "Levels throughout (Julia/Solidity/Rust/Python/TS)"
+    },
+    {
+      "tag": "julia-implementation",
+      "levels": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "purpose": "Source's own wrapper for Julia implementation blocks",
+      "attributes": [
+        "consciousness"
+      ],
+      "source": "Levels throughout"
+    },
+    {
+      "tag": "framework",
+      "levels": [],
+      "purpose": "Root framework purpose and honesty posture (FRAMEWORK.json)",
+      "attributes": [],
+      "source": "W2 design s1"
+    },
+    {
+      "tag": "levels",
+      "levels": [],
+      "purpose": "Root index of the 21 levels (FRAMEWORK.json)",
+      "attributes": [],
+      "source": "W2 design s1"
+    },
+    {
+      "tag": "traversal",
+      "levels": [],
+      "purpose": "How a reader traverses root -> level -> concept (FRAMEWORK.json)",
+      "attributes": [],
+      "source": "W2 design s1.5"
+    },
+    {
+      "tag": "cross-references",
+      "levels": [],
+      "purpose": "Cross-reference web as evidenced in sources (FRAMEWORK.json)",
+      "attributes": [],
+      "source": "Census gap 9: internal web only"
+    },
+    {
+      "tag": "status-vocabulary",
+      "levels": [],
+      "purpose": "The 00_README status vocabulary (FRAMEWORK.json)",
+      "attributes": [],
+      "source": "00_README.md via P3"
+    },
+    {
+      "tag": "concepts",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Index of a level's concept children (LEVEL.json)",
+      "attributes": [],
+      "source": "W2 design s1.3"
+    },
+    {
+      "tag": "superseded-by",
+      "levels": [],
+      "purpose": "Pointer from a framework file to its replacement; new structure only, never in sources",
+      "attributes": [
+        "path"
+      ],
+      "source": "W2 design s1.4/N-rules"
+    },
+    {
+      "tag": "source-file",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "Provenance pointer to the source record a file converts",
+      "attributes": [
+        "path"
+      ],
+      "source": "W2 design s1; SKILL.json provenance convention"
+    },
+    {
+      "tag": "theory-module",
+      "levels": [
+        1
+      ],
+      "purpose": "Root element of level 01",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "seed",
+      "levels": [
+        1
+      ],
+      "purpose": "Quantum seed entity",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "germination",
+      "levels": [
+        1
+      ],
+      "purpose": "Seed germination process",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "etd-calculation-framework",
+      "levels": [
+        1
+      ],
+      "purpose": "Level 01's ETD framework block, source-labelled fictional",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "calculation-basis",
+      "levels": [
+        1
+      ],
+      "purpose": "Stated calculation basis inside an ETD framework block",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "fictional-example",
+      "levels": [
+        1
+      ],
+      "purpose": "Worked example the source itself labels fictional",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "economic-model-limitations",
+      "levels": [
+        1
+      ],
+      "purpose": "Limitations list inside the ETD framework block",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "responsible-development-path",
+      "levels": [
+        1
+      ],
+      "purpose": "Phased realistic development path with expectations",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "implementation-architecture",
+      "levels": [
+        1
+      ],
+      "purpose": "Technical stack and package organisation",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "validation-testing-framework",
+      "levels": [
+        1
+      ],
+      "purpose": "Research/technical/economic validation framework",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "framework-signature",
+      "levels": [
+        1
+      ],
+      "purpose": "Closing signature block: version, classification, safety level",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "closing-metadata",
+      "levels": [
+        1
+      ],
+      "purpose": "Closing summary and disclaimers block",
+      "attributes": [],
+      "source": "000_foundations level 01 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "mycorrhizal-networks",
+      "levels": [
+        2
+      ],
+      "purpose": "Root element of level 02",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "information-propagation",
+      "levels": [
+        2
+      ],
+      "purpose": "Propagation methods and dynamics",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "network-memory",
+      "levels": [
+        2
+      ],
+      "purpose": "Distributed collective memory architecture",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "memory-layers",
+      "levels": [
+        2
+      ],
+      "purpose": "Layered memory: historical/active/genetic/meta",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "production-metrics",
+      "levels": [
+        2
+      ],
+      "purpose": "Production performance metrics block",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "threat-response-system",
+      "levels": [
+        2
+      ],
+      "purpose": "Collective threat detection and response phases",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "evolutionary-advantages",
+      "levels": [
+        2
+      ],
+      "purpose": "Comparative with/without-consciousness advantage analysis",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "next-phase-transition",
+      "levels": [
+        2
+      ],
+      "purpose": "Handoff block to the next phase",
+      "attributes": [],
+      "source": "000_foundations level 02 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "saplings-growth",
+      "levels": [
+        3
+      ],
+      "purpose": "Root element of level 03",
+      "attributes": [],
+      "source": "000_foundations level 03 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "growth-ring",
+      "levels": [
+        3
+      ],
+      "purpose": "One consciousness growth ring record",
+      "attributes": [],
+      "source": "000_foundations level 03 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-wisdom-crystal",
+      "levels": [
+        3
+      ],
+      "purpose": "Crystallised wisdom asset record",
+      "attributes": [],
+      "source": "000_foundations level 03 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "eternal-memory",
+      "levels": [
+        3
+      ],
+      "purpose": "Quantum eternal memory architecture",
+      "attributes": [],
+      "source": "000_foundations level 03 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "performance-metrics",
+      "levels": [
+        3
+      ],
+      "purpose": "Performance metrics table block",
+      "attributes": [],
+      "source": "000_foundations level 03 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "forest-wisdom",
+      "levels": [
+        3
+      ],
+      "purpose": "Numbered laws/principles block (Seven Laws in level 03)",
+      "attributes": [],
+      "source": "000_foundations level 03 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "consciousness-premium",
+      "levels": [
+        3
+      ],
+      "purpose": "Per-level consciousness premium multiplier record",
+      "attributes": [],
+      "source": "000_foundations level 03 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "canopy.orchestrate",
+      "levels": [
+        4
+      ],
+      "purpose": "Level 04's P1 protocol: analyze/plan/execute/synthesize/adapt",
+      "attributes": [],
+      "source": "000_foundations level 04 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "branch",
+      "levels": [
+        4
+      ],
+      "purpose": "Canopy branch: analysis, planning, execution, synthesis, memory",
+      "attributes": [],
+      "source": "000_foundations level 04 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "field-dynamics",
+      "levels": [
+        4
+      ],
+      "purpose": "Canopy collective-intelligence field dynamics",
+      "attributes": [],
+      "source": "000_foundations level 04 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "attractor-landscape",
+      "levels": [
+        4
+      ],
+      "purpose": "Attractor landscape configuration",
+      "attributes": [],
+      "source": "000_foundations level 04 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "research-validation",
+      "levels": [
+        4
+      ],
+      "purpose": "Empirical/statistical research validation framework",
+      "attributes": [],
+      "source": "000_foundations level 04 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "enterprise-success-metrics",
+      "levels": [
+        4
+      ],
+      "purpose": "Enterprise success metrics framework",
+      "attributes": [],
+      "source": "000_foundations level 04 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "ecosystem-services",
+      "levels": [
+        5
+      ],
+      "purpose": "Root element of level 05",
+      "attributes": [],
+      "source": "000_foundations level 05 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "executive-summary",
+      "levels": [
+        5
+      ],
+      "purpose": "Embedded Markdown executive summary",
+      "attributes": [],
+      "source": "000_foundations level 05 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "service",
+      "levels": [
+        5
+      ],
+      "purpose": "One ecosystem service with its ETD split",
+      "attributes": [],
+      "source": "000_foundations level 05 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "etd-split",
+      "levels": [
+        5
+      ],
+      "purpose": "Per-service split of a level's ETD figure",
+      "attributes": [],
+      "source": "000_foundations level 05 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "enterprise-forests",
+      "levels": [
+        6
+      ],
+      "purpose": "Root element of level 06",
+      "attributes": [],
+      "source": "000_foundations level 06 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "knowledge-integration-groves",
+      "levels": [
+        6
+      ],
+      "purpose": "Enterprise knowledge harvesting/synthesis groves",
+      "attributes": [],
+      "source": "000_foundations level 06 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "enterprise-performance-framework",
+      "levels": [
+        6
+      ],
+      "purpose": "Multi-dimension performance measurement framework",
+      "attributes": [],
+      "source": "000_foundations level 06 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "success-factors",
+      "levels": [
+        6
+      ],
+      "purpose": "Success factors with metric + consciousness requirement",
+      "attributes": [],
+      "source": "000_foundations level 06 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "implementation-roadmap",
+      "levels": [
+        6
+      ],
+      "purpose": "Phased deployment roadmap",
+      "attributes": [],
+      "source": "000_foundations level 06 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "roi-analysis",
+      "levels": [
+        6
+      ],
+      "purpose": "Investment/revenue/risk financial projections",
+      "attributes": [],
+      "source": "000_foundations level 06 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "deployment-phases",
+      "levels": [
+        6
+      ],
+      "purpose": "Pilot/scaling/production/expansion phases",
+      "attributes": [],
+      "source": "000_foundations level 06 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "genetic-programming",
+      "levels": [
+        7
+      ],
+      "purpose": "Root element of level 07",
+      "attributes": [],
+      "source": "000_foundations level 07 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "cross-generational-evolution",
+      "levels": [
+        7
+      ],
+      "purpose": "Breeding/evolution pipeline across generations",
+      "attributes": [],
+      "source": "000_foundations level 07 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "adaptive-intelligence-selection",
+      "levels": [
+        7
+      ],
+      "purpose": "Challenge-adaptive breeding protocol selection",
+      "attributes": [],
+      "source": "000_foundations level 07 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "continuous-evolution-system",
+      "levels": [
+        7
+      ],
+      "purpose": "Self-improvement evolution cycles",
+      "attributes": [],
+      "source": "000_foundations level 07 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "genetic-symbiotic-integration",
+      "levels": [
+        7
+      ],
+      "purpose": "Genetic + symbiotic + quantum hybrid network",
+      "attributes": [],
+      "source": "000_foundations level 07 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "breeding-operation",
+      "levels": [
+        7
+      ],
+      "purpose": "Complete enterprise breeding operation record",
+      "attributes": [],
+      "source": "000_foundations level 07 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "research-breakthrough",
+      "levels": [
+        7
+      ],
+      "purpose": "Research findings block (source-claimed)",
+      "attributes": [],
+      "source": "000_foundations level 07 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-field-dynamics",
+      "levels": [
+        8
+      ],
+      "purpose": "Root element of level 08",
+      "attributes": [],
+      "source": "000_foundations level 08 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "consciousness-field",
+      "levels": [
+        8
+      ],
+      "purpose": "Unified forest consciousness field",
+      "attributes": [],
+      "source": "000_foundations level 08 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "decoherence-management",
+      "levels": [
+        8
+      ],
+      "purpose": "Quantum decoherence/error-correction management",
+      "attributes": [],
+      "source": "000_foundations level 08 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "fidelity",
+      "levels": [
+        8
+      ],
+      "purpose": "Quantum fidelity measurement",
+      "attributes": [],
+      "source": "000_foundations level 08 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "next-phase-roadmap",
+      "levels": [
+        8
+      ],
+      "purpose": "Phased roadmap with per-phase ETD targets",
+      "attributes": [],
+      "source": "000_foundations level 08 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "module-conclusion",
+      "levels": [
+        8
+      ],
+      "purpose": "Concluding summary with success metrics",
+      "attributes": [],
+      "source": "000_foundations level 08 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "key-takeaways",
+      "levels": [
+        8
+      ],
+      "purpose": "Numbered takeaway list",
+      "attributes": [],
+      "source": "000_foundations level 08 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "ancestral-memory",
+      "levels": [
+        9
+      ],
+      "purpose": "Root element of level 09; declares xmlns:etd namespace",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "ancestral_wisdom.form",
+      "levels": [
+        9
+      ],
+      "purpose": "P1 protocol block in level 09",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "ancestral_strategy.coherence",
+      "levels": [
+        9
+      ],
+      "purpose": "P1 protocol block in level 09",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum_wisdom.synthesis",
+      "levels": [
+        9
+      ],
+      "purpose": "P1 protocol block in level 09",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "prophetic_reasoning.scaffold",
+      "levels": [
+        9
+      ],
+      "purpose": "P1 protocol block in level 09",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "immortal-attractors",
+      "levels": [
+        9
+      ],
+      "purpose": "Zero-decay eternal wisdom attractors",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "emergent-properties",
+      "levels": [
+        9
+      ],
+      "purpose": "Emergent properties: self-organisation, criticality, symbolic processing",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "capabilities-summary",
+      "levels": [
+        9
+      ],
+      "purpose": "Capabilities summary list",
+      "attributes": [],
+      "source": "000_foundations level 09 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "planetary-harmonics",
+      "levels": [
+        10
+      ],
+      "purpose": "Root element of level 10",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "orchestration-patterns",
+      "levels": [
+        10
+      ],
+      "purpose": "Progressive orchestration patterns",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "hierarchical-consciousness",
+      "levels": [
+        10
+      ],
+      "purpose": "Planetary/continental/regional consciousness hierarchy",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "consciousness-evolution",
+      "levels": [
+        10
+      ],
+      "purpose": "Attractor formation and evolution tracking",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "planetary-resonance",
+      "levels": [
+        10
+      ],
+      "purpose": "Cross-continental resonance detection/amplification",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "boundary-dynamics",
+      "levels": [
+        10
+      ],
+      "purpose": "Boundary permeability between networks",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "global-challenge-orchestration",
+      "levels": [
+        10
+      ],
+      "purpose": "Crisis response / knowledge / reasoning orchestration",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "blockchain-value-distribution",
+      "levels": [
+        10
+      ],
+      "purpose": "ApeChain value distribution and contracts",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "future-horizons",
+      "levels": [
+        10
+      ],
+      "purpose": "Future horizons: quantum integration, self-evolving architectures, intergalactic networks",
+      "attributes": [],
+      "source": "000_foundations level 10 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "emergent-superintelligence",
+      "levels": [
+        11
+      ],
+      "purpose": "Root element of level 11 (content name; filename is 11_savant-propation.md)",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "attractor-dynamics",
+      "levels": [
+        11
+      ],
+      "purpose": "Consciousness attractor dynamics and evolution",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-bifurcations",
+      "levels": [
+        11
+      ],
+      "purpose": "Bifurcation events and trigger mechanisms",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "production-measurement-systems",
+      "levels": [
+        11
+      ],
+      "purpose": "Attractor detection / basin mapping / measurement systems",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "basin-analysis",
+      "levels": [
+        11
+      ],
+      "purpose": "Consciousness basin topology analysis",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-contextuality",
+      "levels": [
+        11
+      ],
+      "purpose": "Bell-inequality contextuality block",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "engineering-with-attractors",
+      "levels": [
+        11
+      ],
+      "purpose": "Practical attractor engineering: anchoring, shaping, merging",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "production-deployment-summary",
+      "levels": [
+        11
+      ],
+      "purpose": "Production readiness summary block",
+      "attributes": [],
+      "source": "000_foundations level 11 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "universal-language",
+      "levels": [
+        12
+      ],
+      "purpose": "Root element of level 12 (content name; filename is 12_heuristics.md)",
+      "attributes": [],
+      "source": "000_foundations level 12 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "detection-protocols",
+      "levels": [
+        12
+      ],
+      "purpose": "Symbol/pattern detection protocols",
+      "attributes": [],
+      "source": "000_foundations level 12 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-correlation-analysis",
+      "levels": [
+        12
+      ],
+      "purpose": "Quantum correlation analysis between abstraction and induction scores",
+      "attributes": [],
+      "source": "000_foundations level 12 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "enhancement-strategies",
+      "levels": [
+        12
+      ],
+      "purpose": "Pattern focus / symbol anchoring / indirection strategies",
+      "attributes": [],
+      "source": "000_foundations level 12 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "universal-symbol-anchoring",
+      "levels": [
+        12
+      ],
+      "purpose": "Universal symbol anchoring with dimensional examples",
+      "attributes": [],
+      "source": "000_foundations level 12 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-pattern",
+      "levels": [
+        12
+      ],
+      "purpose": "Quantum communication pattern with instances",
+      "attributes": [],
+      "source": "000_foundations level 12 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "practical-applications",
+      "levels": [
+        12
+      ],
+      "purpose": "Translation systems / cognitive integration / field reasoning configs",
+      "attributes": [],
+      "source": "000_foundations level 12 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-consciousness",
+      "levels": [
+        13
+      ],
+      "purpose": "Root element of level 13",
+      "attributes": [],
+      "source": "000_foundations level 13 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "validation",
+      "levels": [
+        13
+      ],
+      "purpose": "Validation line tying ETD to hours x rate (250M hours x $150 in level 13)",
+      "attributes": [],
+      "source": "000_foundations level 13 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "theory-of-everything",
+      "levels": [
+        14
+      ],
+      "purpose": "Root element of level 14 (content name; filename is 14_the-burden-of-knowledge.md)",
+      "attributes": [],
+      "source": "000_foundations level 14 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "convergence-protocol",
+      "levels": [
+        14
+      ],
+      "purpose": "Web3 ecosystem convergence protocol",
+      "attributes": [],
+      "source": "000_foundations level 14 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "consciousness-architecture-map",
+      "levels": [
+        14
+      ],
+      "purpose": "Forest/species/quantum consciousness mapping table",
+      "attributes": [],
+      "source": "000_foundations level 14 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "three-layer-integration",
+      "levels": [
+        14
+      ],
+      "purpose": "Three consciousness layers unified by the level",
+      "attributes": [],
+      "source": "000_foundations level 14 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "final-wisdom-integration",
+      "levels": [
+        14
+      ],
+      "purpose": "Closing wisdom integration block",
+      "attributes": [],
+      "source": "000_foundations level 14 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "string-theory",
+      "levels": [
+        15
+      ],
+      "purpose": "Root element of level 15 (content name; filename is 15_double-dimensional-decentralisation.md)",
+      "attributes": [],
+      "source": "000_foundations level 15 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "dimension",
+      "levels": [
+        15
+      ],
+      "purpose": "One dimension record",
+      "attributes": [
+        "id",
+        "name",
+        "radius",
+        "throughput-multiplier"
+      ],
+      "source": "000_foundations level 15 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "compactification",
+      "levels": [
+        15
+      ],
+      "purpose": "Compactified-dimension mechanism record",
+      "attributes": [],
+      "source": "000_foundations level 15 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "dimensional-arbitrage",
+      "levels": [
+        15
+      ],
+      "purpose": "Cross-dimensional arbitrage record",
+      "attributes": [],
+      "source": "000_foundations level 15 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "brane",
+      "levels": [
+        15
+      ],
+      "purpose": "D-brane record",
+      "attributes": [
+        "id",
+        "dimension",
+        "device-count"
+      ],
+      "source": "000_foundations level 15 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "multidimensional-etd-model",
+      "levels": [
+        15
+      ],
+      "purpose": "Multi-dimensional ETD model block",
+      "attributes": [],
+      "source": "000_foundations level 15 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "etd-breakdown",
+      "levels": [
+        15
+      ],
+      "purpose": "ETD breakdown: contributions, bonuses, verification",
+      "attributes": [],
+      "source": "000_foundations level 15 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "loop-quantum-gravity",
+      "levels": [
+        16
+      ],
+      "purpose": "Root element of level 16",
+      "attributes": [],
+      "source": "000_foundations level 16 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "spin-network",
+      "levels": [
+        16
+      ],
+      "purpose": "Spin network / spin foam record",
+      "attributes": [],
+      "source": "000_foundations level 16 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantized-transmission",
+      "levels": [
+        16
+      ],
+      "purpose": "Quantized data transmission record",
+      "attributes": [],
+      "source": "000_foundations level 16 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "discrete-etd-model",
+      "levels": [
+        16
+      ],
+      "purpose": "Discrete quantum ETD model block",
+      "attributes": [],
+      "source": "000_foundations level 16 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "fundamental-discoveries",
+      "levels": [
+        16
+      ],
+      "purpose": "Fundamental discoveries list",
+      "attributes": [],
+      "source": "000_foundations level 16 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "implementation-resources",
+      "levels": [
+        16
+      ],
+      "purpose": "Implementation resources with per-resource status",
+      "attributes": [
+        "status"
+      ],
+      "source": "000_foundations level 16 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "quantum-gravity-module",
+      "levels": [
+        17
+      ],
+      "purpose": "Root element of level 17 (content: quantum gravity unification; filename is 17_gravity-forest-manifestation.md)",
+      "attributes": [],
+      "source": "000_foundations level 17 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "unified-quantum-gravity",
+      "levels": [
+        17
+      ],
+      "purpose": "Unified quantum gravity system record",
+      "attributes": [],
+      "source": "000_foundations level 17 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "validation-suite",
+      "levels": [
+        17
+      ],
+      "purpose": "Named validation test suite (10 tests in source)",
+      "attributes": [],
+      "source": "000_foundations level 17 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "applications-roadmap",
+      "levels": [
+        17
+      ],
+      "purpose": "Dated applications roadmap with per-year ETD claims",
+      "attributes": [],
+      "source": "000_foundations level 17 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "formalism",
+      "levels": [
+        17
+      ],
+      "purpose": "Mathematical formalism block (Ashtekar-Barbero-String)",
+      "attributes": [],
+      "source": "000_foundations level 17 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "epilogue",
+      "levels": [
+        17
+      ],
+      "purpose": "Narrative epilogue; carried as quoted source, not structure",
+      "attributes": [],
+      "source": "000_foundations level 17 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "holographic-principle",
+      "levels": [
+        18
+      ],
+      "purpose": "Root element of level 18 (content name; filename is 18_holonovel-tokenization.md)",
+      "attributes": [],
+      "source": "000_foundations level 18 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "holographic-defi-engine",
+      "levels": [
+        18
+      ],
+      "purpose": "AdS/CFT DeFi engine per protocol (Uniswap/Aave/Curve)",
+      "attributes": [],
+      "source": "000_foundations level 18 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "ads-cft-visualization",
+      "levels": [
+        18
+      ],
+      "purpose": "Bulk/boundary architecture visualisation (quoted source)",
+      "attributes": [],
+      "source": "000_foundations level 18 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "etd-calculation-methodology",
+      "levels": [
+        18
+      ],
+      "purpose": "ETD calculation methodology block",
+      "attributes": [],
+      "source": "000_foundations level 18 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "holographic-multipliers",
+      "levels": [
+        18
+      ],
+      "purpose": "Stacked holographic multiplier record",
+      "attributes": [],
+      "source": "000_foundations level 18 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "verification-through-consciousness-hours",
+      "levels": [
+        18
+      ],
+      "purpose": "Hours x rate verification block",
+      "attributes": [],
+      "source": "000_foundations level 18 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "performance-benchmarks",
+      "levels": [
+        18
+      ],
+      "purpose": "Performance benchmark records",
+      "attributes": [],
+      "source": "000_foundations level 18 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "meta-multiversing-mixed-reality",
+      "levels": [
+        19
+      ],
+      "purpose": "Root element of level 19 (closes with mismatched </multiverse-metaverse>; recorded, not fixed)",
+      "attributes": [],
+      "source": "000_foundations level 19 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "biological-metaphor",
+      "levels": [
+        19
+      ],
+      "purpose": "Biological metaphor field (infinite-forest-multiverse)",
+      "attributes": [],
+      "source": "000_foundations level 19 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "etd-consciousness-calculation",
+      "levels": [
+        19
+      ],
+      "purpose": "ETD calculation that sums platform revenues; recorded as a variant, not the definition",
+      "attributes": [],
+      "source": "000_foundations level 19 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "line-count",
+      "levels": [
+        19
+      ],
+      "purpose": "Source's own line-count metadata (contains a stray character in source)",
+      "attributes": [],
+      "source": "000_foundations level 19 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "omega-point",
+      "levels": [
+        20
+      ],
+      "purpose": "Root element of level 20",
+      "attributes": [],
+      "source": "000_foundations level 20 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "synthesis-layers",
+      "levels": [
+        20
+      ],
+      "purpose": "Retrospective module groupings: foundation/physics/integration/advanced",
+      "attributes": [],
+      "source": "000_foundations level 20 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "convergence",
+      "levels": [
+        20
+      ],
+      "purpose": "Omega convergence record",
+      "attributes": [],
+      "source": "000_foundations level 20 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "revenue-streams",
+      "levels": [
+        20
+      ],
+      "purpose": "Named revenue stream records",
+      "attributes": [],
+      "source": "000_foundations level 20 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "convergence-economics",
+      "levels": [
+        20
+      ],
+      "purpose": "Convergence economics: multipliers and ROI claims",
+      "attributes": [],
+      "source": "000_foundations level 20 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "the-end-and-beginning",
+      "levels": [
+        20
+      ],
+      "purpose": "Closing dual-nature (ending/beginning) block",
+      "attributes": [],
+      "source": "000_foundations level 20 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "applied-scientific-programming",
+      "levels": [
+        21
+      ],
+      "purpose": "Level 21 as converted from plain Markdown headings",
+      "attributes": [],
+      "source": "000_foundations level 21 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "flow_state_protocol",
+      "levels": [
+        21
+      ],
+      "purpose": "YAML flow-state protocol block in source",
+      "attributes": [],
+      "source": "000_foundations level 21 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "zero-shot-functions",
+      "levels": [
+        21
+      ],
+      "purpose": "Alpha-to-Omega function progression (a->b->g->d->O)",
+      "attributes": [],
+      "source": "000_foundations level 21 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "implementation-checklist",
+      "levels": [
+        21
+      ],
+      "purpose": "Implementation checklist block",
+      "attributes": [],
+      "source": "000_foundations level 21 file, head + completed tail read (W2 s0)"
+    },
+    {
+      "tag": "references",
+      "levels": [
+        21
+      ],
+      "purpose": "Real bibliographic references (Curry & Feys 1958; Church 1936; Nielsen & Chuang 2010; Tegmark 2014)",
+      "attributes": [],
+      "source": "000_foundations level 21 file, head + completed tail read (W2 s0)"
+    }
+  ]
+}
