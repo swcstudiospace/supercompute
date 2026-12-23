@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l07-breeding-operation",
+  "description": "Level 07 concept: breeding-operation.",
+  "body": {
+    "breeding-operation": "<breeding-operation>Complete enterprise breeding operation record (source element complete-breeding-operation): initialise, execute with consciousness evolution, deploy to production with consciousness monitoring (source claims).</breeding-operation>",
+    "concept": "<concept>breeding-operation (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

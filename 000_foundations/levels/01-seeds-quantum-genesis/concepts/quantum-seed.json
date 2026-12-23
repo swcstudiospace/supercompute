@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l01-quantum-seed",
+  "description": "Level 01 concept: the quantum seed entity.",
+  "body": {
+    "seed": "<seed>QuantumSeed{ id, requirements, constraints, solution_space, web3_config, ai_enhancement } — the origin unit of the framework: a problem specification packaged for distributed exploration, AI-enhanced selection and blockchain anchoring. Source labels the whole construct THEORETICAL / metaphorical.</seed>",
+    "concept": "<concept>Seed as origin module unit (P9): concept slot.</concept>",
+    "implementation": "<implementation>QuantumSeeds.jl package sketch in implementation-architecture.</implementation>",
+    "benefits": "<benefits>Source-claimed: distributed exploration of solution spaces beyond single-system search. Unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/01_seeds_quantum_genesis.md",
+    "source_filename": "01_seeds_quantum_genesis.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/01_seeds_quantum_genesis.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

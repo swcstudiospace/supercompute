@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l06-implementation-roadmap",
+  "description": "Level 06 concept: implementation-roadmap.",
+  "body": {
+    "implementation-roadmap": "<implementation-roadmap>Phased deployment roadmap as stated in source.</implementation-roadmap>",
+    "concept": "<concept>implementation-roadmap (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/06_enterprise_forests.md",
+    "source_filename": "06_enterprise_forests.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/06_enterprise_forests.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

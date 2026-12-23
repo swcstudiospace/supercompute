@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l07-research-breakthrough",
+  "description": "Level 07 concept: research-breakthrough.",
+  "body": {
+    "research-breakthrough": "<research-breakthrough>Research findings block as claimed in source — source-claimed breakthroughs, unvalidated; conversion does not upgrade the label.</research-breakthrough>",
+    "concept": "<concept>research-breakthrough (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

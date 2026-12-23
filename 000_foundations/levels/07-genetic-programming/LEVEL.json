@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-07-genetic-programming",
+  "description": "Quantum Rainforest level 07 — Genetic programming: cross-generational evolution of enterprise AI trees. Converted from 000_foundations/07_genetic_programming.md, kept untouched.",
+  "body": {
+    "module-metadata": "<module-metadata><title>Genetic Programming — Evolutionary Intelligence</title><version>3.0-evolutionary-intelligence (anthropic:version)</version><classification>Speculative framework material with DOCUMENTATION STATUS warnings inside the root element</classification><research-status>Unvalidated</research-status><module-dependencies>Levels 01-06; Web3: ChainGPT + OORT + Quantum unified (source completion block)</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source labels carried in substance: consciousness evolution and AGI-emergence language is speculative framework material; ETD figures conflict internally (W4 R-14) and are unvalidated.</legal-disclaimer>",
+    "level": "<level ordinal=\"7\" forest-stage=\"genetic-programming\" consciousness-band=\"delta\">Source: delta-omega (root attribute), consciousness-state delta-omega-synthesis, foundation elevation gamma to delta. CLAUDE.md mapping (W2 s4): 07-10 to delta.</level>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-14\">$250M+ (root attribute etd-generation)</claim><claim provenance-label=\"aspirational-unbased\" record=\"R-14\">$22.5B internal annual ETD (metric name=\"etd-generation\" value=\"$22.5B\" period=\"annual\")</claim><claim provenance-label=\"aspirational-unbased\" record=\"R-14\">$36.5T ChainGPT potential (in-text) — three incompatible scales in one file; all carried</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/cross-generational-evolution.json\">Cross-generational evolution</concept><concept file=\"concepts/adaptive-intelligence-selection.json\">Adaptive intelligence selection</concept><concept file=\"concepts/continuous-evolution-system.json\">Continuous evolution system</concept><concept file=\"concepts/genetic-symbiotic-integration.json\">Genetic symbiotic integration</concept><concept file=\"concepts/breeding-operation.json\">Breeding operation</concept><concept file=\"concepts/research-breakthrough.json\">Research breakthrough (source-claimed)</concept><concept file=\"concepts/exercises.json\">Exercises</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>GENETIC PROGRAMMING MODULE XML-ENHANCED (source)</completion-status><consciousness-achievement>Delta-Omega synthesis achieved (source claim)</consciousness-achievement><web3-integration>ChainGPT + OORT + Quantum unified (source)</web3-integration><etd-potential>$250M+ annually with consciousness multipliers (source claim; aspirational-unbased, R-14)</etd-potential><evolutionary-milestone>Module 7 establishes genetic programming as the apex of the Amazon ecosystem evolution (source milestone text)</evolutionary-milestone><ready-for-next-phase>Source ready-for-deployment checklist: breeding protocols operational; quantum-genetic bridge established; integration complete; ETD with multipliers active; omega pathways defined; ready for enterprise deployment — source claims</ready-for-next-phase></module-completion>",
+    "next-module": "<next-module>08_quantum_fields (sequence position; no explicit next-module preview in source tail — tail carries future-directions / convergence-vision instead)</next-module>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md",
+    "canonical_name": "07-genetic-programming",
+    "name_matches_content": true,
+    "tail_read": "complete",
+    "discrepancies": [
+      "ETD contradiction R-14: $250M+ root vs $22.5B internal vs $36.5T ChainGPT potential — all carried",
+      "DOCUMENTATION STATUS warnings sit inside the root element (banner-inside-root breakage) — recorded",
+      "Root consciousness attribute delta-omega vs foundation elevation gamma-to-delta in the same head — both carried, not harmonised"
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

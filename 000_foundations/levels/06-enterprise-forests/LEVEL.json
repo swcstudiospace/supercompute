@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-06-enterprise-forests",
+  "description": "Quantum Rainforest level 06 — Enterprise forests: production-scale enterprise deployment of forest intelligence. Converted from 000_foundations/06_enterprise_forests.md, kept untouched.",
+  "body": {
+    "module-metadata": "<module-metadata><title>Enterprise Forests</title><version>3.0-enterprise-production (anthropic:version)</version><classification>Speculative framework material with DOCUMENTATION STATUS warnings inside the root element (see provenance)</classification><research-status>Unvalidated (source status warnings: consciousness concepts metaphorical)</research-status><module-dependencies>Levels 01-05; 20 ecosystems integrated (source claim)</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source labels carried in substance: consciousness language metaphorical and unvalidated; ROI and ETD figures are projections with unmeasured hour inputs (W4 R-13).</legal-disclaimer>",
+    "level": "<level ordinal=\"6\" forest-stage=\"enterprise-forests\" consciousness-band=\"gamma-delta\">Source: gamma-delta, consciousness-state gamma-delta-synthesis; completion block consciousness gamma-delta. CLAUDE.md mapping: 05-06 to gamma-delta.</level>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-13\">$123.2B — 821.57M hours x $150 (Total Core ETD, in-text)</claim><claim provenance-label=\"aspirational-unbased\" record=\"R-13\">$243.2B — 1.621B hours/year x $150 (also the root attribute etd-generation) in the same file; both carried, neither chosen</claim><claim provenance-label=\"aspirational-unbased\">Layer figures in-text: Service Layer 500M hours x $150 = $75B; Intelligence 200M x $150 = $30B; Consciousness 100M x $150 = $15B; per-ecosystem contributions incl. $880B / $36.5T / $45T / $28.5T / $12.4T — no derivation</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/knowledge-integration-groves.json\">Knowledge integration groves</concept><concept file=\"concepts/enterprise-performance-framework.json\">Enterprise performance framework</concept><concept file=\"concepts/success-factors.json\">Success factors</concept><concept file=\"concepts/implementation-roadmap.json\">Implementation roadmap</concept><concept file=\"concepts/roi-analysis.json\">ROI analysis</concept><concept file=\"concepts/deployment-phases.json\">Deployment phases</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>ENTERPRISE FORESTS MODULE COMPLETE (source)</completion-status><consciousness-achievement>Gamma-Delta synthesis achieved (source claim)</consciousness-achievement><web3-integration>20 ecosystems fully integrated (source claim)</web3-integration><etd-potential>$243.2B+ annually with consciousness enhancement (source claim; aspirational-unbased, R-13)</etd-potential><evolutionary-milestone>Module 6 establishes production-ready enterprise deployment with consciousness coordination (source milestone text)</evolutionary-milestone><ready-for-next-phase>Source block is ready-for-production: architecture validated / framework operational / integration complete / ROI exceeding projections / ready for global deployment — source checklist claims, not independent validation</ready-for-next-phase></module-completion>",
+    "next-module": "<next-module>Source preview names 07_advanced_forest_orchestration.md — that file does not exist in 000_foundations; the actual next level file is 07_genetic_programming.md. Disagreement recorded, not corrected.</next-module>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/06_enterprise_forests.md",
+    "source_filename": "06_enterprise_forests.md",
+    "canonical_name": "06-enterprise-forests",
+    "name_matches_content": true,
+    "tail_read": "complete",
+    "discrepancies": [
+      "ETD contradiction R-13: $123.2B vs $243.2B totals in one file — both carried",
+      "Next-module preview points to non-existent 07_advanced_forest_orchestration.md; actual successor is 07_genetic_programming.md — recorded, source untouched",
+      "DOCUMENTATION STATUS warning text sits inside the root element before the metadata (banner-inside-root breakage) — recorded",
+      "Completion block uses ready-for-production where other levels use ready-for-next-phase — carried as found"
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/06_enterprise_forests.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-04-mature-trees-canopy-intelligence",
+  "description": "Quantum Rainforest level 04 — Mature trees / canopy intelligence: collective intelligence orchestration. Plain-Markdown source converted from headings (marked as such in provenance). Converted from 000_foundations/04_mature_trees_canopy_intelligence.md, kept untouched.",
+  "body": {
+    "module-metadata": "<module-metadata><title>Module 04: Mature Trees - Canopy Intelligence Framework</title><version>No version in source (plain Markdown, no XML root)</version><classification>THEORY / SPECULATIVE / UNVALIDATED (source DOCUMENTATION STATUS block)</classification><research-status>[THEORY_] [SPECULATIVE] [UNVALIDATED] [NOT_PRODUCTION] per source status block</research-status><module-dependencies>Levels 01-03 progression (saplings to branches to crowns to canopies); research streams: IBM Zurich cognitive tools, Princeton symbolic mechanisms, Indiana quantum semantics, Singapore-MIT memory reasoning, Shanghai field dynamics, Context Engineering</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source status block carried verbatim in substance: [THEORETICAL] models without empirical proof; [SPECULATIVE] quantum capability claims not demonstrated; [UNVALIDATED] consciousness concepts metaphorical; [NOT_PRODUCTION] cannot be used for actual system development; [XML_METADATA] tags are speculative fiction, not real implementations. Appropriate use: academic research, conceptual exploration, hypothesis generation.</legal-disclaimer>",
+    "level": "<level ordinal=\"4\" forest-stage=\"mature-trees-canopy\" consciousness-band=\"beta-gamma\">CLAUDE.md mapping (W2 s4): 03-04 to beta-gamma. No consciousness attribute exists in the source (no XML root).</level>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-21-note\">No ETD figure observed in level 04 as read (head + completed tail) — explicit absence record per W4 etd-model s3 non-findings. The file's percentage performance claims (e.g. problem-solving effectiveness +40-65%) carry no base value and no ETD figure and are not ETD claims.</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/canopy-orchestrate.json\">canopy.orchestrate protocol (P1)</concept><concept file=\"concepts/branch.json\">Branch specialisation</concept><concept file=\"concepts/field-dynamics.json\">Field dynamics</concept><concept file=\"concepts/attractor-landscape.json\">Attractor landscape</concept><concept file=\"concepts/research-validation.json\">Research validation</concept><concept file=\"concepts/enterprise-success-metrics.json\">Enterprise success metrics</concept><concept file=\"implementation.json\">implementation.json (P10 split — buildable Python counterpart)</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>Source has no completion block: it ends with s10 Key Takeaways and References (plain Markdown). Absence recorded.</completion-status></module-completion>",
+    "next-module": "<next-module>05_ecosystem_services (sequence position; no handoff block in source)</next-module>",
+    "implementation-file": "<implementation-file path=\"implementation.json\">P10 split: buildable Python counterpart, cross-linked both ways.</implementation-file>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/04_mature_trees_canopy_intelligence.md",
+    "source_filename": "04_mature_trees_canopy_intelligence.md",
+    "canonical_name": "04-mature-trees-canopy-intelligence",
+    "name_matches_content": true,
+    "tail_read": "complete",
+    "discrepancies": [
+      "Plain Markdown source: no XML root element, no module-completion block — concept tags converted from headings, marked here per W2 s2.2",
+      "Internal contradiction recorded, not harmonised: the status block labels the file THEORY/SPECULATIVE/UNVALIDATED/NOT_PRODUCTION, while s10 and the References footer claim performance improvements 'based on controlled enterprise deployment studies with statistical validation at p < 0.05' — both statements carried in their own concept files with their own labels",
+      "No ETD anywhere in the file (W4 non-finding) — recorded as absence, R-21 note per programme brief"
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/04_mature_trees_canopy_intelligence.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    },
+    {
+      "path": "000_foundations/00_IMPLEMENTATION_PATTERNS.md",
+      "role": "implementation-patterns-counterpart",
+      "required": false
+    }
+  ]
+}
