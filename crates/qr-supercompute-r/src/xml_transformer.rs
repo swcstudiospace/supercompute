@@ -24,6 +24,10 @@ pub struct XmlNode {
 #[derive(Debug, Clone, PartialEq)]
 pub struct XmlError(pub String);
 
+/// Maximum nesting depth accepted by the parser; deeper input is
+/// rejected so untrusted deeply nested XML cannot overflow the stack.
+pub const MAX_XML_DEPTH: usize = 128;
+
 /// Minimal recursive-descent XML parser (documented scope in the module
 /// docs). Handles the prolog, comments, elements, attributes, text and
 /// self-closing tags; rejects mismatched/unclosed tags.
