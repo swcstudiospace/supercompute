@@ -161,7 +161,7 @@ pub fn ensemble_predict(model: &EtdModel, x: &[f64]) -> f64 {
 /// Julia `normalize_features`: per-column z-score (population std).
 pub fn normalize_features(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
     if !x.is_empty() && x.iter().any(|r| r.len() != x[0].len()) { return Err("ragged rows: all rows must have the same length".into()); }
-    if x.is_empty() { return Vec::new(); }
+    if x.is_empty() { return Ok(Vec::new()); }
     let cols = x[0].len();
     let mut means = vec![0.0; cols]; let mut stds = vec![0.0; cols];
     for c in 0..cols {
@@ -169,13 +169,13 @@ pub fn normalize_features(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
         let var = x.iter().map(|r| (r[c] - means[c]).powi(2)).sum::<f64>() / x.len() as f64;
         stds[c] = if var > 0.0 { var.sqrt() } else { 1.0 };
     }
-    x.iter().map(|r| r.iter().enumerate().map(|(c, v)| (v - means[c]) / stds[c]).collect()).collect()
+    Ok(x.iter().map(|r| r.iter().enumerate().map(|(c, v)| (v - means[c]) / stds[c]).collect()).collect())
 }
 
 /// Julia `handle_missing_values`: NaN → column mean (0 if all NaN).
 pub fn handle_missing_values(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
     if !x.is_empty() && x.iter().any(|r| r.len() != x[0].len()) { return Err("ragged rows: all rows must have the same length".into()); }
-    if x.is_empty() { return Vec::new(); }
+    if x.is_empty() { return Ok(Vec::new()); }
     let cols = x[0].len();
     let mut out = x.to_vec();
     for c in 0..cols {
@@ -183,20 +183,20 @@ pub fn handle_missing_values(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
         let mean = if vals.is_empty() { 0.0 } else { vals.iter().sum::<f64>() / vals.len() as f64 };
         for r in out.iter_mut() { if r[c].is_nan() { r[c] = mean; } }
     }
-    out
+    Ok(out)
 }
 
 /// Julia `calculate_correlation_matrix`: Pearson correlation per pair.
 pub fn calculate_correlation_matrix(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
     if !x.is_empty() && x.iter().any(|r| r.len() != x[0].len()) { return Err("ragged rows: all rows must have the same length".into()); }
-    if x.is_empty() { return Vec::new(); }
+    if x.is_empty() { return Ok(Vec::new()); }
     let cols = x[0].len();
     let mut out = vec![vec![0.0; cols]; cols];
     for i in 0..cols { for j in 0..cols {
         let (a, b): (Vec<f64>, Vec<f64>) = (x.iter().map(|r| r[i]).collect(), x.iter().map(|r| r[j]).collect());
         out[i][j] = pearson(&a, &b);
     } }
-    out
+    Ok(out)
 }
 fn pearson(a: &[f64], b: &[f64]) -> f64 {
     let ma = a.iter().sum::<f64>() / a.len() as f64;
@@ -294,15 +294,15 @@ mod tests {
     #[test]
     fn normalisation_and_missing_values() {
         let x = vec![vec![1.0, f64::NAN], vec![3.0, 4.0]];
-        let filled = handle_missing_values(&x);
+        let filled = handle_missing_values(&x).unwrap();
         assert_eq!(filled[0][1], 4.0);
-        let norm = normalize_features(&filled);
+        let norm = normalize_features(&filled).unwrap();
         assert!((norm[0][0] + 1.0).abs() < 1e-9 || (norm[0][0] - -1.0).abs() < 1e-9);
     }
 
     #[test]
     fn correlation_and_h_index() {
-        let c = calculate_correlation_matrix(&[vec![1.0, 2.0], vec![2.0, 4.0], vec![3.0, 6.0]]);
+        let c = calculate_correlation_matrix(&[vec![1.0, 2.0], vec![2.0, 4.0], vec![3.0, 6.0]]).unwrap();
         assert!((c[0][1] - 1.0).abs() < 1e-9);
         assert_eq!(calculate_h_index(&[10, 8, 5, 4, 3]), 4);
         assert_eq!(calculate_h_index(&[]), 0);
