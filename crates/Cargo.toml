@@ -2,9 +2,11 @@
 #
 # Design of record: 000_foundations meta-framework architecture §6.1 lists
 # twelve `qr-*` crates. The first W3 PR created the five leaf crates; the
-# mid-tier PR adds qr-defi, qr-protocol and qr-command-runtime. Later W3
-# PRs add the remaining members (qr-rainforest-core, qr-warp-terminal,
-# qr-warp-revenue, qr-supercompute-r) and extend this member list.
+# mid-tier PR adds qr-defi, qr-protocol and qr-command-runtime. This W3
+# part C PR adds the remaining §6.1 members (qr-rainforest-core,
+# qr-warp-terminal, qr-warp-revenue, qr-supercompute-r) plus
+# qr-wasm-kernels — the 13th crate, for the one Julia file the §6.1 map
+# left unassigned (minimal_julia_wasm_test.jl).
 [workspace]
 resolver = "2"
 members = [
@@ -16,4 +18,9 @@ members = [
     "qr-defi",
     "qr-protocol",
     "qr-command-runtime",
+    "qr-rainforest-core",
+    "qr-warp-revenue",
+    "qr-warp-terminal",
+    "qr-supercompute-r",
+    "qr-wasm-kernels",
 ]

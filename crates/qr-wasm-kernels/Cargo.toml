@@ -1,0 +1,7 @@
+[package]
+name = "qr-wasm-kernels"
+version = "0.1.0"
+edition = "2021"
+description = "WASM-oriented numeric kernels — Rust rewrite of minimal_julia_wasm_test.jl (MinimalWASMTest)"
+
+[dependencies]
