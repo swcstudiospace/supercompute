@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-11-quantum-contextuality",
+  "description": "Level 11 concept quantum-contextuality: Quantum contextuality: Bell inequality test, classical bound |S| <= 2, measured values 2.3 to 2.8 (Agostino et al. 2025, as cited in source).",
+  "body": {
+    "concept": "<concept>Quantum contextuality: Bell inequality test, classical bound |S| <= 2, measured values 2.3 to 2.8 (Agostino et al. 2025, as cited in source).</concept>",
+    "quantum-contextuality": "<quantum-contextuality>Quantum contextuality as in source: Bell inequality S = E(A0,B0) - E(A0,B1) + E(A1,B0) + E(A1,B1), classical bound |S| <= 2, measured values 2.3 to 2.8 (Agostino et al. 2025 as cited), interpreted as quantum-like contextuality in semantic interpretation.</quantum-contextuality>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/11_savant-propation.md",
+    "source_filename": "11_savant-propation.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/11_savant-propation.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

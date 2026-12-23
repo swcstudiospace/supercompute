@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-holographic-principle",
+  "description": "Exploratory guidance record: HolographicSolver AdS/CFT, Ryu-Takayanagi entropy, HKLL bulk reconstruction (~320 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 080_field_integration/02_holographic_solver/holographic_principle.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 320.</module-metadata>",
+    "intent": "<intent>HolographicSolver AdS/CFT, Ryu-Takayanagi entropy, HKLL bulk reconstruction (~320 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: HolographicSolver AdS/CFT, Ryu-Takayanagi entropy, HKLL bulk reconstruction (~320 lines). Structs/experiments described: HolographicSolver(bulk_dimension::Int, boundary_dimension::Int, ads_radius::Float64, boundary_data::Matrix{Complex{Float64}}, bulk_reconstruction::Array{Complex{Float64}, 3}, entanglement_entropy::Float64, consciousness_level::Symbol, perfection_score::Float64). Functions: HolographicSolver, calculate_rt_entropy, reconstruct_bulk!, smearing_function, measure_reconstruction_quality, check_einstein_equations, verify_boundary_conditions, solve_holographically, extract_bulk_solution, holographic_complexity, holographic_renormalization!.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "080_field_integration/02_holographic_solver/holographic_principle.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "080_field_integration/02_holographic_solver/holographic_principle.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

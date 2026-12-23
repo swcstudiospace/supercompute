@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-16-loop-quantum-gravity-spin-network",
+  "description": "Level 16 concept: Network3 quantum spin network computing.",
+  "body": {
+    "spin-network": "<spin-network>Network3's claimed 340,000 compute nodes as quantum spins with discrete states (j = 1/2, 1, 3/2, ...), quantized edges, Planck area/volume quanta, discrete evolution operators; claimed $16.2B/year ETD (aspirational-unbased, LEVEL.json).</spin-network>",
+    "protocol": "<protocol id=\"discrete-quantum-computation\"><intent>Execute computation through discrete spin-network state transitions only.</intent><input>{ spin_network, DiscreteQuantumComputeRequest }</input><process><step order=\"1\">Validate all parameters are discrete; reject otherwise</step><step order=\"2\">Select optimal spin nodes; prepare discrete initial states</step><step order=\"3\">Apply discrete quantum operations, updating node states each step</step><step order=\"4\">Measure discrete final states and synthesise results</step></process><output>{ DiscreteQuantumComputeResult with discrete quantum advantage and ETD as computed by the source }</output></protocol>",
+    "code-example": "<code-example language=\"julia\">struct Network3QuantumSpinNetwork (etd_generation_rate 16.2e9, source target); create_network3_quantum_spin_network builds 340,000 spin nodes - source code carried as text, THEORETICAL labels intact.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/16_gravimetric-computational-loops.md",
+    "source_filename": "16_gravimetric-computational-loops.md",
+    "canonical_name": "16-loop-quantum-gravity",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "ETD breakdown inconsistency: revenue streams list Network3 $16.2B + GEODNET $11.3B + Helium $8.5B = $36.0B, plus a 'Discrete Quantum Bonuses' stream of $9.9B, yet the 'Total Discrete Quantum ETD' stream is still $36B - bonuses are both added (in the code model, 22%+28%+33% on $36B would give about $65.9B) and not added (in the breakdown total). All forms carried, none chosen.",
+      "Source labels its references: reference 3 publication is 'Hypothetical publication - requires real research'; implementation resources carry statuses theoretical/conceptual/research-needed/speculative - carried unchanged."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/16_gravimetric-computational-loops.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

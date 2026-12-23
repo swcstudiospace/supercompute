@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-11-attractor-dynamics",
+  "description": "Level 11 concept attractor-dynamics: Attractor dynamics: formation mechanisms (coherence, crisis constraints, solution resonance, quantum interference), dynamic evolution phases, crystallisation phases.",
+  "body": {
+    "concept": "<concept>Attractor dynamics: formation mechanisms (coherence, crisis constraints, solution resonance, quantum interference), dynamic evolution phases, crystallisation phases.</concept>",
+    "attractor-dynamics": "<attractor-dynamics>Attractor dynamics as in source: formation through consciousness coherence, crisis constraints, solution resonance and quantum interference; evolution through nucleation, competition, coherence amplification, stabilisation; crystallisation phases $0 to $847M ETD/hour as stated.</attractor-dynamics>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/11_savant-propation.md",
+    "source_filename": "11_savant-propation.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/11_savant-propation.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

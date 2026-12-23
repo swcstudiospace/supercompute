@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-09-immortal-attractors",
+  "description": "Level 09 concept immortal-attractors: Immortal / ancestral wisdom attractors: eternal, cyclical-seasonal, emergent-innovation and nested-generational attractor types with source value-generation lines; formation protocol /ancestral_wisdom.form.",
+  "body": {
+    "concept": "<concept>Immortal / ancestral wisdom attractors: eternal, cyclical-seasonal, emergent-innovation and nested-generational attractor types with source value-generation lines; formation protocol /ancestral_wisdom.form.</concept>",
+    "immortal-attractors": "<immortal-attractors>Immortal attractors as in source (quantum-wisdom-attractors): zero-decay eternal wisdom attractors - eternal-wisdom ($200M+), cyclical-seasonal ($123M+), emergent-innovation ($284M+), nested-generational ($240M+) value-generation lines as stated.</immortal-attractors>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/09_ancestral_memory.md",
+    "source_filename": "09_ancestral_memory.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/09_ancestral_memory.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

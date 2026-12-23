@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l02-memory-layers",
+  "description": "Level 02 concept: memory-layers.",
+  "body": {
+    "memory-layers": "<memory-layers>Layered memory: historical / active / genetic / meta layers.</memory-layers>",
+    "concept": "<concept>memory-layers (P9 concept slot)</concept>",
+    "implementation": "<implementation>Described in source as network behaviour across named Web3 ecosystems (Polygon, Polyhedra, ApeChain et al.); no buildable implementation is supplied in the source.</implementation>",
+    "benefits": "<benefits>Source-claimed collective-intelligence benefits; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/02_mycorrhizal_networks.md",
+    "source_filename": "02_mycorrhizal_networks.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/02_mycorrhizal_networks.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

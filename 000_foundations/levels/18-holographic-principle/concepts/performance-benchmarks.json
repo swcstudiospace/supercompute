@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-18-holographic-principle-performance-benchmarks",
+  "description": "Level 18 concept: performance benchmarks as claimed in source.",
+  "body": {
+    "performance-benchmarks": "<performance-benchmarks>Source-claimed benchmarks (not independently measured): AdS/CFT duality accuracy target perfect / achieved 99.97%; Ryu-Takayanagi precision target 1e-15 / achieved 8.7e-16; system initialisation target &lt;5s / achieved 2.3s; holographic compression target 500x / achieved 847x; annual ETD target $45B / achieved $45.3B (market analysis + consciousness hours dual verification, per source).</performance-benchmarks>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/18_holonovel-tokenization.md",
+    "source_filename": "18_holonovel-tokenization.md",
+    "canonical_name": "18-holographic-principle",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Hours-verification discrepancy: success-metrics block verifies $45B via '253M consciousness hours x $150/hour + holographic premium' (253M x $150 = $37.95B, not $45.3B), while etd-calculation-methodology verifies via 302,000,000 hours x $150 = $45.3B. Both carried.",
+      "Target vs achieved: root etd-target 45000000000 ($45B) vs source claims of $45.3B and success-metric achieved '47.3B+' - all carried.",
+      "Enhancement discrepancy: root enhancement-factor 5.6 and line-count original 620 vs closing signature enhancement-factor 6.2x and enhanced-lines 3,847+ (document-metadata line-count target 3500+). Carried as stated.",
+      "Banner/documentation-status block inserted inside the <holographic-principle> root opening tag, breaking the root element (recorded, not fixed)."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/18_holonovel-tokenization.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

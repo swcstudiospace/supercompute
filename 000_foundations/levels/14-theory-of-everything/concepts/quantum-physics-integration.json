@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-14-quantum-physics-integration",
+  "description": "Level 14 concept quantum-physics-integration: Quantum physics integration: mathematical mappings quantum-to-species, species-to-forest, forest-to-quantum-feedback with formulations and variable definitions.",
+  "body": {
+    "concept": "<concept>Quantum physics integration: mathematical mappings quantum-to-species, species-to-forest, forest-to-quantum-feedback with formulations and variable definitions.</concept>",
+    "code-example": "<code-example language=\"text\">Formulations as in source: |Psi_planet> = sum_i c_i |species_i> -> S = f(|Psi_planet>); F_ecosystem(lat,lon,alt) = g(S, Bio_ops(S)) = sum_j w_j phi_j(lat,lon,alt); |Psi'_planet> = U_evolutionary(F_ecosystem) |Psi_planet>.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/14_the-burden-of-knowledge.md",
+    "source_filename": "14_the-burden-of-knowledge.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/14_the-burden-of-knowledge.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

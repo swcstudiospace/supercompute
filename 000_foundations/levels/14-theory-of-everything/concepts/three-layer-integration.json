@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-14-three-layer-integration",
+  "description": "Level 14 concept three-layer-integration: Three-layer integration (source element three-consciousness-layers): forest consciousness (gamma), species consciousness (beta-gamma, 400,000 species), quantum consciousness (omega) - definitions, capabilities and limitations.",
+  "body": {
+    "concept": "<concept>Three-layer integration (source element three-consciousness-layers): forest consciousness (gamma), species consciousness (beta-gamma, 400,000 species), quantum consciousness (omega) - definitions, capabilities and limitations.</concept>",
+    "three-layer-integration": "<three-layer-integration>Three-layer integration as in source (three-consciousness-layers): forest layer (continental ecosystem attractors, gamma), species layer (400,000 specialised intelligences, beta-gamma), quantum layer (universe-scale superposition actualised through biological measurement, omega).</three-layer-integration>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/14_the-burden-of-knowledge.md",
+    "source_filename": "14_the-burden-of-knowledge.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/14_the-burden-of-knowledge.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

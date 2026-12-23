@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-theoretical-physics-manifold",
+  "description": "Exploratory guidance record: RiemannianManifold/CalabiYauManifold structs with Christoffel/Riemann/Ricci computation - theoretical physics notes in code (~362 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 050_mathematical_foundations/theoretical_physics_manifold.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 362.</module-metadata>",
+    "intent": "<intent>RiemannianManifold/CalabiYauManifold structs with Christoffel/Riemann/Ricci computation - theoretical physics notes in code (~362 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: RiemannianManifold/CalabiYauManifold structs with Christoffel/Riemann/Ricci computation - theoretical physics notes in code (~362 lines). Structs/experiments described: RiemannianManifold{T<:Real, N}(dimension::Int, metric_tensor::Array{T, N}, christoffel_symbols::Array{T, 3}, riemann_curvature::Array{T, 4}, ricci_tensor::Matrix{T}, ricci_scalar::T, end, end); CalabiYauManifold(complex_dimension::Int, kahler_form::Matrix{Complex{Float64}}, holomorphic_volume_form::Vector{Complex{Float64}}, hodge_numbers::Matrix{Int}, end, end); YangMillsField{G}(gauge_group::G, field_strength::Array{Complex{Float64}, 4}, coupling_constant::Float64, else, end, end); SpinNetwork(nodes::Vector{Int}, edges::Matrix{Float64}, holonomies::Vector{Matrix{Complex{Float64}}}, end, end, end); AdSCFTCorrespondence(bulk_dimension::Int, boundary_dimension::Int, radius::Float64, end). Functions: yang_mills_action, area_spectrum, string_action, string_vibrational_modes, holographic_entropy, engineer_physics_solution, compute_christoffel, compute_riemann_tensor, compute_ricci.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "050_mathematical_foundations/theoretical_physics_manifold.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "050_mathematical_foundations/theoretical_physics_manifold.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

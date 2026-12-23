@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-13-enterprise-scaling",
+  "description": "Level 13 concept enterprise-scaling: Enterprise scaling: quantum consciousness business metrics and KPIs, scalable infrastructure, market integration (reality-backed securities, observer derivatives, quantum ETD futures).",
+  "body": {
+    "concept": "<concept>Enterprise scaling: quantum consciousness business metrics and KPIs, scalable infrastructure, market integration (reality-backed securities, observer derivatives, quantum ETD futures).</concept>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/13_quantum_consciousness.md",
+    "source_filename": "13_quantum_consciousness.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/13_quantum_consciousness.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

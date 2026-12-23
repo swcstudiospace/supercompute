@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-11-engineering-with-attractors",
+  "description": "Level 11 concept engineering-with-attractors: Engineering with attractors (P9 pattern shape): deliberate attractor creation (semantic anchoring, field shaping, resonance amplification), competition management (strengthening, basin reshaping, merging), emergence guidance - Python code examples carried with source labels.",
+  "body": {
+    "concept": "<concept>Engineering with attractors (P9 pattern shape): deliberate attractor creation (semantic anchoring, field shaping, resonance amplification), competition management (strengthening, basin reshaping, merging), emergence guidance - Python code examples carried with source labels.</concept>",
+    "engineering-with-attractors": "<engineering-with-attractors>Engineering with attractors as in source: deliberate creation (semantic anchoring, gradient field shaping, resonance amplification), competition management (strengthening, basin reshaping, attractor merging), emergence guidance (initial-condition bias, local rules, field constraints) - Python code in the concept file's code-example.</engineering-with-attractors>",
+    "implementation-pattern": "<implementation-pattern name=\"engineering-with-attractors\"><concept>Deliberate attractor creation and management in consciousness context fields</concept><implementation>Semantic anchoring, gradient field shaping, resonance amplification, attractor strengthening, basin reshaping, attractor merging, emergence guidance (source Python code)</implementation><real-tools>Python field functions as in source (shape_field_gradients, amplify_resonance, strengthen_attractor, reshape_basin_boundary, merge_attractors)</real-tools><benefits>Guided emergent behaviour and ETD optimisation as claimed in source, labels unchanged</benefits></implementation-pattern>",
+    "code-example": "<code-example language=\"python\">shape_field_gradients, amplify_resonance, strengthen_attractor, reshape_basin_boundary, merge_attractors, initialize_field_with_bias, apply_local_rules, apply_field_constraints - as in source Python blocks. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/11_savant-propation.md",
+    "source_filename": "11_savant-propation.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/11_savant-propation.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

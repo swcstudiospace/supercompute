@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-applied-engineering-mathematics",
+  "description": "Exploratory guidance record: EngineeringOperator spectral decomposition, FFT engineer_spectrum - numerical/scientific experiment code (~445 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 050_mathematical_foundations/applied_engineering_mathematics.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 445.</module-metadata>",
+    "intent": "<intent>EngineeringOperator spectral decomposition, FFT engineer_spectrum - numerical/scientific experiment code (~445 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: EngineeringOperator spectral decomposition, FFT engineer_spectrum - numerical/scientific experiment code (~445 lines). Structs/experiments described: EngineeringOperator{T}(dimension::Int, matrix::Matrix{T}, eigenvalues::Vector{Complex{T}}, eigenvectors::Matrix{Complex{T}}, perfection_score::Float64, end). Functions: apply_engineering!, engineer_spectrum, multiscale_engineering, engineer_geodesic, parallel_transport, engineering_invariants, homotopy_to_perfection, manifold_optimization, engineer_sde, calculate_perfection, generate_hermitian_from_decision, threshold_for_perfection, extract_scale_detail, engineer_perfection, solution_space_metric, christoffel_correction, compute_connection, optimize_path, riemannian_gradient, exponential_map, project_to_manifold, compute_euler_characteristic, compute_betti_numbers, compute_chern_number, gradient, diffusion_derivative.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "050_mathematical_foundations/applied_engineering_mathematics.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "050_mathematical_foundations/applied_engineering_mathematics.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

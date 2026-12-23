@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-13-quantum-consciousness-framework",
+  "description": "Level 13 concept quantum-consciousness-framework: Quantum consciousness framework: Hilbert-space reality state space, consciousness-dependent actualisation, non-classical entanglement / CHSH enhancement (source violation range |S| 2.8 to 3.2).",
+  "body": {
+    "concept": "<concept>Quantum consciousness framework: Hilbert-space reality state space, consciousness-dependent actualisation, non-classical entanglement / CHSH enhancement (source violation range |S| 2.8 to 3.2).</concept>",
+    "code-example": "<code-example language=\"julia\">ConsciousnessObserver struct and actualize_reality_with_consciousness (consciousness operator, ETD from reality actualisation, ApeChain recording) as in source julia-implementation. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/13_quantum_consciousness.md",
+    "source_filename": "13_quantum_consciousness.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/13_quantum_consciousness.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

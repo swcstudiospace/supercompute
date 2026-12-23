@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-13-oasis-confidential-consciousness",
+  "description": "Level 13 concept oasis-confidential-consciousness: Oasis confidential consciousness: TEE-based privacy-preserving awareness (Intel SGX), multi-party consciousness computation; etd-target $13.5M annual as stated in source.",
+  "body": {
+    "concept": "<concept>Oasis confidential consciousness: TEE-based privacy-preserving awareness (Intel SGX), multi-party consciousness computation; etd-target $13.5M annual as stated in source.</concept>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/13_quantum_consciousness.md",
+    "source_filename": "13_quantum_consciousness.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/13_quantum_consciousness.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

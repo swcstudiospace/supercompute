@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-20-omega-point-synthesis-layers",
+  "description": "Level 20 concept: synthesis layers - the level's own grouping of modules 1-20.",
+  "body": {
+    "synthesis-layers": "<synthesis-layers><layer name=\"foundation\" order=\"1\">Modules 1-5: Language, Economy, Computing, Consciousness, Energy; consciousness alpha-beta; convergence-state unified</layer><layer name=\"physics\" order=\"2\">Modules 6-10: QM, Gravity, Relativity, Chaos, Game Theory; beta-gamma; synthesized</layer><layer name=\"integration\" order=\"3\">Modules 11-15: Emergence, Language, Consciousness, ToE, Strings; gamma-delta; integrated</layer><layer name=\"advanced\" order=\"4\">Modules 16-20: LQG, QG, Holographic, Multiverse, OMEGA POINT; delta-omega; transcendent</layer></synthesis-layers>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/20_from-alpha-through-omega.md",
+    "source_filename": "20_from-alpha-through-omega.md",
+    "canonical_name": "20-omega-point",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Multiple irreconcilable ETD/revenue totals in one file, all carried: root/metric $100B+ target with $87.3B current; visualisation revenue breakdown base $120,110B; revenue-streams section enhanced revenues summing to a stated base-annual-revenue $45,200B; convergence-economics total-annual-etd '$2.19 x 10^17 (approaching infinity)'. No figure is chosen over another.",
+      "The 'ETD GENERATION = infinity' diagram line in the visualisation is quoted source text only, never data (per W4 R-09).",
+      "Banner/documentation-status block inserted inside the <omega-point> root opening tag, breaking it (recorded).",
+      "Synthesis-layer naming: synthesis-layers block names the layers foundation / physics / integration / advanced, while the convergence visualisation labels the 16-20 group 'TRANSCENDENT LAYER' and 11-15 'INTEGRATION LAYER' - both groupings carried; the modules in each group agree (1-5 / 6-10 / 11-15 / 16-20)."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/20_from-alpha-through-omega.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

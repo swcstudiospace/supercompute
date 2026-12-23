@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l03-performance-metrics",
+  "description": "Level 03 concept: performance-metrics.",
+  "body": {
+    "performance-metrics": "<performance-metrics>Performance metrics as stated in source (incl. 4.2x growth acceleration claim and per-ring ETD rates 850/450/180/45 hrs/month) — unmeasured, aspirational-unbased.</performance-metrics>",
+    "concept": "<concept>performance-metrics (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/03_saplings_growth_trajectories.md",
+    "source_filename": "03_saplings_growth_trajectories.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/03_saplings_growth_trajectories.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

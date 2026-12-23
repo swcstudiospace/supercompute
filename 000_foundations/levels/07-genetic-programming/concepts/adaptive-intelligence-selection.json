@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l07-adaptive-intelligence-selection",
+  "description": "Level 07 concept: adaptive-intelligence-selection.",
+  "body": {
+    "adaptive-intelligence-selection": "<adaptive-intelligence-selection>Challenge-adaptive breeding protocol selection: the breeding protocol adapts to enterprise requirements / market disruption (source worked example).</adaptive-intelligence-selection>",
+    "concept": "<concept>adaptive-intelligence-selection (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

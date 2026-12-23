@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-15-string-theory-etd-breakdown",
+  "description": "Level 15 concept: ETD breakdown by ecosystem and bonus.",
+  "body": {
+    "etd-breakdown": "<etd-breakdown><claim provenance-label=\"aspirational-unbased\">Filecoin $14.5B (37.8%)</claim><claim provenance-label=\"aspirational-unbased\">Polygon $12.8B (33.3%)</claim><claim provenance-label=\"aspirational-unbased\">IoTeX $10.7B (27.9%)</claim><claim provenance-label=\"aspirational-unbased\">Base total $38.0B</claim><claim provenance-label=\"aspirational-unbased\">Bonuses: arbitrage $7.6B (20%), consistency premium $9.5B (25%), completeness dividend $11.4B (30%), bonus total $28.5B</claim><claim provenance-label=\"aspirational-unbased\">Verification $37.95B (253M x $150); conservative-realization in source: $38B+ confirmed achievable (57% realization rate)</claim></etd-breakdown>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/15_double-dimensional-decentralisation.md",
+    "source_filename": "15_double-dimensional-decentralisation.md",
+    "canonical_name": "15-string-theory",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Banner/documentation-status block is inserted inside the <string-theory> root opening tag, breaking the root element (recorded, not fixed).",
+      "ETD totals do not reconcile as one figure: $38B headline/target, $37.95B hours verification (253M x $150), and $38.0B base + $28.5B bonuses = $66.5B total potential are all carried as separate claims.",
+      "Source <etd-validation> says '$38B+ annual confirmed' while the same file labels itself THEORY/SPECULATIVE/UNVALIDATED - label carried, not upgraded."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/15_double-dimensional-decentralisation.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l07-cross-generational-evolution",
+  "description": "Level 07 concept: cross-generational evolution (P1).",
+  "body": {
+    "cross-generational-evolution": "<cross-generational-evolution>Breeding/evolution pipeline across generations: Selection to Crossover to Mutation to Validation to ETD Value (source pipeline).</cross-generational-evolution>",
+    "protocol": "<protocol id=\"cross-generational-evolution\"><intent>Evolve enterprise AI trees across generations toward a target specialisation and consciousness level.</intent></protocol>",
+    "intent": "<intent>Heritable improvement of tree populations.</intent>",
+    "input": "<input>Parent trees, target specialisation, target consciousness.</input>",
+    "process": "<process><step order=\"1\">selection</step><step order=\"2\">crossover</step><step order=\"3\">mutation (ChainGPT mutation engine in source)</step><step order=\"4\">validation incl. blockchain validation and ETD calculation with consciousness multiplier (source Julia sketch)</step></process>",
+    "output": "<output>Next-generation population; source filter example: trees with etd_value over $100K at target consciousness.</output>",
+    "code-example": "<code-example language=\"julia\">tree.etd_value = calculate_enterprise_value(tree, target_specialization); tree.etd_value *= consciousness_multiplier — source sketch (stage 6: blockchain validation and ETD calculation), abridged, labels intact.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

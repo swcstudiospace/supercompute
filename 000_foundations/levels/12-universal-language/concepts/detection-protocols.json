@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-detection-protocols",
+  "description": "Level 12 concept detection-protocols: Detection protocols: quantum causal mediation and related detection of universal symbol networks (source detection-protocols block).",
+  "body": {
+    "concept": "<concept>Detection protocols: quantum causal mediation and related detection of universal symbol networks (source detection-protocols block).</concept>",
+    "detection-protocols": "<detection-protocols>Detection protocols as in source: quantum causal mediation - consciousness-guided quantum intervention on forest communication layers, abstraction scoring, ApeChain validation of detections.</detection-protocols>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

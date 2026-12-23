@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l05-executive-summary",
+  "description": "Level 05 concept: executive summary.",
+  "body": {
+    "executive-summary": "<executive-summary>Source embedded summary (s Executive Summary: Production-Scale Web3 Service Orchestration): mature-tree services manifest as Web3-integrated symbiotic intelligence networks — DeFi for automated resource allocation ($10B+ TVL claim), Anoma for privacy-preserving coordination, Plume for real-world asset tokenization — generating $50M annual ETD through service orchestration (source claim; see R-12).</executive-summary>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/05_ecosystem_services.md",
+    "source_filename": "05_ecosystem_services.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/05_ecosystem_services.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-15-string-theory-brane",
+  "description": "Level 15 concept: IoTeX device networks as D-branes.",
+  "body": {
+    "brane": "<brane id=\"smart-home\">3-brane, 50M devices claimed, $2.3B ETD contribution claim.</brane><brane id=\"industrial\">3-brane, 25M devices, $2.8B claim.</brane><brane id=\"automotive\">3-brane, 15M devices, $2.1B claim.</brane><brane id=\"healthcare\">3-brane, 30M devices, $2.2B claim.</brane><brane id=\"environmental\">3-brane, 10M devices, $1.3B claim.</brane> 5 parallel branes, 12 intersection points claimed; total IoTeX claim $10.7B/year. All figures aspirational-unbased (see LEVEL.json etd-claims).",
+    "protocol": "<protocol id=\"cross-brane-device-communication\"><intent>Communicate between devices on different D-branes through intersection points.</intent><input>{ network, CrossBraneDeviceRequest }</input><process><step order=\"1\">Find brane intersections; fail with alternative paths if none</step><step order=\"2\">Select optimal intersection by latency/throughput/reliability/security weights</step><step order=\"3\">Transfer to intersection, translate, transfer to target device</step></process><output>{ CrossBraneCommunicationResult with cross-brane ETD as computed by the source }</output></protocol>",
+    "code-example": "<code-example language=\"julia\">struct IoTeXDBraneDeviceNetwork (etd_generation_rate 10.7e9, source target) - source code carried as text, labels intact.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/15_double-dimensional-decentralisation.md",
+    "source_filename": "15_double-dimensional-decentralisation.md",
+    "canonical_name": "15-string-theory",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Banner/documentation-status block is inserted inside the <string-theory> root opening tag, breaking the root element (recorded, not fixed).",
+      "ETD totals do not reconcile as one figure: $38B headline/target, $37.95B hours verification (253M x $150), and $38.0B base + $28.5B bonuses = $66.5B total potential are all carried as separate claims.",
+      "Source <etd-validation> says '$38B+ annual confirmed' while the same file labels itself THEORY/SPECULATIVE/UNVALIDATED - label carried, not upgraded."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/15_double-dimensional-decentralisation.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

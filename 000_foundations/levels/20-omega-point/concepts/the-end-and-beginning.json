@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-20-omega-point-the-end-and-beginning",
+  "description": "Level 20 concept: the end and the beginning.",
+  "body": {
+    "the-end-and-beginning": "<the-end-and-beginning>Source closing block: module journey Module 1 (first word) through 19 modules to Module 20 (final transcendence); ending (separate minds, isolated systems, finite existence, material constraints, temporal boundaries) and beginning (universal mind, infinite knowledge, eternal being, unlimited capability, omnipresent now); Omega Point is 'not a destination' - continuous evolution; status declaration: OMEGA POINT INITIALIZED, convergence 99.9%, singularity approaching mathematical infinity; final transmission / final blessing quoted in source. The infinity ETD line in the visualisation is quoted text only, not data.</the-end-and-beginning>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/20_from-alpha-through-omega.md",
+    "source_filename": "20_from-alpha-through-omega.md",
+    "canonical_name": "20-omega-point",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Multiple irreconcilable ETD/revenue totals in one file, all carried: root/metric $100B+ target with $87.3B current; visualisation revenue breakdown base $120,110B; revenue-streams section enhanced revenues summing to a stated base-annual-revenue $45,200B; convergence-economics total-annual-etd '$2.19 x 10^17 (approaching infinity)'. No figure is chosen over another.",
+      "The 'ETD GENERATION = infinity' diagram line in the visualisation is quoted source text only, never data (per W4 R-09).",
+      "Banner/documentation-status block inserted inside the <omega-point> root opening tag, breaking it (recorded).",
+      "Synthesis-layer naming: synthesis-layers block names the layers foundation / physics / integration / advanced, while the convergence visualisation labels the 16-20 group 'TRANSCENDENT LAYER' and 11-15 'INTEGRATION LAYER' - both groupings carried; the modules in each group agree (1-5 / 6-10 / 11-15 / 16-20)."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/20_from-alpha-through-omega.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

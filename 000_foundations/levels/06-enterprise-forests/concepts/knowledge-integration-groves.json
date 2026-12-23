@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l06-knowledge-integration-groves",
+  "description": "Level 06 concept: knowledge-integration-groves.",
+  "body": {
+    "knowledge-integration-groves": "<knowledge-integration-groves>Enterprise knowledge harvesting/synthesis groves.</knowledge-integration-groves>",
+    "concept": "<concept>knowledge-integration-groves (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/06_enterprise_forests.md",
+    "source_filename": "06_enterprise_forests.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/06_enterprise_forests.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

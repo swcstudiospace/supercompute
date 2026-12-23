@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-holoworld-metaverse-visualization",
+  "description": "Level 08 concept holoworld-metaverse-visualization: HoloWorld immersive metaverse visualisation of quantum fields; Julia HoloWorldQuantumField implementation; source ETD line 40M hours/year x $150 = $6B.",
+  "body": {
+    "concept": "<concept>HoloWorld immersive metaverse visualisation of quantum fields; Julia HoloWorldQuantumField implementation; source ETD line 40M hours/year x $150 = $6B.</concept>",
+    "code-example": "<code-example language=\"julia\">HoloWorldQuantumField struct and render_quantum_field! (particles, field lines, ETD from educational value). Source diagram ETD line: 40M hours/year x $150 = $6B; 100K researchers. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

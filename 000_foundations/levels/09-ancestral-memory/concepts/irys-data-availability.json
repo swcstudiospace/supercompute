@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-09-irys-data-availability",
+  "description": "Level 09 concept irys-data-availability: Irys data availability: provenance layer, 99.999% uptime, replicated nodes; Julia IrysDataAvailability implementation; source ETD line 50M hours/year x $150 = $7.5B.",
+  "body": {
+    "concept": "<concept>Irys data availability: provenance layer, 99.999% uptime, replicated nodes; Julia IrysDataAvailability implementation; source ETD line 50M hours/year x $150 = $7.5B.</concept>",
+    "code-example": "<code-example language=\"julia\">IrysDataAvailability / IrysNode / ProvenanceData structs and ensure_memory_availability! (replication across nodes with provenance). Source ETD line: 50M hours/year x $150 = $7.5B. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/09_ancestral_memory.md",
+    "source_filename": "09_ancestral_memory.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/09_ancestral_memory.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

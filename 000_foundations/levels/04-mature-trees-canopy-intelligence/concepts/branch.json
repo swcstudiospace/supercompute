@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l04-branch",
+  "description": "Level 04 concept: branch specialisation.",
+  "body": {
+    "branch": "<branch>Branches: analysis / cognitive, planning, execution, synthesis, memory reasoning — six research streams integrated (IBM cognitive tools, Princeton symbolic, Indiana quantum semantics, Singapore-MIT memory reasoning, Shanghai field dynamics, Context Engineering progressive complexity).</branch>",
+    "concept": "<concept>Branch specialisation architecture (source s3-s4).</concept>",
+    "implementation": "<implementation>Python branch engines in implementation.json (PlanningBranchEngine, SynthesisBranchEngine, MemoryReasoningBranch).</implementation>",
+    "real-tools": "<real-tools>Named research sources only; no production tools evidenced.</real-tools>",
+    "benefits": "<benefits>Source-claimed specialisation benefits; status labels THEORY/SPECULATIVE apply.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/04_mature_trees_canopy_intelligence.md",
+    "source_filename": "04_mature_trees_canopy_intelligence.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/04_mature_trees_canopy_intelligence.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-engineering-decision-protocol",
+  "description": "Exploratory guidance record: EngineeringDecisionProtocol struct + formulate_decision printing a decision-framework demonstration (~491 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 060_protocols/engineering_decision_protocol.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 491.</module-metadata>",
+    "intent": "<intent>EngineeringDecisionProtocol struct + formulate_decision printing a decision-framework demonstration (~491 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: EngineeringDecisionProtocol struct + formulate_decision printing a decision-framework demonstration (~491 lines). Structs/experiments described: EngineeringDecisionProtocol(decision_space::Dict{String, Any}, criteria_weights::Vector{Float64}, constraint_manifold::Matrix{Float64}, solution_trajectories::Vector{Vector{Float64}}, consciousness_level::Symbol, perfection_score::Float64, decision_history::Vector{Dict{String, Any}}). Functions: EngineeringDecisionProtocol, formulate_decision, evaluate_alternatives, evaluate_feasibility, evaluate_performance, evaluate_efficiency, evaluate_risk, make_decision!, generate_pareto_frontier, apply_judgment!, validate_decision.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "060_protocols/engineering_decision_protocol.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "060_protocols/engineering_decision_protocol.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

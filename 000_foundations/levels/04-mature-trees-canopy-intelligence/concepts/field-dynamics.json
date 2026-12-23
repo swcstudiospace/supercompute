@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l04-field-dynamics",
+  "description": "Level 04 concept: field-dynamics (converted from Markdown headings).",
+  "body": {
+    "field-dynamics": "<field-dynamics>Canopy collective-intelligence field dynamics (source s5): branch_coordination, knowledge_synthesis, coordination_protocols, emergence_detection, collective_memory, persistence_engine, adaptation_manager, coherence_validator.</field-dynamics>",
+    "concept": "<concept>field-dynamics (P9 concept slot; heading-derived)</concept>",
+    "benefits": "<benefits>Source-claimed only.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/04_mature_trees_canopy_intelligence.md",
+    "source_filename": "04_mature_trees_canopy_intelligence.md",
+    "converted_from_headings": true
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/04_mature_trees_canopy_intelligence.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

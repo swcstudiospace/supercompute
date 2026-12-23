@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-21-applied-scientific-programming",
+  "description": "Quantum Rainforest level 21 (coda) - Applied Scientific Programming: the Supercompute paradigm. Converted from 000_foundations/21_applied_scientific_programming.md, kept untouched.",
+  "body": {
+    "module-metadata": "<module-metadata>Module 21: Applied Scientific Programming - The Supercompute ParadigmPlain Markdown source, no version/root element in source<classification>THEORY / SPECULATIVE / UNVALIDATED (source documentation status)</classification><research-status>THEORETICAL - requires research validation; code snippets illustrative, not tested (source label CODE_EXAMPLES)</research-status><module-dependencies>None stated; a coda re-using the alpha-to-omega progression (its own s6)</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source's own labels, carried unchanged: Status [THEORY_] [SPECULATIVE] [UNVALIDATED]; THEORETICAL mathematical models without empirical proof; SPECULATIVE claims about quantum computing capabilities not demonstrated; UNVALIDATED AI consciousness concepts are metaphorical; NOT_PRODUCTION - cannot be used for actual system development; XML tags are speculative fiction / XML_METADATA, not real implementations. Appropriate use per source: academic research, conceptual exploration, hypothesis generation. Source additionally labels code examples: CODE_EXAMPLES - code snippets are illustrative, not tested.</legal-disclaimer>",
+    "level": "<level ordinal=\"21\" forest-stage=\"applied-scientific-programming\" consciousness-band=\"coda\">Coda status (W2 s4): module 21 sits outside both CognitiveOS mappings in the sources (CLAUDE.md alpha-omega workflow covers modules 1-20; level 20's synthesis layers cover 1-20). It is NOT a 21st level and NOT in the alpha-omega mapping; it re-uses the alpha->beta->gamma->delta->Omega progression in its own s6 (see concepts/zero-shot-functions.json).</level>",
+    "etd-claims": "<etd-claims>No ETD claims: this level contains no ETD figure at all - explicit absence record pointing at reconciliation record R-06 in meta/etd.json (W4 s3). The absence tag is present so omission and absence are distinguishable; no figure is back-filled.</etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/applied-scientific-programming.json\">concepts/applied-scientific-programming.json</concept><concept file=\"concepts/stateless-lambda-calculus.json\">concepts/stateless-lambda-calculus.json</concept><concept file=\"concepts/flow_state_protocol.json\">concepts/flow_state_protocol.json</concept><concept file=\"concepts/zero-shot-functions.json\">concepts/zero-shot-functions.json</concept><concept file=\"concepts/implementation-checklist.json\">concepts/implementation-checklist.json</concept><concept file=\"concepts/references.json\">concepts/references.json</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>No module-completion block exists in the source (plain Markdown; the file ends with References and the closing quote 'Perfection is not an opinion when it is scientifically proven.' - Supercompute Manifesto). Absence recorded, not filled in.</completion-status></module-completion>",
+    "next-module": "<next-module>No next-module handoff exists in the source. Absence recorded.</next-module>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/21_applied_scientific_programming.md",
+    "source_filename": "21_applied_scientific_programming.md",
+    "canonical_name": "21-applied-scientific-programming",
+    "name_matches_content": true,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Plain Markdown file: no XML root element, no module-completion block and no next-module handoff in the source - their absence is recorded explicitly in LEVEL.json rather than filled in.",
+      "No ETD figure anywhere in the file (R-06 absence record).",
+      "References: four real citations (Curry & Feys 1958, Church 1936, Nielsen & Chuang 2010, Tegmark 2014) plus a fifth, self-referential entry 'Supercompute Collective (2025), Applied Scientific Programming: A New Paradigm' which is not an external citation - distinguished in concepts/references.json.",
+      "Source is headed 'Module 21' and presents an alpha-to-omega progression in its s6, but sits outside both CognitiveOS mappings in the sources (W2 s4): recorded as a coda, not a 21st level."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/21_applied_scientific_programming.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

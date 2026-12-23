@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-anoma-privacy-coordination",
+  "description": "Level 12 concept anoma-privacy-coordination: Anoma privacy coordination: private multi-species consensus with zero-knowledge intent matching; Julia AnomaPrivateCoordination implementation; source ETD lines $11.25B, $33.75B with 3x privacy premium.",
+  "body": {
+    "concept": "<concept>Anoma privacy coordination: private multi-species consensus with zero-knowledge intent matching; Julia AnomaPrivateCoordination implementation; source ETD lines $11.25B, $33.75B with 3x privacy premium.</concept>",
+    "code-example": "<code-example language=\"julia\">AnomaPrivateCoordination / IntentMatchingEngine / EncryptedIntent structs and coordinate_species_privately! with privacy multiplier 3.0 in source. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

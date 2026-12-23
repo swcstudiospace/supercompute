@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-universal-symbol-anchoring",
+  "description": "Level 12 concept universal-symbol-anchoring: Universal symbol anchoring at omega consciousness: symbol records for apex/botanical/canopy symbols with dimensional examples and multipliers as stated in source.",
+  "body": {
+    "concept": "<concept>Universal symbol anchoring at omega consciousness: symbol records for apex/botanical/canopy symbols with dimensional examples and multipliers as stated in source.</concept>",
+    "universal-symbol-anchoring": "<universal-symbol-anchoring>Universal symbol anchoring as in source YAML: apex symbol (etd_multiplier 10.0, consciousness_multiplier 100.0), botanical symbol (8.5 / 85.0), canopy symbol (9.2 / 92.0), with dimensional examples and ApeChain pattern validation contract as stated.</universal-symbol-anchoring>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

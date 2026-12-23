@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-network3-computing-layer",
+  "description": "Level 10 concept network3-computing-layer: Network3 distributed computing layer: 340,000 nodes, 2.5M TFLOPS/second; Julia Network3PlanetaryCompute implementation; source ETD line 75M hours/year x $150 = $11.25B.",
+  "body": {
+    "concept": "<concept>Network3 distributed computing layer: 340,000 nodes, 2.5M TFLOPS/second; Julia Network3PlanetaryCompute implementation; source ETD line 75M hours/year x $150 = $11.25B.</concept>",
+    "code-example": "<code-example language=\"julia\">Network3PlanetaryCompute / RegionalCluster / PlanetaryTask structs; initialize_planetary_compute_grid (Americas 120K, Europe 110K, Asia 110K nodes) and execute_planetary_forest_task!. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

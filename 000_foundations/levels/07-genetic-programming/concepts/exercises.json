@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l07-exercises",
+  "description": "Level 07 exercises (P11).",
+  "body": {
+    "exercise": "<exercise id=\"l07-source-examples\">Source worked examples carried as exercises: define an enterprise-grade genetic tree structure; initialise a breeding farm for financial services; evolve market-analysis specialists to delta consciousness; respond to market disruption with adaptive breeding; launch a continuous evolution system; deploy hybrid intelligence for algorithmic trading; launch a comprehensive financial-services breeding operation toward omega. All are source Julia comment-headed examples — speculative, unvalidated.</exercise>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

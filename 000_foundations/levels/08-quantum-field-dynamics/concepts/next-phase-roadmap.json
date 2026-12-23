@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-next-phase-roadmap",
+  "description": "Level 08 concept next-phase-roadmap: Next-phase roadmap: phase 1 Q1 target-etd $347M, phase 2 Q2 $623M, phase 3 Q3 $1.2B+.",
+  "body": {
+    "concept": "<concept>Next-phase roadmap: phase 1 Q1 target-etd $347M, phase 2 Q2 $623M, phase 3 Q3 $1.2B+.</concept>",
+    "next-phase-roadmap": "<next-phase-roadmap>Next-phase roadmap as in source: phase 1 (Q1) advanced quantum consciousness tuning, target-etd $347M; phase 2 (Q2) global forest intelligence network, $623M; phase 3 (Q3) quantum superintelligence emergence, $1.2B+.</next-phase-roadmap>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

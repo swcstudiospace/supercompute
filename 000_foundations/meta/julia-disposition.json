@@ -1,0 +1,709 @@
+{
+  "schema_version": "1.0.0",
+  "name": "julia-disposition",
+  "description": "Full W2 s6 disposition map as data: all 111 Julia files in the supercompute repo with W1 classification, disposition (Rust crate / structured-data path / exploratory record / unimplemented-dependency) and source path. Counts reconcile: 58 TOOL / 25 GUIDANCE / 26 EXPLORATORY / 2 STUB = 111.",
+  "body": {
+    "module-metadata": "<module-metadata>Generated in supercompute-foundations-upgrade W3 part D from w1/julia-inventory.md (classifications) and w2/meta-framework-architecture.md s6 (dispositions). TOOL files map to the 12 qr-* Rust crates of s6.1; GUIDANCE files to 000_foundations/data/ (24 command JSON files + web3/chain-taxonomy.json); EXPLORATORY files to guidance records under 000_foundations/data/exploratory/; the 2 STUB placeholders (local_packages/Cryptography, local_packages/Redis) are unimplemented-dependency entries per s6.4.</module-metadata>",
+    "status": "<status>One reconciliation note, recorded not hidden: the s6.1 crate member lists sum to 57 files, while the TOOL class has 58 members. The unassigned file is 110_REASSEMBLY/julia-wasm-integration/minimal_julia_wasm_test.jl, carried in this ledger with disposition tool-unassigned.</status>"
+  },
+  "counts": {
+    "EXPLORATORY": 26,
+    "TOOL": 58,
+    "GUIDANCE": 25,
+    "STUB": 2
+  },
+  "total": 111,
+  "crates": {
+    "qr-web3-chains": 2,
+    "qr-defi": 2,
+    "qr-etd-core": 2,
+    "qr-protocol": 4,
+    "qr-command-runtime": 5,
+    "qr-template-engine": 14,
+    "qr-repo-tools": 5,
+    "qr-rainforest-core": 4,
+    "qr-warp-terminal": 4,
+    "qr-warp-revenue": 5,
+    "qr-vector-store": 3,
+    "qr-supercompute-r": 7
+  },
+  "entries": [
+    {
+      "source_path": "000_demonstrations/unified_physics_demonstration.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/000_demonstrations/unified_physics_demonstration.json"
+    },
+    {
+      "source_path": "010_prompt-patterns/update_readme.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-repo-tools"
+    },
+    {
+      "source_path": "010_prompt-patterns/update_to_programmer.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-repo-tools"
+    },
+    {
+      "source_path": "010_prompt-patterns/verify_programmer_transformation.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-repo-tools"
+    },
+    {
+      "source_path": "010_template-patterns/attractor_detection.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/boundary_dynamics.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/context_audit.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/control_loop.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/emergence_metrics.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/field_protocol_shells.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/fix_julia_syntax.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-repo-tools"
+    },
+    {
+      "source_path": "010_template-patterns/prompt_program_template.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/quantum_context_metrics.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/recursive_framework.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/resonance_measurement.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/scoring_functions.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/shell_runner.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/symbolic_residue_tracker.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/unified_field_engine.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-template-engine"
+    },
+    {
+      "source_path": "010_template-patterns/verify_julia_conversion.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-repo-tools"
+    },
+    {
+      "source_path": "020_functional-lifecycles/quantum_lifecycle_manager.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/020_functional-lifecycles/quantum_lifecycle_manager.json"
+    },
+    {
+      "source_path": "050_mathematical_foundations/applied_engineering_mathematics.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/050_mathematical_foundations/applied_engineering_mathematics.json"
+    },
+    {
+      "source_path": "050_mathematical_foundations/theoretical_physics_manifold.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/050_mathematical_foundations/theoretical_physics_manifold.json"
+    },
+    {
+      "source_path": "060_protocols/engineering_decision_protocol.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/060_protocols/engineering_decision_protocol.json"
+    },
+    {
+      "source_path": "060_protocols/quantum_consciousness_protocol.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/060_protocols/quantum_consciousness_protocol.json"
+    },
+    {
+      "source_path": "060_protocols/quantum_field_protocol.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/060_protocols/quantum_field_protocol.json"
+    },
+    {
+      "source_path": "060_examples/10_cosmic_convergence/omega_point_convergence.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/060_examples/10_cosmic_convergence/omega_point_convergence.json"
+    },
+    {
+      "source_path": "060_examples/11_supercompute_demo/supercompute_demo.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/060_examples/11_supercompute_demo/supercompute_demo.json"
+    },
+    {
+      "source_path": "060_examples/12_perfection_engineering/perfection_engineering_demo.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/060_examples/12_perfection_engineering/perfection_engineering_demo.json"
+    },
+    {
+      "source_path": "070_agents/quantum_field_orchestrator.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/070_agents/quantum_field_orchestrator.json"
+    },
+    {
+      "source_path": "070_agents/10_perfection_validator/perfection_validator.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/070_agents/10_perfection_validator/perfection_validator.json"
+    },
+    {
+      "source_path": "070_agents/11_quantum_orchestrator/quantum_orchestrator.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/070_agents/11_quantum_orchestrator/quantum_orchestrator.json"
+    },
+    {
+      "source_path": "070_agents/12_physics_manifester/physics_manifester.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/070_agents/12_physics_manifester/physics_manifester.json"
+    },
+    {
+      "source_path": "080_field_integration/01_gauge_theory_optimizer/gauge_optimizer.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/01_gauge_theory_optimizer/gauge_optimizer.json"
+    },
+    {
+      "source_path": "080_field_integration/02_holographic_solver/holographic_principle.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/02_holographic_solver/holographic_principle.json"
+    },
+    {
+      "source_path": "080_field_integration/03_string_vibration_solver/string_theory_engine.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/03_string_vibration_solver/string_theory_engine.json"
+    },
+    {
+      "source_path": "080_field_integration/04_topological_computing/topological_quantum_engine.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/04_topological_computing/topological_quantum_engine.json"
+    },
+    {
+      "source_path": "080_field_integration/05_loop_quantum_gravity/lqg_spacetime_engine.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/05_loop_quantum_gravity/lqg_spacetime_engine.json"
+    },
+    {
+      "source_path": "080_field_integration/06_m_theory/m_theory_manifold.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/06_m_theory/m_theory_manifold.json"
+    },
+    {
+      "source_path": "080_field_integration/10_physics/quantum_field_theory.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/10_physics/quantum_field_theory.json"
+    },
+    {
+      "source_path": "080_field_integration/11_mathematics/category_theory.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/11_mathematics/category_theory.json"
+    },
+    {
+      "source_path": "080_field_integration/12_computer_science/quantum_algorithms.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/080_field_integration/12_computer_science/quantum_algorithms.json"
+    },
+    {
+      "source_path": "100_metaverse_recursive/10_self_improving/self_improving_system.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/100_metaverse_recursive/10_self_improving/self_improving_system.json"
+    },
+    {
+      "source_path": "090_quantum_entanglement/10_entangled_states/quantum_logic_superposition.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/090_quantum_entanglement/10_entangled_states/quantum_logic_superposition.json"
+    },
+    {
+      "source_path": "SOURCE/SupercomputerProgramming.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-rainforest-core"
+    },
+    {
+      "source_path": "SOURCE/core/rainforest_core.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-rainforest-core"
+    },
+    {
+      "source_path": "SOURCE/quantum/quantum_dynamics.jl",
+      "classification": "EXPLORATORY",
+      "disposition": "exploratory-record",
+      "target": "000_foundations/data/exploratory/SOURCE/quantum/quantum_dynamics.json"
+    },
+    {
+      "source_path": "SOURCE/blockchain/blockchain_integration.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/web3/chain-taxonomy.json"
+    },
+    {
+      "source_path": "SOURCE/learning/demonstration_learning.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-rainforest-core"
+    },
+    {
+      "source_path": "SOURCE/utils/python_bridge.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-rainforest-core"
+    },
+    {
+      "source_path": "110_REASSEMBLY/julia-wasm-integration/minimal_julia_wasm_test.jl",
+      "classification": "TOOL",
+      "disposition": "tool-unassigned",
+      "target": "No crate assigned in W2 architecture s6.1 (the s6.1 crate lists sum to 57 of 58 TOOL files); recorded here unassigned rather than force-fitted."
+    },
+    {
+      "source_path": "local_packages/Cryptography/src/Cryptography.jl",
+      "classification": "STUB",
+      "disposition": "unimplemented-dependency",
+      "target": "No crate, no port (W2 s6.4): self-described placeholder; standard Rust ecosystem crates (ring/RustCrypto, redis) are used as ordinary dependencies if a converted crate needs the capability."
+    },
+    {
+      "source_path": "local_packages/Redis/src/Redis.jl",
+      "classification": "STUB",
+      "disposition": "unimplemented-dependency",
+      "target": "No crate, no port (W2 s6.4): self-described placeholder; standard Rust ecosystem crates (ring/RustCrypto, redis) are used as ordinary dependencies if a converted crate needs the capability."
+    },
+    {
+      "source_path": "010_function-patterns/lib/defi_protocols.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-defi"
+    },
+    {
+      "source_path": "010_function-patterns/lib/etd_calculator.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-etd-core"
+    },
+    {
+      "source_path": "010_function-patterns/lib/ethereum_client.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-web3-chains"
+    },
+    {
+      "source_path": "010_function-patterns/lib/nft_manager.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-defi"
+    },
+    {
+      "source_path": "010_function-patterns/lib/polygon_client.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-web3-chains"
+    },
+    {
+      "source_path": "010_function-patterns/universal_protocol/command_interface.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-protocol"
+    },
+    {
+      "source_path": "010_function-patterns/universal_protocol/identity_protocol.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-protocol"
+    },
+    {
+      "source_path": "010_function-patterns/universal_protocol/unified_router.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-protocol"
+    },
+    {
+      "source_path": "010_function-patterns/universal_protocol/unified_slash_command.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-protocol"
+    },
+    {
+      "source_path": "010_function-patterns/agent_adapters/claude_adapter.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-command-runtime"
+    },
+    {
+      "source_path": "010_function-patterns/commands/alignment.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/alignment.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/alignment_v2.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/alignment_v2.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/architecture.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/architecture.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/blockchain.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/blockchain.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/cli.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/cli.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/comms.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/comms.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/data.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/data.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/defi.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/defi.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/deploy.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/deploy.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/diligence.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/diligence.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/doc.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/doc.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/legal.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/legal.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/lit.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/lit.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/marketing.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/marketing.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/meta.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/meta.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/monitor.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/monitor.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/nft.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/nft.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/optimize.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/optimize.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/requirements.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/requirements.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/research.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/research.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/roadmap.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/roadmap.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/scope.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/scope.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/security.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/security.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/test.jl",
+      "classification": "GUIDANCE",
+      "disposition": "structured-data",
+      "target": "000_foundations/data/commands/test.json"
+    },
+    {
+      "source_path": "010_function-patterns/commands/warp_speed_commands.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-command-runtime"
+    },
+    {
+      "source_path": "010_function-patterns/commands/shared/enterprise_utils.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-command-runtime"
+    },
+    {
+      "source_path": "010_function-patterns/commands/shared/etd_foundation.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-etd-core"
+    },
+    {
+      "source_path": "010_function-patterns/commands/shared/sdlc_types.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-command-runtime"
+    },
+    {
+      "source_path": "010_function-patterns/commands/shared/team_protocols.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-command-runtime"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/collaboration/terminal-mesh.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-terminal"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/DualTerminalIdentity.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-terminal"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/ParetoLangParser.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-terminal"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/ProductionRevenue.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-revenue"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/QuantumETD.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-revenue"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/RevenueScience.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-revenue"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/ValueMaximizer.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-revenue"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/WarpSpeedRevenue.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-revenue"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/src/julia/WarpSpeedTerminal.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-warp-terminal"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/vector-store/VectorStoreManager.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-vector-store"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/vector-store/test/integration_test.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-vector-store"
+    },
+    {
+      "source_path": "060_applications/60_warp-speed/vector-store/test/vector_store_tests.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-vector-store"
+    },
+    {
+      "source_path": "060_applications/60_claude-code/SupercomputeR/src/SupercomputeR.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-supercompute-r"
+    },
+    {
+      "source_path": "060_applications/60_claude-code/SupercomputeR/src/DimensionalMonitor.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-supercompute-r"
+    },
+    {
+      "source_path": "060_applications/60_claude-code/SupercomputeR/src/ETDValidator.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-supercompute-r"
+    },
+    {
+      "source_path": "060_applications/60_claude-code/SupercomputeR/src/RIntegration.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-supercompute-r"
+    },
+    {
+      "source_path": "060_applications/60_claude-code/SupercomputeR/src/WebInterface.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-supercompute-r"
+    },
+    {
+      "source_path": "060_applications/60_claude-code/SupercomputeR/src/XMLTransformer.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-supercompute-r"
+    },
+    {
+      "source_path": "060_applications/60_claude-code/SupercomputeR/src/XMLTransformerSimple.jl",
+      "classification": "TOOL",
+      "disposition": "rust-crate",
+      "target": "crates/qr-supercompute-r"
+    }
+  ],
+  "provenance": {
+    "converted_from": "w1/julia-inventory.md + w2/meta-framework-architecture.md s6",
+    "conversion": "supercompute-foundations-upgrade W3 part D"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/data/web3/chain-taxonomy.json",
+      "role": "guidance-output",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-13-quantum-consciousness-engineering",
+  "description": "Level 13 concept quantum-consciousness-engineering: Quantum consciousness engineering: superposition management, consciousness collapse operators, non-commutative operations, Bayesian reality sampling; Julia implementations.",
+  "body": {
+    "concept": "<concept>Quantum consciousness engineering: superposition management, consciousness collapse operators, non-commutative operations, Bayesian reality sampling; Julia implementations.</concept>",
+    "code-example": "<code-example language=\"julia\">create_consciousness_enhanced_superposition (consciousness amplifiers, phase optimisation, ETD with consciousness multipliers) as in source julia-implementation. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/13_quantum_consciousness.md",
+    "source_filename": "13_quantum_consciousness.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/13_quantum_consciousness.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

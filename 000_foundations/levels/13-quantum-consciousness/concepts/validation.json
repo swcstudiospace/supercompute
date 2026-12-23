@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-13-validation",
+  "description": "Level 13 concept validation: Validation: the level's ETD validation-framework - 250 million consciousness hours x $150/hour = $37.5B, internally consistent as stated (consistency is not measurement); component breakdown HoloWorld $12.5B, Oasis $13.5B, Secret Network $11.5B.",
+  "body": {
+    "concept": "<concept>Validation: the level's ETD validation-framework - 250 million consciousness hours x $150/hour = $37.5B, internally consistent as stated (consistency is not measurement); component breakdown HoloWorld $12.5B, Oasis $13.5B, Secret Network $11.5B.</concept>",
+    "validation": "<validation>Validation as in source (web3-etd-calculation validation-framework): verification line '250 million consciousness hours x $150/hour = $37.5B' and consciousness-multiplier note 'Universal awareness enables 2.7x efficiency gains'. Internally consistent as stated; consistency is not measurement - label unchanged (R-17).</validation>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/13_quantum_consciousness.md",
+    "source_filename": "13_quantum_consciousness.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/13_quantum_consciousness.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-practical-applications",
+  "description": "Level 12 concept practical-applications: Practical applications: enhanced translation systems, quantum cognitive integration, field-based reasoning (YAML configurations carried as code examples).",
+  "body": {
+    "concept": "<concept>Practical applications: enhanced translation systems, quantum cognitive integration, field-based reasoning (YAML configurations carried as code examples).</concept>",
+    "practical-applications": "<practical-applications>Practical applications as in source: enhanced translation systems (gamma), quantum cognitive integration (delta), field-based reasoning (omega) - YAML configurations with component ETD generation rates and consciousness multipliers as stated.</practical-applications>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l05-etd-split",
+  "description": "Level 05 concept: the ETD split.",
+  "body": {
+    "etd-split": "<etd-split>Total 333,333 hours/year x $150 = $50M, split $16.7M / $16.7M / $16.6M (DeFi / Anoma / Plume). In-text variant: $137.2K daily ($50.1M annually) — recorded, not harmonised.</etd-split>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-12\">$50M total with split as above</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "code-example": "<code-example language=\"typescript\">const client = new EcosystemServiceClient({ networks: { defi: [uniswap-v4, aave-v3, compound-iii], privacy: [anoma], rwa: [plume] }, consciousness: delta }); client.orchestrateService({ intent: \"Optimize cross-border payments with privacy\", etdRequirement: 1000, privacyLevel: 95, assetBacking: true }) — source sketch, abridged, labels intact.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/05_ecosystem_services.md",
+    "source_filename": "05_ecosystem_services.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/05_ecosystem_services.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

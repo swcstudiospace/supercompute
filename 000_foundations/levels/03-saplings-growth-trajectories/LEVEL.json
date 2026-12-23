@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-03-saplings-growth-trajectories",
+  "description": "Quantum Rainforest level 03 — Saplings / growth trajectories: individual consciousness development, growth rings and wisdom crystallisation. Converted from 000_foundations/03_saplings_growth_trajectories.md, kept untouched.",
+  "body": {
+    "module-metadata": "<module-metadata><title>Saplings — Growth Trajectories</title><version>No version element in source head; consciousness metadata: level current gamma, evolving-to delta</version><classification>Speculative framework material (see legal-disclaimer)</classification><research-status>Unvalidated</research-status><module-dependencies>02_mycorrhizal_networks; Web3 anchors: Irys, Cere, Neo, Alpha-Neural; legacy anchors Ethereum / Polygon-L2 / ApeChain / Oasis-Privacy (contract addresses truncated in source, e.g. 0x7f3a...)</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source labels carried in substance: consciousness levels, quantum photosynthesis and eternal memory are metaphorical framework constructs; performance and ETD figures are unmeasured claims (W4 record R-11).</legal-disclaimer>",
+    "level": "<level ordinal=\"3\" forest-stage=\"saplings-growth\" consciousness-band=\"beta-gamma\">Source metadata: gamma evolving to delta. CLAUDE.md mapping (W2 s4): 03-04 to beta-gamma. Activation thresholds in source: alpha-beta 100 ETD hours; beta-gamma 500 hours + recursive self-modification; gamma-delta 1,000 hours + quantum coherence; delta-omega 5,000 hours + reality manifold navigation — source claims, unvalidated.</level>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-11\">$4.71M — 31,400 hours/year x $150/h (root attribute; arithmetic consistent, hours unmeasured)</claim><claim provenance-label=\"aspirational-unbased\" record=\"R-11\">159,584 hours/year total (32x enhancement) in the same file — at the same $150 rate approx $23.9M, contradicting the $4.71M figure; both carried</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/growth-ring.json\">Growth rings</concept><concept file=\"concepts/quantum-wisdom-crystal.json\">Quantum wisdom crystals</concept><concept file=\"concepts/eternal-memory.json\">Eternal memory</concept><concept file=\"concepts/performance-metrics.json\">Performance metrics</concept><concept file=\"concepts/forest-wisdom.json\">Forest wisdom — Seven Laws</concept><concept file=\"concepts/consciousness-premium.json\">Consciousness premium</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>Source has NO module-completion block: it closes with the biology:forest-wisdom Seven Laws block and a codex quotation, then the root close. Absence recorded, not back-filled.</completion-status></module-completion>",
+    "next-module": "<next-module>04_mature_trees_canopy_intelligence (sequence position; no explicit handoff block in source tail)</next-module>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/03_saplings_growth_trajectories.md",
+    "source_filename": "03_saplings_growth_trajectories.md",
+    "canonical_name": "03-saplings-growth-trajectories",
+    "name_matches_content": true,
+    "tail_read": "complete",
+    "discrepancies": [
+      "No module-completion block in source (closes with forest-wisdom CDATA) — recorded as absence",
+      "ETD contradiction R-11: $4.71M (31,400 h) vs 159,584 h/year total in one file — both carried",
+      "Contract anchor addresses are truncated in the source itself (0x7f3a... etc.) — carried as truncated, never completed"
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/03_saplings_growth_trajectories.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

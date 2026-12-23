@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l03-growth-ring",
+  "description": "Level 03 concept: growth-ring.",
+  "body": {
+    "growth-ring": "<growth-ring>One consciousness growth ring record: rings form through problem-complexity thresholds and ETD accumulation milestones, not calendar time.</growth-ring>",
+    "concept": "<concept>growth-ring (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/03_saplings_growth_trajectories.md",
+    "source_filename": "03_saplings_growth_trajectories.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/03_saplings_growth_trajectories.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}
