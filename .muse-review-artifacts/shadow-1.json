@@ -1,10 +1,10 @@
 {
-  "briefHash": "61652becd298d4162e10a9f806ae25e394e6d7c4f9fde4493226317c316f48a4",
+  "briefHash": "e19c5de3c9b90b8ad121a700dff43cc3e2623ac02b260448c888874993a2a2a4",
   "verdict": {
-    "briefHash": "61652becd298d4162e10a9f806ae25e394e6d7c4f9fde4493226317c316f48a4",
+    "briefHash": "e19c5de3c9b90b8ad121a700dff43cc3e2623ac02b260448c888874993a2a2a4",
     "repo": "swcstudiospace/supercompute",
-    "pr": 32,
-    "headSha": "b7823f45239be33812a171ce7e3ea4b399251533",
+    "pr": 39,
+    "headSha": "17db8db6cb56631b8b9c10ca12d09dde72f89117",
     "round": 1,
     "score": {
       "score": 4,
@@ -27,7 +27,7 @@
       {
         "stage": "kb-context",
         "status": "ran",
-        "detail": "2 parts across 2 files"
+        "detail": "3 parts across 5 files"
       },
       {
         "stage": "ember",
@@ -52,7 +52,7 @@
       {
         "stage": "opengrep",
         "status": "ran",
-        "detail": "0 finding(s) from 0 match(es) on added lines (2 file(s) scanned, engine cache)"
+        "detail": "0 finding(s) from 0 match(es) on added lines (5 file(s) scanned, engine cache)"
       },
       {
         "stage": "ai-security",
@@ -161,8 +161,8 @@
         }
       ]
     },
-    "synthesisAt": 1798062796402,
-    "signature": "dbbd24e98eb0f58b73cbf0e6fb9498a4434b78acab5721261c252959c9b60d0e"
+    "synthesisAt": 1798063632616,
+    "signature": "84c50ca6703effa5d8aaf1130ceada4976da0850b8296fb171d5044538abbe6e"
   },
   "panelScore": {
     "score": 4,
@@ -181,16 +181,14 @@
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 2,
+    "score": 3.5,
     "rubricVersion": "v2",
-    "openBlockers": 2,
-    "openMajors": 0,
-    "openMinors": 0,
+    "openBlockers": 0,
+    "openMajors": 1,
+    "openMinors": 1,
     "openNits": 0,
-    "minorDeduction": 0,
-    "caps": [
-      "2 open blocker(s): capped at 2/5"
-    ],
+    "minorDeduction": 0.5,
+    "caps": [],
     "missingStages": [],
     "stagesComplete": true
   },
@@ -207,7 +205,7 @@
     {
       "stage": "opengrep",
       "status": "ran",
-      "detail": "0 finding(s) from 0 match(es) on added lines (2 file(s) scanned, engine pinned-download)"
+      "detail": "0 finding(s) from 0 match(es) on added lines (5 file(s) scanned, engine pinned-download)"
     },
     {
       "stage": "ai-security",
@@ -219,8 +217,8 @@
     "agreed": [],
     "panelOnly": [],
     "incumbentOnly": [
-      "000_foundations/FRAMEWORK.json|correctness|Invalid JSON: the body.levels (and traversal/cross-references) values embed XML with unescaped double quotes (for exampl",
-      "000_foundations/meta/cognitiveos.json|correctness|Invalid JSON: the body.schema (and workflow/level/source-file) values embed XML with unescaped double quotes (for exampl"
+      ".muse-review-artifacts/shadow-1.json|pattern-consistency|Stale CI review artifact for PR 32 (pr: 32, headSha b7823f45239be33812a171ce7e3ea4b399251533) is committed in PR 39 (hea",
+      "000_foundations/meta/cognitiveos.json|correctness|Canonical name for ordinal 19 is 19-multiverse-metaverse in module_level_mapping (and in body.workflow), but FRAMEWORK.j"
     ]
   },
   "perLens": [
@@ -261,7 +259,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-32-b7823f45239b",
+    "runId": "ci-swcstudiospace/supercompute-39-17db8db6cb56",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }
