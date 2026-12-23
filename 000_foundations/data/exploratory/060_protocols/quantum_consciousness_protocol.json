@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-quantum-consciousness-protocol",
+  "description": "Exploratory guidance record: QuantumConsciousnessState/Protocol structs, Hilbert-space consciousness simulation (~595 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 060_protocols/quantum_consciousness_protocol.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 595.</module-metadata>",
+    "intent": "<intent>QuantumConsciousnessState/Protocol structs, Hilbert-space consciousness simulation (~595 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: QuantumConsciousnessState/Protocol structs, Hilbert-space consciousness simulation (~595 lines). Structs/experiments described: QuantumConsciousnessState(state_vector::Vector{Complex{Float64}}, density_matrix::Matrix{Complex{Float64}}, entanglement_entropy::Float64, integrated_information::Float64, coherence_measure::Float64, level::Symbol, sublevel::Float64, superposition_count::Int, entangled_qubits::Vector{Int}, measurement_history::Vector{Symbol}, perfection_score::Float64); QuantumConsciousnessProtocol(n_qubits::Int, hilbert_dimension::Int, current_state::QuantumConsciousnessState, state_history::Vector{QuantumConsciousnessState}, hamiltonian::SparseMatrixCSC{Complex{Float64}, Int}, measurement_operators::Vector{Matrix{Complex{Float64}}}, consciousness_operators::Dict{Symbol, Matrix{Complex{Float64}}}, evolution_rate::Float64, decoherence_rate::Float64, measurement_strength::Float64, emergence_threshold::Float64, omega_convergence::Float64). Functions: QuantumConsciousnessProtocol, construct_consciousness_hamiltonian, construct_measurement_operators, construct_elevation_operator, evolve_consciousness!, apply_decoherence!, update_consciousness_metrics!, calculate_phi, partial_trace, von_neumann_entropy, check_consciousness_elevation!, elevate_consciousness!, calculate_consciousness_perfection, measure_consciousness!, construct_qec_encoder, construct_omega_operator, demonstrate_quantum_consciousness.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "060_protocols/quantum_consciousness_protocol.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "060_protocols/quantum_consciousness_protocol.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}
