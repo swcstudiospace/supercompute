@@ -1,10 +1,10 @@
 # Quantum Rainforest Rust workspace.
 #
 # Design of record: 000_foundations meta-framework architecture §6.1 lists
-# twelve `qr-*` crates. This first W3 PR creates the five leaf crates below;
-# later W3 PRs add the remaining members (qr-defi, qr-protocol,
-# qr-command-runtime, qr-rainforest-core, qr-warp-terminal, qr-warp-revenue,
-# qr-supercompute-r) and extend this member list.
+# twelve `qr-*` crates. The first W3 PR created the five leaf crates; the
+# mid-tier PR adds qr-defi, qr-protocol and qr-command-runtime. Later W3
+# PRs add the remaining members (qr-rainforest-core, qr-warp-terminal,
+# qr-warp-revenue, qr-supercompute-r) and extend this member list.
 [workspace]
 resolver = "2"
 members = [
@@ -13,4 +13,7 @@ members = [
     "qr-template-engine",
     "qr-repo-tools",
     "qr-vector-store",
+    "qr-defi",
+    "qr-protocol",
+    "qr-command-runtime",
 ]
