@@ -296,6 +296,12 @@ pub fn extract_numbers_from_text(text: &str) -> Vec<f64> { numbers_in(text) }
 /// Simple engine's transform: the four simple extractors.
 pub fn transform_simple(engine: &SimpleXmlTransformationEngine, xml_content: &str) -> BTreeMap<String, serde_json::Value> {
     let mut out = BTreeMap::new();
+    if (xml_content.len() as f64) > engine.max_file_size_mb * 1_000_000.0 {
+        out.insert("error".into(), serde_json::json!("input exceeds max file size"));
+        out.insert("input_size_bytes".into(), serde_json::json!(xml_content.len()));
+        out.insert("within_size_limit".into(), serde_json::json!(false));
+        return out;
+    }
     let mut etd: BTreeMap<String, serde_json::Value> = BTreeMap::new();
     if let Some(t) = extract_tag_text(xml_content, "etd-metrics") {
         etd.insert("numbers".into(), serde_json::json!(extract_numbers_from_text(&t)));

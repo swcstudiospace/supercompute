@@ -174,6 +174,7 @@ pub fn normalize_features(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
 
 /// Julia `handle_missing_values`: NaN → column mean (0 if all NaN).
 pub fn handle_missing_values(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
+    if !x.is_empty() && x.iter().any(|r| r.len() != x[0].len()) { return Err("ragged rows: all rows must have the same length".into()); }
     if x.is_empty() { return Vec::new(); }
     let cols = x[0].len();
     let mut out = x.to_vec();
@@ -187,6 +188,7 @@ pub fn handle_missing_values(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
 
 /// Julia `calculate_correlation_matrix`: Pearson correlation per pair.
 pub fn calculate_correlation_matrix(x: &[Vec<f64>]) -> Result<Vec<Vec<f64>>, String> {
+    if !x.is_empty() && x.iter().any(|r| r.len() != x[0].len()) { return Err("ragged rows: all rows must have the same length".into()); }
     if x.is_empty() { return Vec::new(); }
     let cols = x[0].len();
     let mut out = vec![vec![0.0; cols]; cols];

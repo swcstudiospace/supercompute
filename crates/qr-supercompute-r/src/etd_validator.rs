@@ -322,10 +322,12 @@ pub fn make_validation_decision(result: &mut ValidationResult) {
     let meets_conf = result.confidence_score >= min_conf;
     let acceptable_risk = result.risk_factors.len() <= max_risk;
     let significant = result.statistical_significance >= 0.05 || result.statistical_significance == 0.0;
-    result.is_validated = meets_conf && acceptable_risk && significant;
+    let provenance_ok = result.provenance == ProvenanceLabel::Measured;
+    result.is_validated = meets_conf && acceptable_risk && significant && provenance_ok;
     if result.is_validated {
         result.recommendations.push("ETD claim successfully validated".into());
     } else {
+        if !provenance_ok { result.recommendations.push(format!("Provenance is '{}'; only measured claims can be validated", result.provenance.as_str())); }
         if !meets_conf { result.recommendations.push(format!("Increase confidence through additional validation (current: {:.3}, required: {})", result.confidence_score, min_conf)); }
         if !acceptable_risk { result.recommendations.push(format!("Address risk factors (current: {}, maximum: {})", result.risk_factors.len(), max_risk)); }
         if !significant { result.recommendations.push("Statistical significance insufficient".into()); }
@@ -337,15 +339,26 @@ pub fn make_validation_decision(result: &mut ValidationResult) {
 /// (OMEGA) → decision; the result is always recorded in history.
 pub fn validate_etd_claim(framework: &mut EtdValidationFramework, claim: &EtdClaim, level: EtdValidationLevel, historical: Option<&[f64]>, rng: &mut Rng) -> ValidationResult {
     let mut result = ValidationResult::new(&claim.claim_id);
+    result.provenance = claim.provenance;
     result.validation_level = level;
-    let benchmark;
-    let historical: &[f64] = match historical { Some(h) => h, None => { benchmark = generate_benchmark_data(rng); &benchmark } };
+    if historical.is_none() {
+        result.risk_factors.push("No historical data provided; synthetic benchmark not used for validation".into());
+    }
     if perform_sanity_checks(framework, claim, &mut result) {
-        if level.as_int() >= 2 { perform_statistical_analysis(framework, claim, &mut result, historical); }
-        if level.as_int() >= 3 { perform_multidimensional_analysis(framework, claim, &mut result); }
-        if level.as_int() >= 4 { perform_monte_carlo_simulation(framework, claim, &mut result, rng); }
-        if level == EtdValidationLevel::Omega { perform_predictive_modeling(framework, claim, &mut result, historical); }
+        if let Some(h) = historical {
+            if level.as_int() >= 2 { perform_statistical_analysis(framework, claim, &mut result, h); }
+            if level.as_int() >= 3 { perform_multidimensional_analysis(framework, claim, &mut result); }
+            if level.as_int() >= 4 { perform_monte_carlo_simulation(framework, claim, &mut result, rng); }
+            if level == EtdValidationLevel::Omega { perform_predictive_modeling(framework, claim, &mut result, h); }
+        } else {
+            if level.as_int() >= 3 { perform_multidimensional_analysis(framework, claim, &mut result); }
+            if level.as_int() >= 4 { perform_monte_carlo_simulation(framework, claim, &mut result, rng); }
+        }
         make_validation_decision(&mut result);
+        if historical.is_none() {
+            result.is_validated = false;
+            result.recommendations.push("Validation requires provided historical data".into());
+        }
     }
     framework.validation_history.push(result.clone());
     result

@@ -1,16 +1,16 @@
 {
-  "briefHash": "c1af02e70c542d03c4419bf57cb24978a953a7af671bacc36ed6c1b69f5b64d0",
+  "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
   "verdict": {
-    "briefHash": "c1af02e70c542d03c4419bf57cb24978a953a7af671bacc36ed6c1b69f5b64d0",
+    "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
     "repo": "swcstudiospace/supercompute",
     "pr": 38,
-    "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
+    "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
     "round": 1,
     "score": {
-      "score": 0,
+      "score": 1,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 8,
+      "openMajors": 3,
       "openMinors": 2,
       "openNits": 0,
       "minorDeduction": 1,
@@ -25,12 +25,12 @@
         "id": "F-1",
         "repo": "swcstudiospace/supercompute",
         "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "crates/qr-supercompute-r/src/xml_transformer.rs: parse_element accepts any byte as attribute quote (let quote = self.peek() with no '\"'/' check) and then does self.pos+=1 unconditionally after scannin",
-        "body": "crates/qr-supercompute-r/src/xml_transformer.rs: parse_element accepts any byte as attribute quote (let quote = self.peek() with no '\"'/' check) and then does self.pos+=1 unconditionally after scanning; unterminated attribute makes bytes[start..self.pos] slice past EOF and panic instead of returning XmlError, and parse_xml returns after root without checking trailing bytes so malformed trailing content is accepted.",
+        "title": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), ",
+        "body": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), so x=[[1.0,2.0],[1.0]] panics instead of returning Err",
         "disposition": {
           "status": "open",
           "round": 1
@@ -42,12 +42,12 @@
         "id": "F-2",
         "repo": "swcstudiospace/supercompute",
         "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "crates/qr-warp-revenue/src/value_maximizer.rs: find_similar_commands uses pattern_hash = pattern.symbol.len() as f64 (update_learning_history) and compares *v as i64 == target.len() as i64; omega(5)/b",
-        "body": "crates/qr-warp-revenue/src/value_maximizer.rs: find_similar_commands uses pattern_hash = pattern.symbol.len() as f64 (update_learning_history) and compares *v as i64 == target.len() as i64; omega(5)/basic(5) and quantum(7)/analyze(7) collide and return false similar commands.",
+        "title": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores no",
+        "body": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores non-measured claims as Measured; make_validation_decision ignores provenance, so a hypothetical/speculative-fiction claim can be marked is_validated and counted in get_validation_statistics",
         "disposition": {
           "status": "open",
           "round": 1
@@ -59,12 +59,12 @@
         "id": "F-3",
         "repo": "swcstudiospace/supercompute",
         "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "crates/qr-warp-terminal/src/warp_speed_terminal.rs: generate_pareto_lang always appends .p/field.resonate at OMEGA (and .p/collapse.detect for system_analysis) but execute_command only matches reflect",
-        "body": "crates/qr-warp-terminal/src/warp_speed_terminal.rs: generate_pareto_lang always appends .p/field.resonate at OMEGA (and .p/collapse.detect for system_analysis) but execute_command only matches reflect/fork/anchor/quantum and returns {\"error\":\"unknown pareto category\"} for others; default OMEGA sessions from initialize_terminal therefore produce a command that always errors on execution.",
+        "title": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enfo",
+        "body": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enforced by validate_xml_input and transform_to_data_science_format",
         "disposition": {
           "status": "open",
           "round": 1
@@ -76,12 +76,16 @@
         "id": "F-4",
         "repo": "swcstudiospace/supercompute",
         "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-rainforest-core/src/rainforest_core.rs: promote_to_tree comment/doc says wallet is 0x+40 hex chars but digest_hex returns format!(\"{h1:016x}{h2:016x}\")=32 chars, and wallet_address = format!",
-        "body": "crates/qr-rainforest-core/src/rainforest_core.rs: promote_to_tree comment/doc says wallet is 0x+40 hex chars but digest_hex returns format!(\"{h1:016x}{h2:016x}\")=32 chars, and wallet_address = format!(\"0x{}\",&digest[..40.min(digest.len())]) yields 34 chars, not 42.",
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-warp-terminal/src/dual_terminal_identity.rs"
+        },
+        "title": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_",
+        "body": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_validated.\n\nChain: 1. Attacker claims user_id exact omega/oveshen/kev (initialize_dual_terminals -> create_user_profile/get_user_defaults returns Omega profile, 25000 daily goal, quantum_consciousness expertise, collaboration_mode=true; get_user_revenue_multiplier omega->2.0, determine_user_specializations omega->quantum_consciousness). No authentication links the string to a person. 2. Attacker issues command containing omega/quantum/consciousness keywords: calculate_base_etd, classify_command_etd_value, find_best_pattern_match all take top omega/quantum tier via substring matches on attacker text; calculate_speed_bonus_potential adds quantum bonus. 3. execute_revenue_command / calculate_production_etd multiply base x complexity x speed x collaboration x revenue_multiplier x quantum variant x consciousness amplifier x symbolic multiplier, accruing total_etd and crossing nft_creation_threshold (100000) and projected_annual in one command. 4. Attacker submits amount as EtdClaim with provenance SpeculativeFiction/AspirationalUnbased. validate_etd_claim falls back to synthetic benchmark data when historical is None, runs sanity/statistical/multidimensional/Monte-Carlo phases that never read claim.provenance, make_validation_decision sets is_validated from confidence/risk/significance only. 5. generate_validation_report/get_validation_statistics emit validated financial figure eligible for downstream trust/mint/credit decisions. No single component alone yields mint eligibility plus validated fictional record; chaining does.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: command-text substring classification in qr-warp-revenue (calculate_base_etd/classify_command_etd_value) is independent of identity check in qr-warp-terminal, and etd_validator make_validation_decision emits is_validated separately from ProvenanceLabel::Measured\" is not driver-verifiable and does not lift the ceiling",
         "disposition": {
           "status": "open",
           "round": 1
@@ -93,109 +97,16 @@
         "id": "F-5",
         "repo": "swcstudiospace/supercompute",
         "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-warp-revenue/src/revenue_science.rs: normalize_features, handle_missing_values and calculate_correlation_matrix do let cols=x[0].len() then r[c] for all rows without ragged-row validation, p",
-        "body": "crates/qr-warp-revenue/src/revenue_science.rs: normalize_features, handle_missing_values and calculate_correlation_matrix do let cols=x[0].len() then r[c] for all rows without ragged-row validation, panicking on inconsistent row lengths instead of returning an error.",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-6",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-supercompute-r/src/etd_validator.rs: make_validation_decision sets is_validated from confidence/risk/significance only and validate_etd_claim/generate_validation_report/get_validation_statis",
-        "body": "crates/qr-supercompute-r/src/etd_validator.rs: make_validation_decision sets is_validated from confidence/risk/significance only and validate_etd_claim/generate_validation_report/get_validation_statistics never gate on ProvenanceLabel::Measured; with synthetic generate_benchmark_data fallback a speculative-fiction/aspirational-unbased claim can be marked validated and counted as validated.",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-7",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-warp-terminal/src/dual_terminal_identity.rs and crates/qr-warp-revenue/src/warp_speed_revenue.rs: privileged profiles/multipliers from untrusted substring matching - get_user_defaults contai",
-        "body": "crates/qr-warp-terminal/src/dual_terminal_identity.rs and crates/qr-warp-revenue/src/warp_speed_revenue.rs: privileged profiles/multipliers from untrusted substring matching - get_user_defaults contains(\"oveshen\"/\"kev\"/\"ryan\") and get_user_revenue_multiplier/determine_user_specializations contains(\"omega\")/\"premium\"/\"quantum\" - with no authentication/canonical identity check, allowing any claimed identity to obtain Omega profile, 2.0 revenue multiplier and inflated ETD.",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-8",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-rainforest-core/src/demonstration_learning.rs: create_demonstration proof_hash = digest_hex(&format!(\"{}{}\", trajectory.id, issue.id)) uses documented FNV-style digest_hex (not SHA256) over ",
-        "body": "crates/qr-rainforest-core/src/demonstration_learning.rs: create_demonstration proof_hash = digest_hex(&format!(\"{}{}\", trajectory.id, issue.id)) uses documented FNV-style digest_hex (not SHA256) over ambiguous concatenation without delimiter, so proof forgery/collision is trivial (e.g. \"ab\"+\"c\" vs \"a\"+\"bc\" produce same input).",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-9",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "security",
         "severity": "minor",
         "provenance": "panel:security",
         "location": {
-          "path": "crates/qr-warp-terminal/src/dual_terminal_identity.rs",
-          "lineStart": 35,
-          "side": "RIGHT"
+          "path": "crates/qr-supercompute-r/src/xml_transformer.rs"
         },
-        "title": "Substring-trusted identity in two crates compounds with command-substring ETD classification to inflate ETD, then provenance-blind ETD validation launders the inflated fictional amount into a validate",
-        "body": "Substring-trusted identity in two crates compounds with command-substring ETD classification to inflate ETD, then provenance-blind ETD validation launders the inflated fictional amount into a validated claim. No single substring check, multiplier, or validator decision alone yields mint eligibility plus a validated fictional record; chaining all three does.\n\nChain: 1. Attacker claims identity containing both oveshen and omega/premium. get_user_defaults returns the Omega profile (skill 1.0, daily goal 25000, quantum_consciousness expertise) and initialize_dual_terminals builds terminals with collaboration_mode=true. 2. The same identity string independently hits get_user_revenue_multiplier (omega->2.0) and determine_user_specializations (omega->quantum_consciousness) in qr-warp-revenue, so the revenue terminal stores revenue_multiplier 2.0 and the quantum_consciousness specialization. 3. Attacker issues a command containing omega/quantum/consciousness keywords. classify_command_etd_value, calculate_base_etd, and find_best_pattern_match all take the top omega/quantum tier via substring matches on that attacker-controlled command text, and calculate_speed_bonus_potential adds the quantum_consciousness bonus. 4. execute_revenue_command and calculate_production_etd multiply base x complexity x speed x collaboration x revenue_multiplier x quantum variant x consciousness amplifier x symbolic multiplier, accruing total_etd and crossing nft_creation_threshold (100000) and projected_annual thresholds in a single command. 5. Attacker submits the resulting amount as an EtdClaim with provenance SpeculativeFiction or AspirationalUnbased. validate_etd_claim falls back to synthetic benchmark data when historical is None, runs sanity/statistical/multidimensional/Monte-Carlo phases that never read claim.provenance, and make_validation_decision sets is_validated=true from confidence/risk/significance only. 6. The result is pushed to validation_history and emitted by generate_validation_report/get_validation_statistics as a validated ETD figure, so inflated, never-measured value is presented as validated revenue/ETD eligible for downstream trust or mint/credit decisions.",
-        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: qr-warp-revenue independently implements the same substring trust (get_user_revenue_multiplier and determine_user_specializations on the same identity string), and qr-supercompute-r etd_validator make_validation_decision plus generate_validation_report emit is_validated separately from the provenance string without gating on ProvenanceLabel::Measured.\" is not driver-verifiable and does not lift the ceiling",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-10",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "ce99e5d3a5e7e4b271f1eca302f74cfeb8f61e32",
-        "kind": "security",
-        "severity": "minor",
-        "provenance": "panel:security",
-        "location": {
-          "path": "crates/qr-supercompute-r/src/xml_transformer.rs",
-          "lineStart": 28,
-          "side": "RIGHT"
-        },
-        "title": "Parser differential between the validating/parser engine and the simple string-scan engine, combined with a missing size gate on both transform paths, lets content that passes validation be transforme",
-        "body": "Parser differential between the validating/parser engine and the simple string-scan engine, combined with a missing size gate on both transform paths, lets content that passes validation be transformed as attacker-controlled data and allows oversized input to be processed without rejection.\n\nChain: 1. Attacker reaches POST /api/xml/transform (route table in web_interface.rs) and SupercomputeRApp::transform_xml_data. 2. The full parser parse_xml returns only the first root element and never checks trailing content, and its attribute parser accepts any first byte as the quote delimiter without requiring double or single quote, so a document with a benign root followed by trailing content and/or any-char-quoted attributes parses as valid by parse_xml/validate_xml_input. 3. The simple engine transform_simple does not call validate_xml_input and does not reject oversized input (it only reports within_size_limit), and transform_to_data_science_format likewise calls parse_xml directly without the max_file_size_mb gate, so both paths accept input the validator would flag. 4. transform_simple/extract_tag_text ignores the parsed tree entirely and textually scans the whole input for <etd-metrics>...</etd-metrics> and similar tags, including fragments in the trailing region the full parser ignored, and extracts numbers from that text. validate_xml_input therefore validates one document while the simple transform acts on a different, trailing document/fragment, and the full transform can be driven past the 100MB policy entirely. Impact is validation bypass/sanitization bypass (attacker-controlled numbers in etd_data/performance_data despite a clean validation) plus a size-policy bypass that feeds arbitrarily large input into parse/scan work for DoS.",
-        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: validate_xml_input enforces max_file_size_mb while transform_simple and transform_to_data_science_format do not call it, and parse_xml ignores trailing bytes after the first root element while extract_tag_text matches tags anywhere in the full string.\" is not driver-verifiable and does not lift the ceiling",
+        "title": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is t",
+        "body": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is transformed as different attacker-controlled data and oversized input reaches O(n) scan.\n\nChain: 1. Attacker reaches POST /api/xml/transform (route table in web_interface.rs) -> SupercomputeRApp::transform_xml_data -> transform_simple. 2. validate_xml_input enforces max_file_size_mb via parse_xml, but transform_simple does not call validate_xml_input and does not reject oversized input, only reports within_size_limit; transform_to_data_science_format checks size but transform_simple does not. 3. transform_simple/extract_tag_text ignores parsed tree and textually scans whole input for <etd-metrics>...</etd-metrics> etc., including fragments the tree parser would interpret differently than the scanner, including attribute-bearing open tags handled by '\" + tag + unknown quote handling. 4. Attacker crafts document that validates benign on tree path while scanner extracts attacker-chosen numbers from elsewhere in string. 5. Impact is validation bypass/sanitization bypass (attacker numbers in etd_data/performance_data despite clean validation) plus size-policy bypass feeding arbitrarily large input into parse/scan work for DoS.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: validate_xml_input enforces max_file_size_mb while transform_simple only reports within_size_limit, and parse_xml/validate path vs extract_tag_text string scan operate on different representations observed in two separate engines\" is not driver-verifiable and does not lift the ceiling",
         "disposition": {
           "status": "open",
           "round": 1
@@ -213,7 +124,7 @@
       {
         "stage": "ember",
         "status": "ran",
-        "detail": "score 1 confidence 0.88"
+        "detail": "score 2 confidence 0.88"
       },
       {
         "stage": "claude",
@@ -342,14 +253,14 @@
         }
       ]
     },
-    "synthesisAt": 1798064199343,
-    "signature": "416f53e1d0abcc187821039ebb406b4536424f303d27aa33212c6903692c80df"
+    "synthesisAt": 1798064508903,
+    "signature": "97f7c2f6aff071f9776eb725eba6b58eb6a2118ea7b70d92737b7dd15ffa547a"
   },
   "panelScore": {
-    "score": 0,
+    "score": 1,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 8,
+    "openMajors": 3,
     "openMinors": 2,
     "openNits": 0,
     "minorDeduction": 1,
@@ -363,8 +274,8 @@
     "score": 0,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 8,
-    "openMinors": 5,
+    "openMajors": 3,
+    "openMinors": 4,
     "openNits": 0,
     "minorDeduction": 2,
     "caps": [],
@@ -389,37 +300,26 @@
     {
       "stage": "ai-security",
       "status": "ran",
-      "detail": "3 AI finding(s) after ceiling enforcement"
+      "detail": "2 AI finding(s) after ceiling enforcement"
     }
   ],
   "diff": {
     "agreed": [],
     "panelOnly": [
-      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Parser differential between the validating/parser engine and the simple string-scan engine, combined with a missing size",
-      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Substring-trusted identity in two crates compounds with command-substring ETD classification to inflate ETD, then proven",
-      "|correctness|crates/qr-rainforest-core/src/demonstration_learning.rs: create_demonstration proof_hash = digest_hex(&format!(\"{}{}\", t",
-      "|correctness|crates/qr-rainforest-core/src/rainforest_core.rs: promote_to_tree comment/doc says wallet is 0x+40 hex chars but digest_",
-      "|correctness|crates/qr-supercompute-r/src/etd_validator.rs: make_validation_decision sets is_validated from confidence/risk/significa",
-      "|correctness|crates/qr-supercompute-r/src/xml_transformer.rs: parse_element accepts any byte as attribute quote (let quote = self.pee",
-      "|correctness|crates/qr-warp-revenue/src/revenue_science.rs: normalize_features, handle_missing_values and calculate_correlation_matri",
-      "|correctness|crates/qr-warp-revenue/src/value_maximizer.rs: find_similar_commands uses pattern_hash = pattern.symbol.len() as f64 (up",
-      "|correctness|crates/qr-warp-terminal/src/dual_terminal_identity.rs and crates/qr-warp-revenue/src/warp_speed_revenue.rs: privileged p",
-      "|correctness|crates/qr-warp-terminal/src/warp_speed_terminal.rs: generate_pareto_lang always appends .p/field.resonate at OMEGA (and "
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree",
+      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command ",
+      "|correctness|crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_clai",
+      "|correctness|crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized",
+      "|correctness|crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but "
     ],
     "incumbentOnly": [
-      "crates/qr-rainforest-core/src/demonstration_learning.rs|security|create_demonstration proof_hash uses non-cryptographic digest_hex with delimiter-free concatenation format!(\"{}{}\", traj",
-      "crates/qr-rainforest-core/src/rainforest_core.rs|correctness|promote_to_tree wallet_address is documented as 40 hex chars but digest_hex returns 32 hex chars, so format!(\"0x{}\", &di",
-      "crates/qr-supercompute-r/src/etd_validator.rs|security|ETD validation is provenance-blind: make_validation_decision sets is_validated from confidence/risk/significance only, n",
-      "crates/qr-supercompute-r/src/xml_transformer.rs|correctness|Attribute parser accepts any byte as the quote (no check for \" or ') and parse_xml ignores trailing content after the ro",
-      "crates/qr-supercompute-r/src/xml_transformer.rs|security|transform_to_data_science_format calls parse_xml directly without the max_file_size_mb check enforced by validate_xml_in",
-      "crates/qr-warp-revenue/src/revenue_science.rs|runtime|normalize_features, handle_missing_values and calculate_correlation_matrix index r[c] with no ragged-row validation, pan",
-      "crates/qr-warp-revenue/src/value_maximizer.rs|correctness|find_similar_commands uses pattern string length as the hash (pattern_hash = symbol.len()); omega/basic (both 5) and qua",
-      "crates/qr-warp-revenue/src/warp_speed_revenue.rs|security|get_user_revenue_multiplier/determine_user_specializations use substring matching on user_identity (omega->2.0, premium-",
-      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Privileged user profiles and revenue multipliers are derived from untrusted substring matching on identity strings (oves",
-      "crates/qr-warp-terminal/src/warp_speed_terminal.rs|correctness|generate_pareto_lang emits .p/field.resonate at OMEGA (and .p/collapse.* etc. for other intents) but execute_command onl",
-      "|security|Forgable demonstration proof with ambiguous concatenation plus truncated wallet derivation enables proof reuse and fund-",
-      "|security|Substring-trusted identity compounds across four crates into authenticated-looking ETD fraud: DualTerminalIdentity gives",
-      "|security|XML size-gate bypass plus parser differential lets attacker smuggle payload past validation and trigger resource exhaust"
+      "crates/qr-rainforest-core/src/demonstration_learning.rs|security|create_demonstration sets proof_hash from crate::rainforest_core::digest_hex, a documented non-cryptographic FNV-style d",
+      "crates/qr-supercompute-r/src/etd_validator.rs|correctness|validate_etd_claim builds ValidationResult::new(&claim.claim_id) which defaults provenance to Measured and never copies ",
+      "crates/qr-supercompute-r/src/etd_validator.rs|security|Provenance-blind ETD validation launders an inflated, unauthenticated revenue figure into a validated record. No single ",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Simple XML transform path skips validation and size enforcement entirely, so content the validating engine rejects is st",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|transform_simple never enforces max_file_size_mb: it only reports the within_size_limit boolean while still scanning the",
+      "crates/qr-warp-revenue/src/revenue_science.rs|runtime|normalize_features now returns Err on ragged rows, but handle_missing_values and calculate_correlation_matrix still do l",
+      "crates/qr-warp-revenue/src/value_maximizer.rs|correctness|pattern_hash returns a 64-bit FNV hash as f64 and find_similar_commands compares (*v as i64) == (pattern_hash(&target) a"
     ]
   },
   "perLens": [
@@ -432,7 +332,7 @@
     },
     {
       "lens": "ember",
-      "raised": 8,
+      "raised": 3,
       "matched": 0,
       "precision": 0,
       "recall": 0
@@ -460,7 +360,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-38-ce99e5d3a5e7",
+    "runId": "ci-swcstudiospace/supercompute-38-91cfb32f315d",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }
