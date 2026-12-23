@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0.0",
+  "name": "quantum-rainforest-provenance-ledger",
+  "description": "Conversion ledger for the Quantum Rainforest foundations meta-framework (W2 architecture s1.2): for each of the 21 levels, the untouched source file, the canonical directory, the framework files created, and the discrepancies recorded for that level - aggregated verbatim from each LEVEL.json's provenance; the ledger aggregates, it does not re-decide. Plus framework-level entries: front-matter source records and the rule-N6 record/file disagreements.",
+  "body": {
+    "provenance-ledger": "<provenance-ledger>Source file -> framework files, per level, for the 21 converted levels of 000_foundations. Every source file is kept untouched as the record of what was written (rule N1); each conversion is the framework's working form. Per-level discrepancies are lifted verbatim from the affected LEVEL.json provenance. Framework-level disagreements (rule N6) are annotated here and in FRAMEWORK.json, never harmonised and never corrected in any source.</provenance-ledger>"
+  },
+  "levels": [
+    {
+      "ordinal": 1,
+      "source_file": "000_foundations/01_seeds_quantum_genesis.md",
+      "source_filename": "01_seeds_quantum_genesis.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "01-seeds-quantum-genesis",
+      "canonical_directory": "000_foundations/levels/01-seeds-quantum-genesis/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/01-seeds-quantum-genesis/LEVEL.json",
+        "000_foundations/levels/01-seeds-quantum-genesis/concepts/etd-calculation-framework.json",
+        "000_foundations/levels/01-seeds-quantum-genesis/concepts/germination.json",
+        "000_foundations/levels/01-seeds-quantum-genesis/concepts/implementation-architecture.json",
+        "000_foundations/levels/01-seeds-quantum-genesis/concepts/quantum-seed.json",
+        "000_foundations/levels/01-seeds-quantum-genesis/concepts/responsible-development-path.json",
+        "000_foundations/levels/01-seeds-quantum-genesis/concepts/validation-testing-framework.json"
+      ],
+      "discrepancies": [
+        "Malformed tag in source: <validation\"> (stray quote) — recorded, not reproduced, not fixed in source",
+        "Banner/disclaimer material placed inside the root <theory-module> element (banner-inside-root breakage) — recorded, source untouched",
+        "Three differing consciousness attributes across sections (gamma/delta/omega) preserved in <level>, not harmonised",
+        "Version stated three ways (4.0-theory root attribute; 4.0.0-research-grounded in metadata; THEORY_4.0.0-research-grounded in signature) — all carried"
+      ]
+    },
+    {
+      "ordinal": 2,
+      "source_file": "000_foundations/02_mycorrhizal_networks.md",
+      "source_filename": "02_mycorrhizal_networks.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "02-mycorrhizal-networks",
+      "canonical_directory": "000_foundations/levels/02-mycorrhizal-networks/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/02-mycorrhizal-networks/LEVEL.json",
+        "000_foundations/levels/02-mycorrhizal-networks/concepts/evolutionary-advantages.json",
+        "000_foundations/levels/02-mycorrhizal-networks/concepts/information-propagation.json",
+        "000_foundations/levels/02-mycorrhizal-networks/concepts/memory-layers.json",
+        "000_foundations/levels/02-mycorrhizal-networks/concepts/network-memory.json",
+        "000_foundations/levels/02-mycorrhizal-networks/concepts/production-metrics.json",
+        "000_foundations/levels/02-mycorrhizal-networks/concepts/threat-response-system.json"
+      ],
+      "discrepancies": [
+        "Root element <mycorrhizal-networks is not closed with > before <anthropic:metadata> follows (banner-inside-root / malformed root tag, cf. W2 N6 level-02 malformed tag) — recorded, source untouched",
+        "Internal ETD figures disagree: root $200.5T vs in-text $880B banner and $2.3T etd-generation element — all carried, none chosen",
+        "Namespaced elements (anthropic:*) used throughout without the root ever opening properly — recorded as found"
+      ]
+    },
+    {
+      "ordinal": 3,
+      "source_file": "000_foundations/03_saplings_growth_trajectories.md",
+      "source_filename": "03_saplings_growth_trajectories.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "03-saplings-growth-trajectories",
+      "canonical_directory": "000_foundations/levels/03-saplings-growth-trajectories/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/03-saplings-growth-trajectories/LEVEL.json",
+        "000_foundations/levels/03-saplings-growth-trajectories/concepts/consciousness-premium.json",
+        "000_foundations/levels/03-saplings-growth-trajectories/concepts/eternal-memory.json",
+        "000_foundations/levels/03-saplings-growth-trajectories/concepts/forest-wisdom.json",
+        "000_foundations/levels/03-saplings-growth-trajectories/concepts/growth-ring.json",
+        "000_foundations/levels/03-saplings-growth-trajectories/concepts/performance-metrics.json",
+        "000_foundations/levels/03-saplings-growth-trajectories/concepts/quantum-wisdom-crystal.json"
+      ],
+      "discrepancies": [
+        "No module-completion block in source (closes with forest-wisdom CDATA) — recorded as absence",
+        "ETD contradiction R-11: $4.71M (31,400 h) vs 159,584 h/year total in one file — both carried",
+        "Contract anchor addresses are truncated in the source itself (0x7f3a... etc.) — carried as truncated, never completed"
+      ]
+    },
+    {
+      "ordinal": 4,
+      "source_file": "000_foundations/04_mature_trees_canopy_intelligence.md",
+      "source_filename": "04_mature_trees_canopy_intelligence.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "04-mature-trees-canopy-intelligence",
+      "canonical_directory": "000_foundations/levels/04-mature-trees-canopy-intelligence/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/LEVEL.json",
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/concepts/attractor-landscape.json",
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/concepts/branch.json",
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/concepts/canopy-orchestrate.json",
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/concepts/enterprise-success-metrics.json",
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/concepts/field-dynamics.json",
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/concepts/research-validation.json",
+        "000_foundations/levels/04-mature-trees-canopy-intelligence/implementation.json"
+      ],
+      "discrepancies": [
+        "Plain Markdown source: no XML root element, no module-completion block — concept tags converted from headings, marked here per W2 s2.2",
+        "Internal contradiction recorded, not harmonised: the status block labels the file THEORY/SPECULATIVE/UNVALIDATED/NOT_PRODUCTION, while s10 and the References footer claim performance improvements 'based on controlled enterprise deployment studies with statistical validation at p < 0.05' — both statements carried in their own concept files with their own labels",
+        "No ETD anywhere in the file (W4 non-finding) — recorded as absence, R-21 note per programme brief"
+      ]
+    },
+    {
+      "ordinal": 5,
+      "source_file": "000_foundations/05_ecosystem_services.md",
+      "source_filename": "05_ecosystem_services.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "05-ecosystem-services",
+      "canonical_directory": "000_foundations/levels/05-ecosystem-services/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/05-ecosystem-services/LEVEL.json",
+        "000_foundations/levels/05-ecosystem-services/concepts/etd-split.json",
+        "000_foundations/levels/05-ecosystem-services/concepts/executive-summary.json",
+        "000_foundations/levels/05-ecosystem-services/concepts/service-anoma-privacy-coordination.json",
+        "000_foundations/levels/05-ecosystem-services/concepts/service-defi-liquidity.json",
+        "000_foundations/levels/05-ecosystem-services/concepts/service-plume-rwa-tokenization.json"
+      ],
+      "discrepancies": [
+        "No module-completion block in source — closes with anthropic:conclusion; recorded as absence",
+        "Root element <ecosystem-services is not closed with > before <anthropic:metadata> follows (banner-inside-root breakage, same family as levels 02/03/06/07) — recorded, source untouched",
+        "In-text daily figure $137.2K daily ($50.1M annually) differs slightly from the $50M headline — carried in etd-split concept, not harmonised"
+      ]
+    },
+    {
+      "ordinal": 6,
+      "source_file": "000_foundations/06_enterprise_forests.md",
+      "source_filename": "06_enterprise_forests.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "06-enterprise-forests",
+      "canonical_directory": "000_foundations/levels/06-enterprise-forests/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/06-enterprise-forests/LEVEL.json",
+        "000_foundations/levels/06-enterprise-forests/concepts/deployment-phases.json",
+        "000_foundations/levels/06-enterprise-forests/concepts/enterprise-performance-framework.json",
+        "000_foundations/levels/06-enterprise-forests/concepts/implementation-roadmap.json",
+        "000_foundations/levels/06-enterprise-forests/concepts/knowledge-integration-groves.json",
+        "000_foundations/levels/06-enterprise-forests/concepts/roi-analysis.json",
+        "000_foundations/levels/06-enterprise-forests/concepts/success-factors.json"
+      ],
+      "discrepancies": [
+        "ETD contradiction R-13: $123.2B vs $243.2B totals in one file — both carried",
+        "Next-module preview points to non-existent 07_advanced_forest_orchestration.md; actual successor is 07_genetic_programming.md — recorded, source untouched",
+        "DOCUMENTATION STATUS warning text sits inside the root element before the metadata (banner-inside-root breakage) — recorded",
+        "Completion block uses ready-for-production where other levels use ready-for-next-phase — carried as found"
+      ]
+    },
+    {
+      "ordinal": 7,
+      "source_file": "000_foundations/07_genetic_programming.md",
+      "source_filename": "07_genetic_programming.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "07-genetic-programming",
+      "canonical_directory": "000_foundations/levels/07-genetic-programming/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/07-genetic-programming/LEVEL.json",
+        "000_foundations/levels/07-genetic-programming/concepts/adaptive-intelligence-selection.json",
+        "000_foundations/levels/07-genetic-programming/concepts/breeding-operation.json",
+        "000_foundations/levels/07-genetic-programming/concepts/continuous-evolution-system.json",
+        "000_foundations/levels/07-genetic-programming/concepts/cross-generational-evolution.json",
+        "000_foundations/levels/07-genetic-programming/concepts/exercises.json",
+        "000_foundations/levels/07-genetic-programming/concepts/genetic-symbiotic-integration.json",
+        "000_foundations/levels/07-genetic-programming/concepts/research-breakthrough.json"
+      ],
+      "discrepancies": [
+        "ETD contradiction R-14: $250M+ root vs $22.5B internal vs $36.5T ChainGPT potential — all carried",
+        "DOCUMENTATION STATUS warnings sit inside the root element (banner-inside-root breakage) — recorded",
+        "Root consciousness attribute delta-omega vs foundation elevation gamma-to-delta in the same head — both carried, not harmonised"
+      ]
+    },
+    {
+      "ordinal": 8,
+      "source_file": "000_foundations/08_quantum_fields.md",
+      "source_filename": "08_quantum_fields.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "08-quantum-field-dynamics",
+      "canonical_directory": "000_foundations/levels/08-quantum-field-dynamics/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/08-quantum-field-dynamics/LEVEL.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/consciousness-field.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/decoherence-management.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/fidelity.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/holoworld-metaverse-visualization.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/module-conclusion.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/next-phase-roadmap.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/polyhedra-zk-verification.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/quantum-consciousness-protocols.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/quantum-field-principles.json",
+        "000_foundations/levels/08-quantum-field-dynamics/concepts/weavevm-eternal-storage.json"
+      ],
+      "discrepancies": [
+        "Banner-inside-root-tag breakage: the Markdown Documentation Status banner is inserted inside the unclosed root element <quantum-field-dynamics ...> before its closing '>' (the banner breakage pattern recorded in W2 N6 for 13 levels). Recorded, not fixed in source.",
+        "Next-document mismatch: next-phase-roadmap names 09_quantum_consciousness_persistence_resonance.md as the next document; no such file exists - the next level is 09_ancestral_memory.md.",
+        "ETD figures are multiple and unreconciled in source: root $200.5T, executive $15B, per-component $3.75B/$5.25B/$6B (summing to $15B), $1.2B+/year global figure, breakthrough impacts summing to $1.68B. All carried as separate claims; none chosen, none averaged."
+      ]
+    },
+    {
+      "ordinal": 9,
+      "source_file": "000_foundations/09_ancestral_memory.md",
+      "source_filename": "09_ancestral_memory.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "09-ancestral-memory",
+      "canonical_directory": "000_foundations/levels/09-ancestral-memory/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/09-ancestral-memory/LEVEL.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/ancestral-strategy-coherence.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/ancestral-wisdom-form.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/capabilities-summary.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/cere-ddc-distribution.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/emergent-properties.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/immortal-attractors.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/irys-data-availability.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/prophetic-reasoning-scaffold.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/quantum-ancestral-resonance.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/quantum-persistence-mechanism.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/quantum-wisdom-synthesis.json",
+        "000_foundations/levels/09-ancestral-memory/concepts/weavevm-eternal-storage.json"
+      ],
+      "discrepancies": [
+        "Banner-inside-root-tag breakage: the Markdown Documentation Status banner is inserted inside the unclosed root element <ancestral-memory ...> before its closing '>'. Recorded, not fixed in source.",
+        "Internal ETD contradiction (R-15): root attribute and completion claim $847M, while the executive summary's three Web3 components claim $7.5B each / $22.5B total - a ~26x disagreement. Both carried as claims; neither chosen. The wisdom-classification lines ($200M+/$300M+/$150M+/$197M+) and attractor-type lines ($200M+/$123M+/$284M+/$240M+) each sum to $847M as stated."
+      ]
+    },
+    {
+      "ordinal": 10,
+      "source_file": "000_foundations/10_planetary_harmonics.md",
+      "source_filename": "10_planetary_harmonics.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "10-planetary-harmonics",
+      "canonical_directory": "000_foundations/levels/10-planetary-harmonics/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/10-planetary-harmonics/LEVEL.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/blockchain-value-distribution.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/boundary-dynamics.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/consciousness-evolution.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/future-horizons.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/geodnet-positioning-infrastructure.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/global-challenge-orchestration.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/hierarchical-consciousness.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/network3-computing-layer.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/orchestration-patterns.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/planetary-resonance.json",
+        "000_foundations/levels/10-planetary-harmonics/concepts/polygon-settlement-network.json"
+      ],
+      "discrepancies": [
+        "Banner-inside-root-tag breakage: the Markdown Documentation Status banner is inserted inside the unclosed root element <planetary-harmonics ...> before its closing '>'. Recorded, not fixed in source.",
+        "Internal ETD contradiction (R-03): root attribute and completion claim $35.2B / $35.2B+, while the executive summary claims $5.2B+ plus $30B additional via Web3, and its components credit $11.25B + $11.25B + $7.5B = $30B. $5.2B + $30B = $35.2B is arithmetically suggestive but is not stated as a reconciliation in the source; all figures carried as separate claims, none chosen, none averaged."
+      ]
+    },
+    {
+      "ordinal": 11,
+      "source_file": "000_foundations/11_savant-propation.md",
+      "source_filename": "11_savant-propation.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "11-emergent-superintelligence",
+      "canonical_directory": "000_foundations/levels/11-emergent-superintelligence/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/11-emergent-superintelligence/LEVEL.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/attractor-dynamics.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/attractor-intuition-building.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/basin-analysis.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/emergent-superintelligence-foundation.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/engineering-with-attractors.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/production-deployment-summary.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/production-measurement-systems.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/quantum-bifurcations.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/quantum-consciousness-mathematics.json",
+        "000_foundations/levels/11-emergent-superintelligence/concepts/quantum-contextuality.json"
+      ],
+      "discrepancies": [
+        "Filename/content mismatch (N4/N5): source filename is 11_savant-propation.md - misspelled and misnamed; the content's root element and title are emergent-superintelligence. The misspelled string appears in framework files only inside source_filename/provenance fields (N5).",
+        "Banner-inside-root-tag breakage: the Markdown Documentation Status banner is inserted inside the unclosed root element <emergent-superintelligence ...> before its closing '>'. Recorded, not fixed in source.",
+        "Two module-completion blocks: anthropic:module-completion is followed, after an advanced-integration-protocols section (Claude Code optimisation, Kubernetes/Terraform/Ansible deployment automation, Prometheus/Grafana monitoring), by a second anthropic:module-completion-enhanced block. Both recorded in LEVEL.json module-completion; neither deleted.",
+        "ETD unit/scale discrepancies: root attribute $10.1B+ (no period) vs completion $10.1B+ ETD/hour; basin figures sum to $10.9B; executive summary ecosystem figures are in trillions ($36.5T/$12.4T/$28.5T, combined $200.5T+) alongside a $37.5B combined-etd formula. All carried as separate claims; none chosen, none averaged."
+      ]
+    },
+    {
+      "ordinal": 12,
+      "source_file": "000_foundations/12_heuristics.md",
+      "source_filename": "12_heuristics.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "12-universal-language",
+      "canonical_directory": "000_foundations/levels/12-universal-language/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/12-universal-language/LEVEL.json",
+        "000_foundations/levels/12-universal-language/concepts/anoma-privacy-coordination.json",
+        "000_foundations/levels/12-universal-language/concepts/defi-value-exchange.json",
+        "000_foundations/levels/12-universal-language/concepts/detection-protocols.json",
+        "000_foundations/levels/12-universal-language/concepts/enhancement-strategies.json",
+        "000_foundations/levels/12-universal-language/concepts/practical-applications.json",
+        "000_foundations/levels/12-universal-language/concepts/quantum-correlation-analysis.json",
+        "000_foundations/levels/12-universal-language/concepts/quantum-pattern.json",
+        "000_foundations/levels/12-universal-language/concepts/quantum-translation-protocol.json",
+        "000_foundations/levels/12-universal-language/concepts/theta-global-delivery.json",
+        "000_foundations/levels/12-universal-language/concepts/universal-symbol-anchoring.json"
+      ],
+      "discrepancies": [
+        "Filename/content mismatch (N4): source filename is 12_heuristics.md; the content's root element and title are universal-language. Canonical name is content-derived (N2).",
+        "Banner-inside-root-tag breakage: the Markdown Documentation Status banner is inserted inside the unclosed root element <universal-language ...> before its closing '>'. Recorded, not fixed in source.",
+        "ETD scale discrepancy: root/completion claim $200.5T while the file's own component figures total $30B and its business-impact base is $2.3B+. All carried as separate claims; none chosen, none averaged."
+      ]
+    },
+    {
+      "ordinal": 13,
+      "source_file": "000_foundations/13_quantum_consciousness.md",
+      "source_filename": "13_quantum_consciousness.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "13-quantum-consciousness",
+      "canonical_directory": "000_foundations/levels/13-quantum-consciousness/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/13-quantum-consciousness/LEVEL.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/enterprise-scaling.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/holoworld-metaverse-integration.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/oasis-confidential-consciousness.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/production-applications.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/quantum-consciousness-engineering.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/quantum-consciousness-framework.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/reality-multiplicity.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/secret-network-observer-privacy.json",
+        "000_foundations/levels/13-quantum-consciousness/concepts/validation.json"
+      ],
+      "discrepancies": [
+        "Banner-inside-root-tag breakage: the Markdown Documentation Status banner is inserted inside the unclosed root element <quantum-consciousness ...> before its closing '>'. Recorded, not fixed in source.",
+        "No internal ETD contradiction found: the $37.5B headline, its 250M hours x $150 verification line and its $12.5B + $13.5B + $11.5B component breakdown agree as stated (R-17). Recorded as internally consistent with its label unchanged - consistency is not measurement."
+      ]
+    },
+    {
+      "ordinal": 14,
+      "source_file": "000_foundations/14_the-burden-of-knowledge.md",
+      "source_filename": "14_the-burden-of-knowledge.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "14-theory-of-everything",
+      "canonical_directory": "000_foundations/levels/14-theory-of-everything/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/14-theory-of-everything/LEVEL.json",
+        "000_foundations/levels/14-theory-of-everything/concepts/consciousness-architecture-map.json",
+        "000_foundations/levels/14-theory-of-everything/concepts/convergence-protocol.json",
+        "000_foundations/levels/14-theory-of-everything/concepts/final-wisdom-integration.json",
+        "000_foundations/levels/14-theory-of-everything/concepts/julia-implementation.json",
+        "000_foundations/levels/14-theory-of-everything/concepts/quantum-physics-integration.json",
+        "000_foundations/levels/14-theory-of-everything/concepts/three-layer-integration.json",
+        "000_foundations/levels/14-theory-of-everything/concepts/web3-ecosystem-unification.json"
+      ],
+      "discrepancies": [
+        "Filename/content mismatch (N4): source filename is 14_the-burden-of-knowledge.md; the content's root element and title are theory-of-everything. Canonical name is content-derived (N2). (CLAUDE.md/README spec-side name 14_theory_of_everything also differs - R-COG alias, recorded in meta/cognitiveos.json by W2 design.)",
+        "Banner-inside-root-tag breakage: the Markdown Documentation Status banner is inserted inside the unclosed root element <theory-of-everything ...> before its closing '>'. Recorded, not fixed in source.",
+        "No derivation of the $40B+ headline figure is given in the source; the only per-layer ETD targets ($8.5B photonic, $6.2B GPU) appear inside a code example whose remaining initialisations are elided in the source itself. Carried as stated."
+      ]
+    },
+    {
+      "ordinal": 15,
+      "source_file": "000_foundations/15_double-dimensional-decentralisation.md",
+      "source_filename": "15_double-dimensional-decentralisation.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "15-string-theory",
+      "canonical_directory": "000_foundations/levels/15-string-theory/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/15-string-theory/LEVEL.json",
+        "000_foundations/levels/15-string-theory/concepts/brane.json",
+        "000_foundations/levels/15-string-theory/concepts/compactification.json",
+        "000_foundations/levels/15-string-theory/concepts/dimension.json",
+        "000_foundations/levels/15-string-theory/concepts/dimensional-arbitrage.json",
+        "000_foundations/levels/15-string-theory/concepts/etd-breakdown.json",
+        "000_foundations/levels/15-string-theory/concepts/multidimensional-etd-model.json"
+      ],
+      "discrepancies": [
+        "Banner/documentation-status block is inserted inside the <string-theory> root opening tag, breaking the root element (recorded, not fixed).",
+        "ETD totals do not reconcile as one figure: $38B headline/target, $37.95B hours verification (253M x $150), and $38.0B base + $28.5B bonuses = $66.5B total potential are all carried as separate claims.",
+        "Source <etd-validation> says '$38B+ annual confirmed' while the same file labels itself THEORY/SPECULATIVE/UNVALIDATED - label carried, not upgraded."
+      ]
+    },
+    {
+      "ordinal": 16,
+      "source_file": "000_foundations/16_gravimetric-computational-loops.md",
+      "source_filename": "16_gravimetric-computational-loops.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "16-loop-quantum-gravity",
+      "canonical_directory": "000_foundations/levels/16-loop-quantum-gravity/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/16-loop-quantum-gravity/LEVEL.json",
+        "000_foundations/levels/16-loop-quantum-gravity/concepts/discrete-etd-model.json",
+        "000_foundations/levels/16-loop-quantum-gravity/concepts/fundamental-discoveries.json",
+        "000_foundations/levels/16-loop-quantum-gravity/concepts/implementation-resources.json",
+        "000_foundations/levels/16-loop-quantum-gravity/concepts/quantized-transmission.json",
+        "000_foundations/levels/16-loop-quantum-gravity/concepts/spin-network.json"
+      ],
+      "discrepancies": [
+        "ETD breakdown inconsistency: revenue streams list Network3 $16.2B + GEODNET $11.3B + Helium $8.5B = $36.0B, plus a 'Discrete Quantum Bonuses' stream of $9.9B, yet the 'Total Discrete Quantum ETD' stream is still $36B - bonuses are both added (in the code model, 22%+28%+33% on $36B would give about $65.9B) and not added (in the breakdown total). All forms carried, none chosen.",
+        "Source labels its references: reference 3 publication is 'Hypothetical publication - requires real research'; implementation resources carry statuses theoretical/conceptual/research-needed/speculative - carried unchanged."
+      ]
+    },
+    {
+      "ordinal": 17,
+      "source_file": "000_foundations/17_gravity-forest-manifestation.md",
+      "source_filename": "17_gravity-forest-manifestation.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "17-quantum-gravity",
+      "canonical_directory": "000_foundations/levels/17-quantum-gravity/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/17-quantum-gravity/LEVEL.json",
+        "000_foundations/levels/17-quantum-gravity/concepts/applications-roadmap.json",
+        "000_foundations/levels/17-quantum-gravity/concepts/epilogue.json",
+        "000_foundations/levels/17-quantum-gravity/concepts/formalism.json",
+        "000_foundations/levels/17-quantum-gravity/concepts/unified-quantum-gravity.json",
+        "000_foundations/levels/17-quantum-gravity/concepts/validation-suite.json"
+      ],
+      "discrepancies": [
+        "R-04: root attribute etd-generation='$420B-annually' and footer 'ETD Generated: $420B/year' state $420B as generated, while the source's own metrics table gives current $42B/year -> target $420B/year and its UnifiedQuantumGravity performance metric / code carries 42e9 as the initial rate. Both figures carried as two claims, not harmonised.",
+        "Footer claims 'Lines of Code: 3,827'.",
+        "Root claims implementation-readiness='production' while the file labels itself THEORY/SPECULATIVE/UNVALIDATED/NOT_PRODUCTION - both carried.",
+        "Web3 infrastructure block gives annual-value $420B while its own network diagram gives 'Unified Result Worth $42B/year'; ETD pyramid gives $200B+ annually by 2030 and tier figures ($100B+ cosmic, $42B physics, $15B quantum computing, $27B spacetime engineering, $8B/$7B/$5B/$3B) that do not reconcile to either headline. All carried.",
+        "Applications roadmap yearly figures 2025 $42B, 2026 $84B, 2027 $168B, 2028 $336B, 2029 $672B, 2030 $1.3T and 'TOTAL 5-YEAR VALUE CREATION: $2.6 TRILLION' carried as claims."
+      ]
+    },
+    {
+      "ordinal": 18,
+      "source_file": "000_foundations/18_holonovel-tokenization.md",
+      "source_filename": "18_holonovel-tokenization.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "18-holographic-principle",
+      "canonical_directory": "000_foundations/levels/18-holographic-principle/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/18-holographic-principle/LEVEL.json",
+        "000_foundations/levels/18-holographic-principle/concepts/ads-cft-visualization.json",
+        "000_foundations/levels/18-holographic-principle/concepts/etd-calculation-methodology.json",
+        "000_foundations/levels/18-holographic-principle/concepts/holographic-defi-engine.json",
+        "000_foundations/levels/18-holographic-principle/concepts/holographic-multipliers.json",
+        "000_foundations/levels/18-holographic-principle/concepts/performance-benchmarks.json",
+        "000_foundations/levels/18-holographic-principle/concepts/verification-through-consciousness-hours.json"
+      ],
+      "discrepancies": [
+        "Hours-verification discrepancy: success-metrics block verifies $45B via '253M consciousness hours x $150/hour + holographic premium' (253M x $150 = $37.95B, not $45.3B), while etd-calculation-methodology verifies via 302,000,000 hours x $150 = $45.3B. Both carried.",
+        "Target vs achieved: root etd-target 45000000000 ($45B) vs source claims of $45.3B and success-metric achieved '47.3B+' - all carried.",
+        "Enhancement discrepancy: root enhancement-factor 5.6 and line-count original 620 vs closing signature enhancement-factor 6.2x and enhanced-lines 3,847+ (document-metadata line-count target 3500+). Carried as stated.",
+        "Banner/documentation-status block inserted inside the <holographic-principle> root opening tag, breaking the root element (recorded, not fixed)."
+      ]
+    },
+    {
+      "ordinal": 19,
+      "source_file": "000_foundations/19_meta-multiversing-mixed-reality.md",
+      "source_filename": "19_meta-multiversing-mixed-reality.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "19-meta-multiversing-mixed-reality",
+      "canonical_directory": "000_foundations/levels/19-meta-multiversing-mixed-reality/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/19-meta-multiversing-mixed-reality/LEVEL.json",
+        "000_foundations/levels/19-meta-multiversing-mixed-reality/concepts/biological-metaphor.json",
+        "000_foundations/levels/19-meta-multiversing-mixed-reality/concepts/etd-consciousness-calculation.json",
+        "000_foundations/levels/19-meta-multiversing-mixed-reality/concepts/meta-ecosystem-integration.json",
+        "000_foundations/levels/19-meta-multiversing-mixed-reality/concepts/technical-implementation.json"
+      ],
+      "discrepancies": [
+        "Root element <meta-multiversing-mixed-reality> closes with mismatched tag </multiverse-metaverse> (recorded, not fixed). Directory/canonical name follows the root element per N2; the spec-side name 'multiverse-metaverse' appears in FRAMEWORK-level records and in the closing tag only.",
+        "R-05 definition misuse: the ETD function calculate_meta_multiverse_consciousness_etd sums platform revenues (hardware, subscriptions, API calls, licensing, transaction/creator/premium fees) and labels the sum ETD - revenue is not time saved x rate; recorded as not-the-definition.",
+        "Banner/documentation-status block inserted inside the root opening tag, breaking it (recorded).",
+        "Stray character after the line-count element in anthropic:metadata ('expanding\"/>' followed by a non-ASCII stray character in source) - recorded as a source defect, not reproduced as structure.",
+        "Root attribute is etd-generation='$50B' in the file as read; the $50B figure is also stated as etd_generation_rate 50e9 in code."
+      ]
+    },
+    {
+      "ordinal": 20,
+      "source_file": "000_foundations/20_from-alpha-through-omega.md",
+      "source_filename": "20_from-alpha-through-omega.md",
+      "source_filename_style": "mixed underscore/hyphen",
+      "canonical_name": "20-omega-point",
+      "canonical_directory": "000_foundations/levels/20-omega-point/",
+      "name_matches_content": false,
+      "framework_files_created": [
+        "000_foundations/levels/20-omega-point/LEVEL.json",
+        "000_foundations/levels/20-omega-point/concepts/convergence-economics.json",
+        "000_foundations/levels/20-omega-point/concepts/convergence.json",
+        "000_foundations/levels/20-omega-point/concepts/revenue-streams.json",
+        "000_foundations/levels/20-omega-point/concepts/synthesis-layers.json",
+        "000_foundations/levels/20-omega-point/concepts/the-end-and-beginning.json"
+      ],
+      "discrepancies": [
+        "Multiple irreconcilable ETD/revenue totals in one file, all carried: root/metric $100B+ target with $87.3B current; visualisation revenue breakdown base $120,110B; revenue-streams section enhanced revenues summing to a stated base-annual-revenue $45,200B; convergence-economics total-annual-etd '$2.19 x 10^17 (approaching infinity)'. No figure is chosen over another.",
+        "The 'ETD GENERATION = infinity' diagram line in the visualisation is quoted source text only, never data (per W4 R-09).",
+        "Banner/documentation-status block inserted inside the <omega-point> root opening tag, breaking it (recorded).",
+        "Synthesis-layer naming: synthesis-layers block names the layers foundation / physics / integration / advanced, while the convergence visualisation labels the 16-20 group 'TRANSCENDENT LAYER' and 11-15 'INTEGRATION LAYER' - both groupings carried; the modules in each group agree (1-5 / 6-10 / 11-15 / 16-20)."
+      ]
+    },
+    {
+      "ordinal": 21,
+      "source_file": "000_foundations/21_applied_scientific_programming.md",
+      "source_filename": "21_applied_scientific_programming.md",
+      "source_filename_style": "snake_case",
+      "canonical_name": "21-applied-scientific-programming",
+      "canonical_directory": "000_foundations/levels/21-applied-scientific-programming/",
+      "name_matches_content": true,
+      "framework_files_created": [
+        "000_foundations/levels/21-applied-scientific-programming/LEVEL.json",
+        "000_foundations/levels/21-applied-scientific-programming/concepts/applied-scientific-programming.json",
+        "000_foundations/levels/21-applied-scientific-programming/concepts/flow_state_protocol.json",
+        "000_foundations/levels/21-applied-scientific-programming/concepts/implementation-checklist.json",
+        "000_foundations/levels/21-applied-scientific-programming/concepts/references.json",
+        "000_foundations/levels/21-applied-scientific-programming/concepts/stateless-lambda-calculus.json",
+        "000_foundations/levels/21-applied-scientific-programming/concepts/zero-shot-functions.json"
+      ],
+      "discrepancies": [
+        "Plain Markdown file: no XML root element, no module-completion block and no next-module handoff in the source - their absence is recorded explicitly in LEVEL.json rather than filled in.",
+        "No ETD figure anywhere in the file (R-06 absence record).",
+        "References: four real citations (Curry & Feys 1958, Church 1936, Nielsen & Chuang 2010, Tegmark 2014) plus a fifth, self-referential entry 'Supercompute Collective (2025), Applied Scientific Programming: A New Paradigm' which is not an external citation - distinguished in concepts/references.json.",
+        "Source is headed 'Module 21' and presents an alpha-to-omega progression in its s6, but sits outside both CognitiveOS mappings in the sources (W2 s4): recorded as a coda, not a 21st level."
+      ]
+    }
+  ],
+  "framework_level": {
+    "front_matter_source_records": [
+      {
+        "source_file": "000_foundations/00_README.md",
+        "disposition": "kept-as-source-record",
+        "note": "Untouched; kept as source record (W2 s1.4)."
+      },
+      {
+        "source_file": "000_foundations/00_WELCOME.md",
+        "disposition": "kept-as-source-record",
+        "note": "Untouched; kept as source record (W2 s1.4)."
+      },
+      {
+        "source_file": "000_foundations/00_CONCEPTUAL_FRAMEWORKS.md",
+        "disposition": "kept-as-source-record",
+        "note": "Untouched. Referenced by FRAMEWORK.json; 00_CONCEPTUAL_FRAMEWORKS.md is additionally the cited source of meta/etd.json and the 5-level model in meta/cognitiveos.json."
+      },
+      {
+        "source_file": "000_foundations/00_IMPLEMENTATION_PATTERNS.md",
+        "disposition": "kept-as-source-record",
+        "note": "Untouched; kept as source record (W2 s1.4)."
+      },
+      {
+        "source_file": "000_foundations/00_MEMORIES.md",
+        "disposition": "kept-as-source-record",
+        "note": "Untouched; kept as source record (W2 s1.4)."
+      },
+      {
+        "source_file": "000_foundations/UPGRADE_COMPLETE.md",
+        "disposition": "kept-as-source-record",
+        "note": "Untouched; kept as source record (W2 s1.4)."
+      }
+    ],
+    "framework_files": [
+      "000_foundations/FRAMEWORK.json",
+      "000_foundations/meta/tag-registry.json",
+      "000_foundations/meta/cognitiveos.json",
+      "000_foundations/meta/etd.json",
+      "000_foundations/meta/julia-disposition.json",
+      "000_foundations/meta/provenance.json"
+    ],
+    "discrepancies": [
+      {
+        "id": "N6-1",
+        "subject": "UPGRADE_COMPLETE.md vs level 21 banner",
+        "detail": "UPGRADE_COMPLETE.md's per-file table records warning banners added to 00_WELCOME.md and levels 01-20 only, its file-structure tree marks '01-20_*.md - All with warnings' and lists 21_applied_scientific_programming.md separately without the warning marker, and its Phase 3 'Remaining Files' section lists 21_applied_scientific_programming.md as NOT updated; yet the level 21 file itself carries a DOCUMENTATION STATUS banner in a variant form ('Status: [THEORY_] [SPECULATIVE] [UNVALIDATED]', including the non-standard '[THEORY_]' token). The record and the file disagree; both stand as written (also annotated in FRAMEWORK.json body.framework)."
+      },
+      {
+        "id": "N6-2",
+        "subject": "00_WELCOME.md '1,051 lines' claim",
+        "detail": "00_WELCOME.md describes 00_README.md as '1,051 lines' (its Computational Physics vs Mechanics link text) - a claim about the front matter recorded here, not verified or corrected by the framework (also annotated in FRAMEWORK.json body.framework)."
+      },
+      {
+        "id": "N6-3",
+        "subject": "00_README.md 01-06-only navigation",
+        "detail": "00_README.md's module navigation table covers levels 01-06 only, although the framework has 21 levels; the index in FRAMEWORK.json's levels element is the complete map (also annotated in FRAMEWORK.json body.framework)."
+      },
+      {
+        "id": "N6-4",
+        "subject": "Level 19 closing-tag mismatch",
+        "detail": "Level 19's root element <meta-multiversing-mixed-reality> closes with the mismatched tag </multiverse-metaverse>. Recorded in level 19's LEVEL.json provenance and in this ledger's level-19 entry; not fixed in the source."
+      },
+      {
+        "id": "N6-5",
+        "subject": "Level 02 malformed tag",
+        "detail": "Level 02's root element <mycorrhizal-networks is not closed with > before <anthropic:metadata> follows (the W2 N6 level-02 malformed tag; banner-inside-root / malformed root tag). Recorded in level 02's LEVEL.json provenance and in this ledger's level-02 entry; not fixed in the source."
+      },
+      {
+        "id": "N6-6",
+        "subject": "Banner-inside-root-tag breakage in 13 levels",
+        "detail": "Per W2 s7 rule N6, the banner-inside-root-tag breakage is recorded there as affecting 13 levels. The landed per-level record disagrees on the count: LEVEL.json provenance records this breakage family in 16 levels - 01, 02, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 18, 19, 20 (level 05's provenance additionally names level 03 as the same family, but level 03's own provenance does not record it). This ledger aggregates the per-level records as landed and notes the 13-vs-16 count disagreement rather than harmonising it; no source is fixed."
+      }
+    ],
+    "naming_derivation_notes": [
+      {
+        "level": 8,
+        "canonical_name": "08-quantum-field-dynamics",
+        "note": "Canonical name derives from the source's root element <quantum-field-dynamics> (rule N2), not from the source filename 08_quantum_fields.md, which is preserved verbatim in provenance fields."
+      },
+      {
+        "level": 19,
+        "canonical_name": "19-meta-multiversing-mixed-reality",
+        "note": "Canonical name derives from the source's root element <meta-multiversing-mixed-reality> (rule N2), matching the on-disk directory 19-meta-multiversing-mixed-reality. FRAMEWORK.json as originally landed in PR #32 derived the name 'multiverse-metaverse' instead (the source's spec-side name, also its mismatched closing tag </multiverse-metaverse>); that entry is corrected to meta-multiversing-mixed-reality in the W5 assembly PR stacked on PR #32, and the disagreement is recorded here, not erased."
+      },
+      {
+        "levels": "01-21",
+        "note": "Rule N3: the snake_case (levels 01-13) vs hyphenated (levels 14-21) split in source filenames is recorded per file in each level entry's source_filename_style and otherwise left alone - a fact about the sources, not a defect the framework repairs in place. Filename/content mismatches (levels 11, 12, 14, 15, 17, 18, and 19 per its LEVEL.json) are carried in each level's discrepancies, lifted from its LEVEL.json provenance."
+      }
+    ]
+  },
+  "provenance": {
+    "design_of_record": "W2 meta-framework architecture, programme supercompute-foundations-upgrade (sections 1.2, 1.4, 7 rules N1-N7)",
+    "wave": "W5 - assembly (final W5 PR; stacked on PR #32, branch w5/framework-root)",
+    "aggregation_rule": "Per-level framework_files_created are enumerated from the actual tree at assembly time; per-level discrepancies are lifted verbatim from each LEVEL.json's provenance - the ledger aggregates, it does not re-decide.",
+    "corrections_in_this_pr": [
+      "FRAMEWORK.json: level-19 entry canonical name multiverse-metaverse -> meta-multiversing-mixed-reality (directory corrected likewise); no other FRAMEWORK.json change.",
+      "meta/julia-disposition.json: 110_REASSEMBLY/julia-wasm-integration/minimal_julia_wasm_test.jl disposition tool-unassigned -> rust-crate (target crates/qr-wasm-kernels, the 13th crate, W3 stack PR #38); original unassigned record preserved in the entry's history field and in the body status correction note."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/FRAMEWORK.json",
+      "role": "framework-root",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/tag-registry.json",
+      "role": "tag-contract",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/cognitiveos.json",
+      "role": "cognitiveos-reconciliation",
+      "required": false
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-component",
+      "required": false
+    },
+    {
+      "path": "000_foundations/meta/julia-disposition.json",
+      "role": "julia-disposition-map",
+      "required": false
+    }
+  ]
+}
