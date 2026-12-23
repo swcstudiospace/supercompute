@@ -1,0 +1,436 @@
+{
+  "briefHash": "ebf68f0f38cd1649674d93ec942a80252e3076b2b098e45c402c86198c762c36",
+  "verdict": {
+    "briefHash": "ebf68f0f38cd1649674d93ec942a80252e3076b2b098e45c402c86198c762c36",
+    "repo": "swcstudiospace/supercompute",
+    "pr": 36,
+    "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+    "round": 1,
+    "score": {
+      "score": 0,
+      "rubricVersion": "v2",
+      "openBlockers": 0,
+      "openMajors": 7,
+      "openMinors": 2,
+      "openNits": 0,
+      "minorDeduction": 1,
+      "caps": [],
+      "missingStages": [
+        "incumbent"
+      ],
+      "stagesComplete": false
+    },
+    "findings": [
+      {
+        "id": "F-1",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-template-engine/src/shell_runner.rs execute_command substitutes params unescaped into a shell string executed with sh -c, so a parameter value containing shell metacharacters can inject arbi",
+        "body": "crates/qr-template-engine/src/shell_runner.rs execute_command substitutes params unescaped into a shell string executed with sh -c, so a parameter value containing shell metacharacters can inject arbitrary commands beyond the intended template substitution.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-2",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-etd-core/src/foundation.rs add_etd_to_stablecoin_pool only checks proof.validation_threshold_met and never verifies the proof hashes, validator signatures, or that the proof commits to the s",
+        "body": "crates/qr-etd-core/src/foundation.rs add_etd_to_stablecoin_pool only checks proof.validation_threshold_met and never verifies the proof hashes, validator signatures, or that the proof commits to the supplied etd_hours, so a fabricated public BlockchainProof can inflate the stablecoin pool.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-web3-chains/src/abi.rs encode_function_call derives the 4-byte method selector from SHA-256 instead of Keccak-256, so calldata generated for live Ethereum/Polygon contracts has the wrong sel",
+        "body": "crates/qr-web3-chains/src/abi.rs encode_function_call derives the 4-byte method selector from SHA-256 instead of Keccak-256, so calldata generated for live Ethereum/Polygon contracts has the wrong selector and will not dispatch to the intended contract method.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-4",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-web3-chains/src/rpc.rs rpc_call uses result.get('error') without filtering null, so a successful JSON-RPC response containing an explicit 'error': null is misreported as a NodeError.",
+        "body": "crates/qr-web3-chains/src/rpc.rs rpc_call uses result.get('error') without filtering null, so a successful JSON-RPC response containing an explicit 'error': null is misreported as a NodeError.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-5",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-vector-store/src/lib.rs search_semantic returns no results for any query containing 'memory test', suppressing legitimate searches with that substring.",
+        "body": "crates/qr-vector-store/src/lib.rs search_semantic returns no results for any query containing 'memory test', suppressing legitimate searches with that substring.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-6",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-vector-store/src/lib.rs search_semantic increments search_count and credits total_etd_generated/2 to both stores even when store_type selects only one store, misattributing search counts and",
+        "body": "crates/qr-vector-store/src/lib.rs search_semantic increments search_count and credits total_etd_generated/2 to both stores even when store_type selects only one store, misattributing search counts and ETD.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-7",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-etd-core/src/foundation.rs measure_quantum_etd_state samples by iterating a std HashMap whose iteration order is randomized, so the collapsed value is not reproducible from the seeded RNG al",
+        "body": "crates/qr-etd-core/src/foundation.rs measure_quantum_etd_state samples by iterating a std HashMap whose iteration order is randomized, so the collapsed value is not reproducible from the seeded RNG alone.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-8",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-etd-core/src/foundation.rs"
+        },
+        "title": "Unauthenticated simulation proof lets any caller mint arbitrary stablecoin backing: validator signatures are SHA-256 of public proof_id, consensus is threshold plus non-negative random so validation_t",
+        "body": "Unauthenticated simulation proof lets any caller mint arbitrary stablecoin backing: validator signatures are SHA-256 of public proof_id, consensus is threshold plus non-negative random so validation_threshold_met is always true, and add_etd_to_stablecoin_pool adds a caller-chosen etd_hours without checking it against the proof commitment.\n\nChain: 1. Attacker calls calculate_etd_hours with maximum complexity and unbounded base_hours to get a large get_final_etd_hours value. 2. Attacker calls generate_blockchain_proof, which fabricates 11/21 validator signatures as sha256(validator_i_proof_id) with no secret and sets consensus_percentage = threshold + rand so threshold_met is always true. 3. Attacker calls add_etd_to_stablecoin_pool with an arbitrarily large etd_hours argument, which checks only threshold_met and never binds the amount to etd_hours_commitment. 4. etd_hour_pool is inflated, so etd_per_token_ratio and get_stablecoin_value_aud rise and unbacked tokens can be issued against the pool.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"second signal: add_etd_to_stablecoin_pool never binds etd_hours to the proof commitment and threshold_met is vacuously true by construction\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-9",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 36,
+        "headSha": "6f79989a268b8af0abe71a39d20459a4f4563e4e",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-template-engine/src/shell_runner.rs"
+        },
+        "title": "ShellRunner parameter substitution creates command injection even with a benign protocol: execute_command textually splices HashMap param values into the command string and then runs the result with s",
+        "body": "ShellRunner parameter substitution creates command injection even with a benign protocol: execute_command textually splices HashMap param values into the command string and then runs the result with sh -c and no quoting or escaping.\n\nChain: 1. A trusted protocol contains a shell command such as echo {$who}. 2. Attacker-controlled data reaches params, e.g. who = \"x; id > /tmp/pwn; echo y\" or a $(...) payload. 3. execute_command replaces {$who} with the raw value, producing a composite shell script. 4. Command::new(\"sh\").arg(\"-c\") executes the injected command with the service privileges, giving remote code execution beyond the protocol author's intended command.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"second signal: naive string substitution of {$key} occurs immediately before sh -c with no quoting, allowlisting, or argument separation\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      }
+    ],
+    "stageRuns": [
+      {
+        "stage": "kb-context",
+        "status": "ran",
+        "detail": "6 parts across 45 files"
+      },
+      {
+        "stage": "ember",
+        "status": "ran",
+        "detail": "score 3 confidence 0.7"
+      },
+      {
+        "stage": "claude",
+        "status": "failed",
+        "detail": "claude review failed (exit 127): env: ‘claude’: No such file or directory"
+      },
+      {
+        "stage": "security",
+        "status": "ran",
+        "detail": "2 trio findings"
+      },
+      {
+        "stage": "sca",
+        "status": "ran",
+        "detail": "no dependency manifest or lockfile changes"
+      },
+      {
+        "stage": "opengrep",
+        "status": "ran",
+        "detail": "0 finding(s) from 0 match(es) on added lines (45 file(s) scanned, engine cache)"
+      },
+      {
+        "stage": "ai-security",
+        "status": "ran",
+        "detail": "2 AI finding(s) after ceiling enforcement"
+      },
+      {
+        "stage": "adversary",
+        "status": "failed",
+        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/supercompute/supercompute (cwd default)\nmuse: warning: rules file at /home/runner/work/supercompute/supercompute/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project rules\nmuse: Age)"
+      }
+    ],
+    "panelComplete": false,
+    "gateEligible": false,
+    "enforcement": {
+      "stages": [
+        {
+          "stage": "sca",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "opengrep",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "aiSecurity",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "trex",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "panel",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        }
+      ]
+    },
+    "synthesisAt": 1798063381302,
+    "signature": "66b1a26be7aa81d4ddb6047f6117086ed09c1939f16706983f76072f38663c7b"
+  },
+  "panelScore": {
+    "score": 0,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 7,
+    "openMinors": 2,
+    "openNits": 0,
+    "minorDeduction": 1,
+    "caps": [],
+    "missingStages": [
+      "incumbent"
+    ],
+    "stagesComplete": false
+  },
+  "incumbentScore": {
+    "score": 2.5,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 1,
+    "openMinors": 3,
+    "openNits": 0,
+    "minorDeduction": 1.5,
+    "caps": [],
+    "missingStages": [],
+    "stagesComplete": true
+  },
+  "incumbentStageRuns": [
+    {
+      "stage": "incumbent",
+      "status": "ran"
+    },
+    {
+      "stage": "sca",
+      "status": "ran",
+      "detail": "no dependency manifest or lockfile changes"
+    },
+    {
+      "stage": "opengrep",
+      "status": "ran",
+      "detail": "0 finding(s) from 0 match(es) on added lines (45 file(s) scanned, engine pinned-download)"
+    },
+    {
+      "stage": "ai-security",
+      "status": "ran",
+      "detail": "1 AI finding(s) after ceiling enforcement"
+    }
+  ],
+  "diff": {
+    "agreed": [],
+    "panelOnly": [
+      "crates/qr-etd-core/src/foundation.rs|security|Unauthenticated simulation proof lets any caller mint arbitrary stablecoin backing: validator signatures are SHA-256 of ",
+      "crates/qr-template-engine/src/shell_runner.rs|security|ShellRunner parameter substitution creates command injection even with a benign protocol: execute_command textually spli",
+      "|correctness|crates/qr-etd-core/src/foundation.rs add_etd_to_stablecoin_pool only checks proof.validation_threshold_met and never ver",
+      "|correctness|crates/qr-etd-core/src/foundation.rs measure_quantum_etd_state samples by iterating a std HashMap whose iteration order ",
+      "|correctness|crates/qr-template-engine/src/shell_runner.rs execute_command substitutes params unescaped into a shell string executed ",
+      "|correctness|crates/qr-vector-store/src/lib.rs search_semantic increments search_count and credits total_etd_generated/2 to both stor",
+      "|correctness|crates/qr-vector-store/src/lib.rs search_semantic returns no results for any query containing 'memory test', suppressing",
+      "|correctness|crates/qr-web3-chains/src/abi.rs encode_function_call derives the 4-byte method selector from SHA-256 instead of Keccak-",
+      "|correctness|crates/qr-web3-chains/src/rpc.rs rpc_call uses result.get('error') without filtering null, so a successful JSON-RPC resp"
+    ],
+    "incumbentOnly": [
+      "crates/qr-repo-tools/src/textutil.rs|correctness|replace_word_pattern greedily captures the entire word run and only checks the suffix after that full run, without backt",
+      "crates/qr-template-engine/src/shell_runner.rs|security|ShellRunner parameter substitution enables shell command injection. `execute_command` performs naive `{$key}` string rep",
+      "crates/qr-template-engine/src/unified_field_engine.rs|correctness|create_consciousness_hamiltonian claims to form (H + H*)/2 but updates h in place, so when computing h[j][i] it reads th",
+      "crates/qr-vector-store/src/lib.rs|correctness|search_semantic silently returns no results for any query containing \"memory test\", regardless of the contents of the st"
+    ]
+  },
+  "perLens": [
+    {
+      "lens": "kb-context",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "ember",
+      "raised": 7,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "claude",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "security",
+      "raised": 2,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "adversary",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    }
+  ],
+  "spend": {
+    "runId": "ci-swcstudiospace/supercompute-36-6f79989a268b",
+    "phase": "panel-shadow",
+    "estimatedTokens": 96500
+  }
+}

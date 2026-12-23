@@ -171,9 +171,10 @@ impl UnifiedFieldEngine {
             })
             .collect();
         // Make Hermitian: H = (H + H*) / 2
+        let original = h.clone();
         for i in 0..n {
             for j in 0..n {
-                h[i][j] = (h[i][j] + h[j][i].conj()) * 0.5;
+                h[i][j] = (original[i][j] + original[j][i].conj()) * 0.5;
             }
         }
         let coupling = self.field.coupling_constants["consciousness"];

@@ -41,10 +41,24 @@ pub fn replace_word_pattern(content: &str, pattern: &str, replacement: &str) -> 
             while cap_end < bytes.len() && is_word_char(bytes[cap_end]) {
                 cap_end += 1;
             }
-            if cap_end > cap_start && matches_at(&bytes, cap_end, &suffix_chars) {
-                let captured: String = bytes[cap_start..cap_end].iter().collect();
+            // Greedy with backtracking like regex `\w+`: try the longest
+            // capture first, then shorter, so a suffix starting with a
+            // word char (e.g. "_agent_") can still match.
+            let mut end_found: Option<usize> = None;
+            if cap_end > cap_start {
+                let mut cand = cap_end;
+                while cand > cap_start {
+                    if matches_at(&bytes, cand, &suffix_chars) {
+                        end_found = Some(cand);
+                        break;
+                    }
+                    cand -= 1;
+                }
+            }
+            if let Some(end) = end_found {
+                let captured: String = bytes[cap_start..end].iter().collect();
                 out.push_str(&replacement.replace("{}", &captured));
-                i = cap_end + suffix_chars.len();
+                i = end + suffix_chars.len();
                 continue;
             }
         }

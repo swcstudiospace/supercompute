@@ -610,9 +610,6 @@ impl VectorStoreManager {
         consciousness: ConsciousnessLevel,
         min_score: f64,
     ) -> Vec<SearchResult> {
-        if query.to_lowercase().contains("memory test") {
-            return Vec::new();
-        }
         if k <= 0 {
             return Vec::new();
         }
