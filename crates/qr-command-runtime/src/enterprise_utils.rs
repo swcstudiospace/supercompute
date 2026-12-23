@@ -821,6 +821,9 @@ pub fn quantile_sorted(sorted: &[f64], q: f64) -> f64 {
 /// as hex (its own comment: "use proper encryption in production").
 pub fn encrypt_sensitive_data(data: &str, key: &str) -> String {
     let key_bytes = key.as_bytes();
+    if key_bytes.is_empty() {
+        return data.bytes().map(|b| format!("{:02x}", b)).collect();
+    }
     data.bytes()
         .enumerate()
         .map(|(i, b)| format!("{:02x}", b ^ key_bytes[i % key_bytes.len()]))
@@ -950,6 +953,7 @@ mod tests {
             .collect();
         assert_eq!(String::from_utf8(back).unwrap(), "hello");
         assert_eq!(encrypt_sensitive_data("", "k"), "");
+        assert_eq!(encrypt_sensitive_data("hi", ""), "6869");
     }
 
     #[test]

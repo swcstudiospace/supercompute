@@ -1,0 +1,499 @@
+{
+  "briefHash": "f78bc37ca2bc7135143da5524d5fc513efc6448ba542e657dbee3e3a2aa863ad",
+  "verdict": {
+    "briefHash": "f78bc37ca2bc7135143da5524d5fc513efc6448ba542e657dbee3e3a2aa863ad",
+    "repo": "swcstudiospace/supercompute",
+    "pr": 37,
+    "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+    "round": 1,
+    "score": {
+      "score": 0,
+      "rubricVersion": "v2",
+      "openBlockers": 0,
+      "openMajors": 8,
+      "openMinors": 4,
+      "openNits": 0,
+      "minorDeduction": 2,
+      "caps": [],
+      "missingStages": [
+        "incumbent"
+      ],
+      "stagesComplete": false
+    },
+    "findings": [
+      {
+        "id": "F-1",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-command-runtime/src/enterprise_utils.rs encrypt_sensitive_data panics on empty key: key_bytes[i % key_bytes.len()] is a zero divisor when key is empty.",
+        "body": "qr-command-runtime/src/enterprise_utils.rs encrypt_sensitive_data panics on empty key: key_bytes[i % key_bytes.len()] is a zero divisor when key is empty.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-2",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-command-runtime/src/enterprise_utils.rs sanitize_input is bypassable: SQL 'ununionion' sanitizes to 'union' and command 'rrmm' to 'rm' via single-pass substring removal, and HTML 'JaVaScRiPt:' / 'O",
+        "body": "qr-command-runtime/src/enterprise_utils.rs sanitize_input is bypassable: SQL 'ununionion' sanitizes to 'union' and command 'rrmm' to 'rm' via single-pass substring removal, and HTML 'JaVaScRiPt:' / 'ONCLICK=' bypass the case-sensitive javascript: and on* handling.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-command-runtime/src/warp_speed_commands.rs WarpSpeedAdapter's UniversalCommandAdapter::execute_command unconditionally returns Rejected, breaking the trait contract for registry/trait-object caller",
+        "body": "qr-command-runtime/src/warp_speed_commands.rs WarpSpeedAdapter's UniversalCommandAdapter::execute_command unconditionally returns Rejected, breaking the trait contract for registry/trait-object callers even though the inherent execute() works.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-4",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-command-runtime/src/enterprise_utils.rs ComplianceValidator caches only a bool and create_cached_compliance_check always returns severity low with empty remediation, downgrading a cached non_compli",
+        "body": "qr-command-runtime/src/enterprise_utils.rs ComplianceValidator caches only a bool and create_cached_compliance_check always returns severity low with empty remediation, downgrading a cached non_compliant high-severity result.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-5",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-defi/src/defi_protocols.rs supply_lending/borrow_asset/stake_yield_farm send the on-chain transaction before fetching APY/health, so a failed lookup returns Err after funds have moved.",
+        "body": "qr-defi/src/defi_protocols.rs supply_lending/borrow_asset/stake_yield_farm send the on-chain transaction before fetching APY/health, so a failed lookup returns Err after funds have moved.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-6",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-defi/src/gateway.rs explorer_url returns the Ethereum explorer for any non-polygon network string, silently mislinking unknown networks instead of erroring.",
+        "body": "qr-defi/src/gateway.rs explorer_url returns the Ethereum explorer for any non-polygon network string, silently mislinking unknown networks instead of erroring.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-7",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-command-runtime/src/team_protocols.rs generate_team_report computes velocity trend as (last-first)/first without a zero check, producing inf when the first velocity is 0.0.",
+        "body": "qr-command-runtime/src/team_protocols.rs generate_team_report computes velocity trend as (last-first)/first without a zero check, producing inf when the first velocity is 0.0.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-8",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-defi/src/nft_manager.rs batch_mint_nft with empty but equal-length vectors divides by individual_gas_cost=0, yielding a non-finite savings_percentage.",
+        "body": "qr-defi/src/nft_manager.rs batch_mint_nft with empty but equal-length vectors divides by individual_gas_cost=0, yielding a non-finite savings_percentage.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-9",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-protocol/src/command_interface.rs"
+        },
+        "title": "The slash-command parser extracts `!cmd` shell payloads and the workspace exposes a shell-execution path that runs them via the template-engine shell runner, while the enterprise input sanitiser and s",
+        "body": "The slash-command parser extracts `!cmd` shell payloads and the workspace exposes a shell-execution path that runs them via the template-engine shell runner, while the enterprise input sanitiser and security-context validator are never invoked on that path. Any feature that renders parsed commands through execute_shell_commands therefore gives unauthenticated RCE; the sanitiser is dead code rather than a control.\n\nChain: 1. Attacker submits e.g. `/optimize !<payload>`; parse_universal_syntax extracts the `!` token into parsed.commands without allowlist, escaping, or security-context check. 2. A caller uses execute_shell_commands(parsed), which forwards each entry as a shell command to qr_template_engine::shell_runner::execute_command. 3. The enterprise_utils::sanitize_input(command) denylist and validate_security_context are never called from parse/execute paths (they exist only as unused utilities), so no MFA/clearance/permission gate and no shell-metacharacter removal apply. 4. Result is arbitrary host command execution with the service identity, despite the Claude adapter advertising Bash/file capabilities as if mediated.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"second independent signal: enterprise_utils sanitize_input and validate_security_context are defined in the same PR but have zero call sites in command_interface, claude_adapter, warp_speed_commands, unified_router or unified_slash_command; Claude capabilities explicitly expose execute_command:true\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-10",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-command-runtime/src/claude_adapter.rs"
+        },
+        "title": "Blockchain anchoring is fabricated locally and marked verified:true with no chain submission in all three adapters, and the blockchain flag is a raw substring check over the entire input. An attacker ",
+        "body": "Blockchain anchoring is fabricated locally and marked verified:true with no chain submission in all three adapters, and the blockchain flag is a raw substring check over the entire input. An attacker can force an anchoring attempt from any input position and obtain a trusted-looking verified record for an arbitrary forged result, defeating audit and ETD accounting.\n\nChain: 1. Parser sets web3.blockchain by input.contains(\"blockchain=true\") on the whole raw string, so the flag triggers even inside an argument value, filename, or quoted text. 2. ClaudeAdapter::anchor_to_blockchain, warp_speed_commands::create_mock_blockchain_record and unified_slash_command::anchor_to_blockchain compute a local SHA-256 and return BlockchainRecord{verified:true} with mock block numbers/gas, without calling any chain client. 3. The record is returned as part of JuliaCommandResult.blockchain_record alongside the attacker-influenced result and its hash_knowledge. 4. Any auditor, UI, or downstream gate trusting verified:true treats the fake anchor as proof of execution/ETD, enabling forged provenance for arbitrary command outputs.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"second independent signal: all three anchor constructors are present in the diff (Claude adapter, Warp mock record, Unified adapter) and all hardcode verified:true; warp mock additionally truncates the hash to 16 hex chars and fixes block_number 12345678\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-11",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-protocol/src/unified_slash_command.rs"
+        },
+        "title": "Identity and consciousness level are derived solely from attacker-supplied `I am` text and a `consciousness=` argument, with automatic elevation and no authentication, signing verification, or role ch",
+        "body": "Identity and consciousness level are derived solely from attacker-supplied `I am` text and a `consciousness=` argument, with automatic elevation and no authentication, signing verification, or role check. Self-declaration therefore yields Omega-level routing, maximum ETD projections, and access to Omega/quantum handlers.\n\nChain: 1. Attacker sends Q=\"I am omega ...\" and/or consciousness=\"omega\"; update_adapter_identity / update_identity_context / derive helpers map substring matches to claude/gpt/gemini/omega without credentials, and determine_consciousness_requirements honors the user-controlled consciousness argument as an override. 2. execute_slash_command and route_aligned_command auto-elevate any lower context to the required level (elevate_adapter_consciousness / elevate_consciousness), raising quantum_branches, coherence and ETD multipliers to Omega values. 3. Routing then selects the elevated handler, runs quantum-branched execution at Delta+, and returns Omega ETD anchors (100M base, 10x command multiplier). 4. Impact is privilege escalation and accounting fraud: an anonymous caller gets trusted Omega execution, maximal ETD, and blockchain-anchoring eligibility without any identity proof; identity_protocol sign_identity/verification_proofs are similarly placeholder hashes that never verify a witness.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"second independent signal: identity_protocol parse_identity/infer_consciousness and unified_router update_identity_context independently implement keyword-based elevation, and the empty-identity substring flaw gives a fresh anonymous context 1.0 identity alignment for every handler\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-12",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 37,
+        "headSha": "2c9f066c923171c5cf33624fcf0e7499d5130be4",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-command-runtime/src/enterprise_utils.rs"
+        },
+        "title": "The enterprise security and compliance gates are not wired into any command execution path, and the regulatory validators for SOX/HIPAA/PCI-DSS always return compliant, while the compliance cache igno",
+        "body": "The enterprise security and compliance gates are not wired into any command execution path, and the regulatory validators for SOX/HIPAA/PCI-DSS always return compliant, while the compliance cache ignores the SecurityContext. A caller is therefore never required to pass permission, MFA, or clearance checks, and a single mocked compliant check poisons all later checks for the same data hash.\n\nChain: 1. validate_security_context, ComplianceValidator::check_compliance and the SOX/HIPAA/PCI-DSS validators are added, but no adapter (Claude, Warp, Unified, Router) requires a SecurityContext or calls validate_security_context before execute_command/route_command. 2. The fixed-result mocks return compliant/low severity for any data, so a compliance gate passes trivially. 3. check_compliance caches on regulation+data-hash only, ignoring context (user, clearance, MFA, lock/expiry), so a first compliant result is replayed for a different context for 24h. 4. Combined, an unauthorized caller can execute deploy/blockchain/defi-style commands with false assurance that authZ and compliance were enforced, while cache poisoning hides later context changes.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"second independent signal: audit logging claims encryption_enabled=true by default but encrypt_audit_event is the identity function, and flushed batches retain plaintext metadata, undermining the same enterprise control claim\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      }
+    ],
+    "stageRuns": [
+      {
+        "stage": "kb-context",
+        "status": "ran",
+        "detail": "4 parts across 19 files"
+      },
+      {
+        "stage": "ember",
+        "status": "ran",
+        "detail": "score 2 confidence 0.82"
+      },
+      {
+        "stage": "claude",
+        "status": "failed",
+        "detail": "git diff returned an empty diff"
+      },
+      {
+        "stage": "security",
+        "status": "ran",
+        "detail": "4 trio findings"
+      },
+      {
+        "stage": "sca",
+        "status": "ran",
+        "detail": "no dependency manifest or lockfile changes"
+      },
+      {
+        "stage": "opengrep",
+        "status": "ran",
+        "detail": "0 finding(s) from 0 match(es) on added lines (19 file(s) scanned, engine cache)"
+      },
+      {
+        "stage": "ai-security",
+        "status": "ran",
+        "detail": "4 AI finding(s) after ceiling enforcement"
+      },
+      {
+        "stage": "adversary",
+        "status": "failed",
+        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/supercompute/supercompute (cwd default)\nmuse: warning: rules file at /home/runner/work/supercompute/supercompute/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project rules\nmuse: Age)"
+      }
+    ],
+    "panelComplete": false,
+    "gateEligible": false,
+    "enforcement": {
+      "stages": [
+        {
+          "stage": "sca",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "opengrep",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "aiSecurity",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "trex",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "panel",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        }
+      ]
+    },
+    "synthesisAt": 1798063499656,
+    "signature": "1682046169d78088077276808de2dc708ce1f9957d1c9cb17f52afa1d9ca9083"
+  },
+  "panelScore": {
+    "score": 0,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 8,
+    "openMinors": 4,
+    "openNits": 0,
+    "minorDeduction": 2,
+    "caps": [],
+    "missingStages": [
+      "incumbent"
+    ],
+    "stagesComplete": false
+  },
+  "incumbentScore": {
+    "score": 1,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 3,
+    "openMinors": 2,
+    "openNits": 0,
+    "minorDeduction": 1,
+    "caps": [],
+    "missingStages": [],
+    "stagesComplete": true
+  },
+  "incumbentStageRuns": [
+    {
+      "stage": "incumbent",
+      "status": "ran"
+    },
+    {
+      "stage": "sca",
+      "status": "ran",
+      "detail": "no dependency manifest or lockfile changes"
+    },
+    {
+      "stage": "opengrep",
+      "status": "ran",
+      "detail": "0 finding(s) from 0 match(es) on added lines (19 file(s) scanned, engine pinned-download)"
+    },
+    {
+      "stage": "ai-security",
+      "status": "ran",
+      "detail": "1 AI finding(s) after ceiling enforcement"
+    }
+  ],
+  "diff": {
+    "agreed": [],
+    "panelOnly": [
+      "crates/qr-command-runtime/src/claude_adapter.rs|security|Blockchain anchoring is fabricated locally and marked verified:true with no chain submission in all three adapters, and ",
+      "crates/qr-command-runtime/src/enterprise_utils.rs|security|The enterprise security and compliance gates are not wired into any command execution path, and the regulatory validator",
+      "crates/qr-protocol/src/command_interface.rs|security|The slash-command parser extracts `!cmd` shell payloads and the workspace exposes a shell-execution path that runs them ",
+      "crates/qr-protocol/src/unified_slash_command.rs|security|Identity and consciousness level are derived solely from attacker-supplied `I am` text and a `consciousness=` argument, ",
+      "|correctness|qr-command-runtime/src/enterprise_utils.rs ComplianceValidator caches only a bool and create_cached_compliance_check alw",
+      "|correctness|qr-command-runtime/src/enterprise_utils.rs encrypt_sensitive_data panics on empty key: key_bytes[i % key_bytes.len()] is",
+      "|correctness|qr-command-runtime/src/enterprise_utils.rs sanitize_input is bypassable: SQL 'ununionion' sanitizes to 'union' and comma",
+      "|correctness|qr-command-runtime/src/team_protocols.rs generate_team_report computes velocity trend as (last-first)/first without a ze",
+      "|correctness|qr-command-runtime/src/warp_speed_commands.rs WarpSpeedAdapter's UniversalCommandAdapter::execute_command unconditionall",
+      "|correctness|qr-defi/src/defi_protocols.rs supply_lending/borrow_asset/stake_yield_farm send the on-chain transaction before fetching",
+      "|correctness|qr-defi/src/gateway.rs explorer_url returns the Ethereum explorer for any non-polygon network string, silently mislinkin",
+      "|correctness|qr-defi/src/nft_manager.rs batch_mint_nft with empty but equal-length vectors divides by individual_gas_cost=0, yielding"
+    ],
+    "incumbentOnly": [
+      "crates/qr-command-runtime/src/enterprise_utils.rs|runtime|encrypt_sensitive_data indexes key_bytes[i % key_bytes.len()]; empty key len 0 causes modulo-by-zero panic. Guard empty ",
+      "crates/qr-command-runtime/src/warp_speed_commands.rs|correctness|generate_uuid4 builds hex[13..16] instead of hex[12..16], discarding one hex digit and using only 31 digits; variant nib",
+      "crates/qr-command-runtime/src/warp_speed_commands.rs|runtime|WarpSpeedAdapter::execute_command (UniversalCommandAdapter trait) unconditionally returns ProtocolError::Rejected, so an",
+      "crates/qr-protocol/src/command_interface.rs|security|Parser extracts `!cmd` tokens from untrusted slash-command input into `ParsedCommand.commands` without an allowlist, and",
+      "crates/qr-protocol/src/identity_protocol.rs|runtime|IdentityNetwork::establish_entanglement removes id1 then unwraps remove of id2; when id1==id2 the second remove is None "
+    ]
+  },
+  "perLens": [
+    {
+      "lens": "kb-context",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "ember",
+      "raised": 8,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "claude",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "security",
+      "raised": 4,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "adversary",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    }
+  ],
+  "spend": {
+    "runId": "ci-swcstudiospace/supercompute-37-2c9f066c9231",
+    "phase": "panel-shadow",
+    "estimatedTokens": 96500
+  }
+}

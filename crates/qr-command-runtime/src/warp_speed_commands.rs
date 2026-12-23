@@ -302,12 +302,17 @@ pub fn generate_uuid4() -> String {
     for _ in 0..32 {
         hex.push_str(&format!("{:x}", rng.next_range_i64(0, 15)));
     }
+    let nibbles: Vec<u8> = (0..32)
+        .map(|i| u8::from_str_radix(&hex[i..i + 1], 16).unwrap_or(0))
+        .collect();
+    let variant_hex = format!("{:x}", 0b1000 | (nibbles[16] & 0b0011));
     format!(
-        "{}-{}-4{}-{}-{}",
+        "{}-{}-4{}-{}{}-{}",
         &hex[0..8],
         &hex[8..12],
-        &hex[13..16],
-        &hex[16..20],
+        &hex[12..15],
+        variant_hex,
+        &hex[17..20],
         &hex[20..32]
     )
 }
@@ -404,15 +409,28 @@ impl UniversalCommandAdapter for WarpSpeedAdapter {
     /// Julia `execute_command` (WarpSpeedAdapter method) — dispatch
     /// through the handler registry with the source's metric updates
     /// and every-10th-command auto-optimisation.
-    fn execute_command(&self, _parsed: &ParsedCommand) -> Result<JuliaCommandResult, ProtocolError> {
-        // The source's method mutates the adapter (it is a
-        // `mutable struct`); the trait's &self signature cannot. The
-        // mutable entry point is [`WarpSpeedAdapter::execute`]; this
-        // trait method reports that, rather than silently dropping
-        // the metric updates.
-        Err(ProtocolError::Rejected(
-            "WarpSpeedAdapter execution requires &mut access; use WarpSpeedAdapter::execute".into(),
-        ))
+    fn execute_command(&self, parsed: &ParsedCommand) -> Result<JuliaCommandResult, ProtocolError> {
+        // Dispatch through the same handler registry as the inherent
+        // [`WarpSpeedAdapter::execute`]. The trait's `&self` cannot
+        // mutate this adapter (or its backends), so run the handlers
+        // on a backend-less view holding the same handlers, flags and
+        // metric snapshot; metric updates and backend mutations stay
+        // on the inherent `&mut` path.
+        let mut view = WarpSpeedAdapter {
+            adapter_id: self.adapter_id.clone(),
+            terminal_backend: None,
+            revenue_backend: None,
+            scientist_backend: None,
+            command_handlers: self.command_handlers.clone(),
+            command_capabilities: self.command_capabilities.clone(),
+            commands_executed: self.commands_executed,
+            total_etd_generated: self.total_etd_generated,
+            success_rate: self.success_rate,
+            auto_optimize: self.auto_optimize,
+            collaboration_enabled: self.collaboration_enabled,
+            scientific_mode: self.scientific_mode,
+        };
+        Ok(view.execute(parsed))
     }
 
     /// Julia `get_capabilities` (WarpSpeedAdapter method).
@@ -1173,5 +1191,15 @@ mod tests {
         let id = generate_uuid4();
         assert_eq!(id.len(), 36);
         assert_eq!(id.chars().nth(14), Some('4'));
+        assert!(matches!(id.chars().nth(19), Some('8' | '9' | 'a' | 'b')));
+    }
+
+    #[test]
+    fn trait_execute_command_dispatches() {
+        let adapter = scripted_adapter();
+        let parsed = adapter.parse_command("/nope").unwrap();
+        let boxed: Box<dyn UniversalCommandAdapter> = Box::new(adapter);
+        let result = boxed.execute_command(&parsed).expect("dyn dispatch");
+        assert!(!result.success);
     }
 }

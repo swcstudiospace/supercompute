@@ -135,6 +135,9 @@ impl IdentityNetwork {
 
     /// Julia `establish_identity_entanglement` (network method).
     pub fn establish_entanglement(&mut self, id1: &str, id2: &str, strength: f64) {
+        if id1 == id2 {
+            return;
+        }
         if !self.identities.contains_key(id1) || !self.identities.contains_key(id2) {
             return;
         }
@@ -799,6 +802,7 @@ mod tests {
         net.add_identity(b);
         assert_eq!(net.network_coherence, 0.0); // no entanglements yet
         net.establish_entanglement(&a_id, &b_id, 1.0);
+        net.establish_entanglement(&a_id, &a_id, 1.0);
         // avg strength 1.0, connectivity 1.0 → coherence 1.0.
         assert!((net.network_coherence - 1.0).abs() < 1e-9);
         // Collective = avg consciousness (1.0) × coherence (≥ threshold
