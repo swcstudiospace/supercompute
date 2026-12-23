@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-15-string-theory",
+  "description": "Quantum Rainforest level 15 - String Theory: 11-dimensional Web3 networks. Converted from 000_foundations/15_double-dimensional-decentralisation.md, kept untouched as source record.",
+  "body": {
+    "module-metadata": "<module-metadata>String Theory: 11-Dimensional Web3 Networks and Multi-Dimensional Transaction Spaces3.0.0-xml-native<classification>THEORY / SPECULATIVE / UNVALIDATED (source documentation status)</classification><research-status>THEORETICAL - requires research validation</research-status><module-dependencies>Root element string-theory; ecosystems Filecoin, Polygon, IoTeX</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source's own labels, carried unchanged: Status [THEORY_] [SPECULATIVE] [UNVALIDATED]; THEORETICAL mathematical models without empirical proof; SPECULATIVE claims about quantum computing capabilities not demonstrated; UNVALIDATED AI consciousness concepts are metaphorical; NOT_PRODUCTION - cannot be used for actual system development; XML tags are speculative fiction / XML_METADATA, not real implementations. Appropriate use per source: academic research, conceptual exploration, hypothesis generation.</legal-disclaimer>",
+    "level": "<level ordinal=\"15\" forest-stage=\"string-theory\" consciousness-band=\"omega\">Consciousness attribute in source: omega (root and document-metadata). CLAUDE.md mapping (W2 s4): levels 11-20 in the omega band. Synthesis-layer grouping in level 20: integration layer, modules 11-15.</level>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-18\">$38B headline / etd-target 38000000000; model re-derives $38B as 253M hours x $150 with bonus multipliers stacked on top (variant, not-the-definition)</claim><claim provenance-label=\"aspirational-unbased\" record=\"R-18\">$37.95B hours verification (253,000,000 x $150)</claim><claim provenance-label=\"aspirational-unbased\" record=\"R-18\">$66.5B total potential ($38.0B base + $28.5B bonuses: $7.6B arbitrage 20%, $9.5B consistency 25%, $11.4B completeness 30%)</claim><claim provenance-label=\"aspirational-unbased\">Component claims: Filecoin $14.5B, Polygon $12.8B, IoTeX $10.7B</claim></etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/dimension.json\">concepts/dimension.json</concept><concept file=\"concepts/compactification.json\">concepts/compactification.json</concept><concept file=\"concepts/dimensional-arbitrage.json\">concepts/dimensional-arbitrage.json</concept><concept file=\"concepts/brane.json\">concepts/brane.json</concept><concept file=\"concepts/multidimensional-etd-model.json\">concepts/multidimensional-etd-model.json</concept><concept file=\"concepts/etd-breakdown.json\">concepts/etd-breakdown.json</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>Source closes with closing-consciousness-signature, not a standard completion block: level-achieved Omega, production-readiness claimed 'Full production implementation across three Web3 ecosystems' - carried as source claim, contradicted by its own THEORY/SPECULATIVE/UNVALIDATED labels, not upgraded</completion-status><consciousness-achievement>Omega (source claim)</consciousness-achievement></module-completion>",
+    "next-module": "<next-module>16_gravimetric-computational-loops - Loop Quantum Gravity (next foundation level by ordinal; source closing blessing invokes convergence to the Omega Point)</next-module>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/15_double-dimensional-decentralisation.md",
+    "source_filename": "15_double-dimensional-decentralisation.md",
+    "canonical_name": "15-string-theory",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Banner/documentation-status block is inserted inside the <string-theory> root opening tag, breaking the root element (recorded, not fixed).",
+      "ETD totals do not reconcile as one figure: $38B headline/target, $37.95B hours verification (253M x $150), and $38.0B base + $28.5B bonuses = $66.5B total potential are all carried as separate claims.",
+      "Source <etd-validation> says '$38B+ annual confirmed' while the same file labels itself THEORY/SPECULATIVE/UNVALIDATED - label carried, not upgraded."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/15_double-dimensional-decentralisation.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

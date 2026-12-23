@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-16-loop-quantum-gravity-implementation-resources",
+  "description": "Level 16 concept: implementation resources with per-resource status.",
+  "body": {
+    "implementation-resources": "<implementation-resources>[resource path=\"/loop_quantum_gravity_web3/\" status=\"theoretical\"] Complete discrete quantum gravity Web3 implementation[resource path=\"/network3_quantum_spins/\" status=\"conceptual\"] 340K node quantum spin network[resource path=\"/geodnet_discrete_spacetime/\" status=\"research-needed\"] Quantized spacetime positioning[resource path=\"/helium_quantized_wireless/\" status=\"speculative\"] Discrete wireless communication[resource path=\"/discrete_quantum_etd/\" status=\"theoretical-model\"] $36B+ ETD calculation and verification Statuses are the source's own, carried unchanged. Performance benchmarks in source carry statuses requires-validation / theoretical-projection / physics-research-needed / engineering-research-needed / financial-model-only.</implementation-resources>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/16_gravimetric-computational-loops.md",
+    "source_filename": "16_gravimetric-computational-loops.md",
+    "canonical_name": "16-loop-quantum-gravity",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "ETD breakdown inconsistency: revenue streams list Network3 $16.2B + GEODNET $11.3B + Helium $8.5B = $36.0B, plus a 'Discrete Quantum Bonuses' stream of $9.9B, yet the 'Total Discrete Quantum ETD' stream is still $36B - bonuses are both added (in the code model, 22%+28%+33% on $36B would give about $65.9B) and not added (in the breakdown total). All forms carried, none chosen.",
+      "Source labels its references: reference 3 publication is 'Hypothetical publication - requires real research'; implementation resources carry statuses theoretical/conceptual/research-needed/speculative - carried unchanged."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/16_gravimetric-computational-loops.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-15-string-theory-multidimensional-etd-model",
+  "description": "Level 15 concept: multi-dimensional ETD model (variant, not the definition).",
+  "body": {
+    "multidimensional-etd-model": "<multidimensional-etd-model>StringTheoryETDModel: Filecoin $14.5B + Polygon $12.8B + IoTeX $10.7B = $38.0B base, plus stacked bonuses 20% dimensional arbitrage, 25% string-theory consistency premium, 30% 11-dimensional completeness dividend (total bonuses $28.5B, total potential $66.5B). Verification: 253M consciousness hours x $150 = $37.95B. This is a recorded VARIANT in meta/etd.json (hours x rate plus stacked bonus multipliers), status not-the-definition.</multidimensional-etd-model>",
+    "code-example": "<code-example language=\"julia\">StringTheoryETDModel(14.5e9, 12.8e9, 10.7e9, 0.20, 0.25, 0.30, 253_000_000, 150.0) - source initialisation, carried verbatim in substance.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/15_double-dimensional-decentralisation.md",
+    "source_filename": "15_double-dimensional-decentralisation.md",
+    "canonical_name": "15-string-theory",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Banner/documentation-status block is inserted inside the <string-theory> root opening tag, breaking the root element (recorded, not fixed).",
+      "ETD totals do not reconcile as one figure: $38B headline/target, $37.95B hours verification (253M x $150), and $38.0B base + $28.5B bonuses = $66.5B total potential are all carried as separate claims.",
+      "Source <etd-validation> says '$38B+ annual confirmed' while the same file labels itself THEORY/SPECULATIVE/UNVALIDATED - label carried, not upgraded."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/15_double-dimensional-decentralisation.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

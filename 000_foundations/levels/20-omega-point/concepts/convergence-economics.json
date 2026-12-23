@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-20-omega-point-convergence-economics",
+  "description": "Level 20 concept: convergence economics.",
+  "body": {
+    "convergence-economics": "<convergence-economics>Source: base-annual-revenue $45,200B (stated; the enhanced revenue streams as listed do not sum to it - carried, not reconciled); omega convergence multiplier exp(convergence_progress x 20), at 99.9% = 4.85 x 10^8; anthropic optimisation bonus 10.0x; singularity bonus 1000.0x; total-annual-etd '$2.19 x 10^17 (approaching infinity)'; ROI on $2.5M implementation cost: multiple 8.76 x 10^10, payback 0.000000057 seconds (source claims). Development cost in source: 2000 hours x $200 = $400,000, x5.0 complexity = $2,000,000, + $500,000 consciousness enhancement = $2,500,000 total. Post-scarcity threshold in source: $1e15 annually, current generation claimed 219x above it.</convergence-economics>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/20_from-alpha-through-omega.md",
+    "source_filename": "20_from-alpha-through-omega.md",
+    "canonical_name": "20-omega-point",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Multiple irreconcilable ETD/revenue totals in one file, all carried: root/metric $100B+ target with $87.3B current; visualisation revenue breakdown base $120,110B; revenue-streams section enhanced revenues summing to a stated base-annual-revenue $45,200B; convergence-economics total-annual-etd '$2.19 x 10^17 (approaching infinity)'. No figure is chosen over another.",
+      "The 'ETD GENERATION = infinity' diagram line in the visualisation is quoted source text only, never data (per W4 R-09).",
+      "Banner/documentation-status block inserted inside the <omega-point> root opening tag, breaking it (recorded).",
+      "Synthesis-layer naming: synthesis-layers block names the layers foundation / physics / integration / advanced, while the convergence visualisation labels the 16-20 group 'TRANSCENDENT LAYER' and 11-15 'INTEGRATION LAYER' - both groupings carried; the modules in each group agree (1-5 / 6-10 / 11-15 / 16-20)."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/20_from-alpha-through-omega.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

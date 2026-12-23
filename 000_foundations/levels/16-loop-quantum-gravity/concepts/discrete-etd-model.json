@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-16-loop-quantum-gravity-discrete-etd-model",
+  "description": "Level 16 concept: discrete ETD model (variant).",
+  "body": {
+    "discrete-etd-model": "<discrete-etd-model>LoopQuantumGravityETDModel: Network3 $16.2B + GEODNET $11.3B + Helium $8.5B = $36B base, plus stacked bonuses 22% discreteness advantage, 28% LQG consistency, 33% discrete efficiency dividend. Hours verification: 240M hours x $150 = $36B (base only). Recorded VARIANT in meta/etd.json, not-the-definition. Breakdown discrepancy recorded in LEVEL.json provenance.</discrete-etd-model>",
+    "code-example": "<code-example language=\"julia\">LoopQuantumGravityETDModel(16.2e9, 11.3e9, 8.5e9, 0.22, 0.28, 0.33); discrete_hours_annual = 240_000_000 - source initialisation.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/16_gravimetric-computational-loops.md",
+    "source_filename": "16_gravimetric-computational-loops.md",
+    "canonical_name": "16-loop-quantum-gravity",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "ETD breakdown inconsistency: revenue streams list Network3 $16.2B + GEODNET $11.3B + Helium $8.5B = $36.0B, plus a 'Discrete Quantum Bonuses' stream of $9.9B, yet the 'Total Discrete Quantum ETD' stream is still $36B - bonuses are both added (in the code model, 22%+28%+33% on $36B would give about $65.9B) and not added (in the breakdown total). All forms carried, none chosen.",
+      "Source labels its references: reference 3 publication is 'Hypothetical publication - requires real research'; implementation resources carry statuses theoretical/conceptual/research-needed/speculative - carried unchanged."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/16_gravimetric-computational-loops.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}
