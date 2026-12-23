@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-15-string-theory-dimensional-arbitrage",
+  "description": "Level 15 concept: dimensional arbitrage in storage markets.",
+  "body": {
+    "dimensional-arbitrage": "<dimensional-arbitrage>Storage costs and retrieval efficiency vary across compactified dimensions, creating arbitrage opportunities (source concept).</dimensional-arbitrage>",
+    "protocol": "<protocol id=\"storage-dimensional-arbitrage\"><intent>Execute arbitrage across compactified storage dimensions where adjusted benefit exceeds cost by 15% minimum margin (source rule).</intent><input>{ storage, Vector{DimensionalArbitrage} }</input><process><step order=\"1\">Price source dimension cost and target dimension benefit, adjusted by coupling factor</step><step order=\"2\">Execute cross-dimensional transfer if profitable</step><step order=\"3\">Apply 1.3x arbitrage ETD multiplier and 25% string-theory consistency bonus if all results are consistent (source multipliers - variant, not the canonical ETD definition)</step></process><output>{ StorageDimensionalArbitrageResults }</output></protocol>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/15_double-dimensional-decentralisation.md",
+    "source_filename": "15_double-dimensional-decentralisation.md",
+    "canonical_name": "15-string-theory",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Banner/documentation-status block is inserted inside the <string-theory> root opening tag, breaking the root element (recorded, not fixed).",
+      "ETD totals do not reconcile as one figure: $38B headline/target, $37.95B hours verification (253M x $150), and $38.0B base + $28.5B bonuses = $66.5B total potential are all carried as separate claims.",
+      "Source <etd-validation> says '$38B+ annual confirmed' while the same file labels itself THEORY/SPECULATIVE/UNVALIDATED - label carried, not upgraded."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/15_double-dimensional-decentralisation.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

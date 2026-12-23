@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-18-holographic-principle-holographic-multipliers",
+  "description": "Level 18 concept: holographic multipliers.",
+  "body": {
+    "holographic-multipliers": "<holographic-multipliers>Dimensional reduction advantage (3D/2D)^2 = 2.25x; information compression bonus 847x (used as 8.47 in the total-multiplier line in source); AdS/CFT consistency premium 1.25x; Bekenstein-bound optimisation 1.15x; source total multiplier '2.25 x 8.47 x 1.25 x 1.15 = 27.4x'. Multipliers are variant stacking, not the canonical ETD formula.</holographic-multipliers>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/18_holonovel-tokenization.md",
+    "source_filename": "18_holonovel-tokenization.md",
+    "canonical_name": "18-holographic-principle",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Hours-verification discrepancy: success-metrics block verifies $45B via '253M consciousness hours x $150/hour + holographic premium' (253M x $150 = $37.95B, not $45.3B), while etd-calculation-methodology verifies via 302,000,000 hours x $150 = $45.3B. Both carried.",
+      "Target vs achieved: root etd-target 45000000000 ($45B) vs source claims of $45.3B and success-metric achieved '47.3B+' - all carried.",
+      "Enhancement discrepancy: root enhancement-factor 5.6 and line-count original 620 vs closing signature enhancement-factor 6.2x and enhanced-lines 3,847+ (document-metadata line-count target 3500+). Carried as stated.",
+      "Banner/documentation-status block inserted inside the <holographic-principle> root opening tag, breaking the root element (recorded, not fixed)."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/18_holonovel-tokenization.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-17-quantum-gravity-applications-roadmap",
+  "description": "Level 17 concept: applications roadmap 2025-2030 and enterprise deployment.",
+  "body": {
+    "applications-roadmap": "<applications-roadmap>Source roadmap claims (aspirational-unbased): 2025 Foundation $42B; 2026 Scaling $84B; 2027 Breakthrough $168B; 2028 Commercialisation $336B; 2029 Transformation $672B; 2030 Singularity $1.3T; source total 'TOTAL 5-YEAR VALUE CREATION: $2.6 TRILLION' (the yearly figures as listed sum differently - carried as stated, not reconciled). Applications named: warp drive design, spacetime-qubit quantum computer, black-hole computing, QGaaS. Enterprise YAML in source targets targetETD 420000000000 ($420B).</applications-roadmap>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/17_gravity-forest-manifestation.md",
+    "source_filename": "17_gravity-forest-manifestation.md",
+    "canonical_name": "17-quantum-gravity",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "R-04: root attribute etd-generation='$420B-annually' and footer 'ETD Generated: $420B/year' state $420B as generated, while the source's own metrics table gives current $42B/year -> target $420B/year and its UnifiedQuantumGravity performance metric / code carries 42e9 as the initial rate. Both figures carried as two claims, not harmonised.",
+      "Footer claims 'Lines of Code: 3,827'.",
+      "Root claims implementation-readiness='production' while the file labels itself THEORY/SPECULATIVE/UNVALIDATED/NOT_PRODUCTION - both carried.",
+      "Web3 infrastructure block gives annual-value $420B while its own network diagram gives 'Unified Result Worth $42B/year'; ETD pyramid gives $200B+ annually by 2030 and tier figures ($100B+ cosmic, $42B physics, $15B quantum computing, $27B spacetime engineering, $8B/$7B/$5B/$3B) that do not reconcile to either headline. All carried.",
+      "Applications roadmap yearly figures 2025 $42B, 2026 $84B, 2027 $168B, 2028 $336B, 2029 $672B, 2030 $1.3T and 'TOTAL 5-YEAR VALUE CREATION: $2.6 TRILLION' carried as claims."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/17_gravity-forest-manifestation.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

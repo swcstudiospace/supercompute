@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-19-meta-multiversing-mixed-reality-etd-consciousness-calculation",
+  "description": "Level 19 concept: ETD consciousness calculation (revenue sum, not-the-definition).",
+  "body": {
+    "etd-consciousness-calculation": "<etd-consciousness-calculation>calculate_meta_multiverse_consciousness_etd (source): base = quest revenue (users x $500 hardware + $15/mo subscription) + horizon revenue (creators x $10,000 + transactions x 0.25) + llama revenue (API calls x $0.002 + enterprise x $50,000) + reality-labs revenue (patents x 1e6 + partners x 10e6) + communication revenue (premium users x $20 x 12); then consciousness bonuses per platform and a multiverse consciousness multiplier log10(branching_rate) x coherence x amplification. R-05: this sums platform revenues and labels the sum ETD - a different quantity under the ETD name, status not-the-definition.</etd-consciousness-calculation>",
+    "code-example": "<code-example language=\"julia\">calculate_meta_multiverse_consciousness_etd - source Julia carried as text; target check in source: total_etd &gt;= 50e9.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/19_meta-multiversing-mixed-reality.md",
+    "source_filename": "19_meta-multiversing-mixed-reality.md",
+    "canonical_name": "19-meta-multiversing-mixed-reality",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Root element <meta-multiversing-mixed-reality> closes with mismatched tag </multiverse-metaverse> (recorded, not fixed). Directory/canonical name follows the root element per N2; the spec-side name 'multiverse-metaverse' appears in FRAMEWORK-level records and in the closing tag only.",
+      "R-05 definition misuse: the ETD function calculate_meta_multiverse_consciousness_etd sums platform revenues (hardware, subscriptions, API calls, licensing, transaction/creator/premium fees) and labels the sum ETD - revenue is not time saved x rate; recorded as not-the-definition.",
+      "Banner/documentation-status block inserted inside the root opening tag, breaking it (recorded).",
+      "Stray character after the line-count element in anthropic:metadata ('expanding\"/>' followed by a non-ASCII stray character in source) - recorded as a source defect, not reproduced as structure.",
+      "Root attribute is etd-generation='$50B' in the file as read; the $50B figure is also stated as etd_generation_rate 50e9 in code."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/19_meta-multiversing-mixed-reality.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}
