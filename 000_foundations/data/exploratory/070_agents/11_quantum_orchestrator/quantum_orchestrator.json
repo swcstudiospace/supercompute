@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-quantum-orchestrator",
+  "description": "Exploratory guidance record: QuantumState{T}, Hadamard/CNOT/Phase gate types - quantum-circuit experiment.",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 070_agents/11_quantum_orchestrator/quantum_orchestrator.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 49.</module-metadata>",
+    "intent": "<intent>QuantumState{T}, Hadamard/CNOT/Phase gate types - quantum-circuit experiment.</intent>",
+    "implementation": "<implementation>W1 inventory evidence: QuantumState{T}, Hadamard/CNOT/Phase gate types - quantum-circuit experiment. Structs/experiments described: QuantumState{T}(amplitudes::Vector{Complex{T}}, basis_labels::Vector{String}, entangled_with::Vector{String}, coherence_time::Float64, end, end); HadamardGate <: QuantumGate(qubit::Int); CNOTGate <: QuantumGate(control::Int, target::Int). Functions: none extracted.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "070_agents/11_quantum_orchestrator/quantum_orchestrator.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "070_agents/11_quantum_orchestrator/quantum_orchestrator.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

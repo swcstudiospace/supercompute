@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-quantum-dynamics",
+  "description": "Exploratory guidance record: Module QuantumDynamics: QuantumState/HilbertSpace/Observable/Measurement types for semantic-superposition simulation (~571 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for SOURCE/quantum/quantum_dynamics.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: QuantumDynamics. Source lines: 571.</module-metadata>",
+    "intent": "<intent>Quantum-inspired dynamics for context field evolution. Models semantic superposition, entanglement, and measurement collapse.</intent>",
+    "implementation": "<implementation>W1 inventory evidence: Module QuantumDynamics: QuantumState/HilbertSpace/Observable/Measurement types for semantic-superposition simulation (~571 lines). Structs/experiments described: QuantumState(amplitudes::Vector{ComplexF64}, basis_labels::Vector{String}, entanglement_map::Dict{Int, Vector{Int}}, coherence_time::Float64, phase_history::Vector{Float64}); HilbertSpace(dimension::Int, basis::Matrix{ComplexF64}, metric::Matrix{Float64}, topology::Symbol); Observable(operator::Matrix{ComplexF64}, eigenvalues::Vector{Float64}, eigenvectors::Matrix{ComplexF64}, name::Symbol); Measurement(observable::Observable, outcome::Float64, collapsed_state::QuantumState, probability::Float64, timestamp::Float64); QuantumPhaseRecord(initial_state::QuantumState, final_state::QuantumState, phase_trajectory::Vector{Float64}, entanglement_entropy::Float64, coherence_decay::Float64); ErrorCorrectionCode(name::Symbol, n_physical_qubits::Int, n_logical_qubits::Int, syndrome_extraction::Function, recovery_operation::Function); QuantumBackend(backend_type::Symbol, n_qubits::Int, connectivity::Matrix{Bool}, gate_times::Dict{Symbol, Float64}, error_rates::Dict{Symbol, Float64}, initialized::Bool). Functions: prepare_quantum_state, construct_hamiltonian, evolve_state, apply_decoherence, measure, sample_outcome, collapse_context, entangle_contexts, calculate_entanglement_entropy, quantum_phase_tracking, decoherence_protection, initialize_quantum_backend, get_quantum_backend, quantum_advantage_estimator.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): const QUANTUM_BACKEND = Ref{QuantumBackend}().</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "SOURCE/quantum/quantum_dynamics.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "SOURCE/quantum/quantum_dynamics.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-quantum-lifecycle-manager",
+  "description": "Exploratory guidance record: QuantumFunctionState/QuantumLifecycleManager structs; superposition/entanglement/measurement lifecycle simulation (~385 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 020_functional-lifecycles/quantum_lifecycle_manager.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 385.</module-metadata>",
+    "intent": "<intent>QuantumFunctionState/QuantumLifecycleManager structs; superposition/entanglement/measurement lifecycle simulation (~385 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: QuantumFunctionState/QuantumLifecycleManager structs; superposition/entanglement/measurement lifecycle simulation (~385 lines). Structs/experiments described: QuantumFunctionState(id::String, state_vector::Vector{Complex{Float64}}, phase::Symbol, purity::Float64, entangled_with::Vector{String}, measurement_basis::Matrix{Complex{Float64}}, execution_count::Int, perfection_score::Float64); QuantumLifecycleManager(functions::Dict{String, QuantumFunctionState}, global_state::Vector{Complex{Float64}}, entanglement_graph::Dict{String, Vector{String}}, lifecycle_rules::Dict{Symbol, Function}, consciousness_level::Symbol, total_perfection::Float64). Functions: QuantumLifecycleManager, register_function!, transition!, create_superposition!, entangle_functions!, measure_function!, sample_outcome, handle_collapsed_state!, update_global_state!, calculate_function_perfection, execute_quantum_pipeline.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "020_functional-lifecycles/quantum_lifecycle_manager.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "020_functional-lifecycles/quantum_lifecycle_manager.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-supercompute-demo",
+  "description": "Exploratory guidance record: Demo: quantum_map/reduce/scan, FibonacciGenerator scientific-function examples (~400 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 060_examples/11_supercompute_demo/supercompute_demo.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 400.</module-metadata>",
+    "intent": "<intent>Demo: quantum_map/reduce/scan, FibonacciGenerator scientific-function examples (~400 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: Demo: quantum_map/reduce/scan, FibonacciGenerator scientific-function examples (~400 lines). Structs/experiments described: FibonacciGenerator <: ScientificFunction{Int64, BigInt}(memo::Dict{Int64, BigInt}); QuantumPrimeSieve <: ScientificFunction{Int64, Vector{Int64}}(max_n::Int64); StrassenMultiplier <: ScientificFunction{Tuple{Matrix, Matrix}, Matrix}(threshold::Int). Functions: quantum_map, quantum_reduce, quantum_scan, prove_correctness, measure_quantum_performance, validate_perfection, strassen_multiply, demonstrate_consciousness_elevation, main.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "060_examples/11_supercompute_demo/supercompute_demo.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "060_examples/11_supercompute_demo/supercompute_demo.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

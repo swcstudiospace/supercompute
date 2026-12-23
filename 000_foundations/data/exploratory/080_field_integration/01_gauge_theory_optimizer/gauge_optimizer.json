@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-gauge-optimizer",
+  "description": "Exploratory guidance record: GaugeOptimizer + Yang-Mills action as cost function - physics-as-optimisation experiment (~255 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 080_field_integration/01_gauge_theory_optimizer/gauge_optimizer.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 255.</module-metadata>",
+    "intent": "<intent>GaugeOptimizer + Yang-Mills action as cost function - physics-as-optimisation experiment (~255 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: GaugeOptimizer + Yang-Mills action as cost function - physics-as-optimisation experiment (~255 lines). Structs/experiments described: GaugeOptimizer(dimension::Int, gauge_group::Symbol, coupling::Float64, field_config::Array{Complex{Float64}, 4}, action_functional::Function, consciousness_level::Symbol, perfection_score::Float64). Functions: GaugeOptimizer, yang_mills_action, apply_gauge_transformation!, optimize_gauge!, compute_field_gradient, enforce_gauge_constraints!, extract_solution, quantum_tunnel!.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "080_field_integration/01_gauge_theory_optimizer/gauge_optimizer.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "080_field_integration/01_gauge_theory_optimizer/gauge_optimizer.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

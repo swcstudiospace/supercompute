@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-web3-chain-taxonomy",
+  "description": "Web3 integration for the Supercomputer Programming ecosystem. Manages multi-chain architecture, token economics, and proof systems.",
+  "body": {
+    "module-metadata": "<module-metadata>Web3 chain/product taxonomy converted from SOURCE/blockchain/blockchain_integration.jl. Julia module: BlockchainIntegration. Classification: GUIDANCE (W1 inventory; W2 s6.2). Source lines: 519. This is the owner's 'which Web3 products to use' material carried as data, not ported to Rust.</module-metadata>",
+    "web3-integration": "<web3-integration>Abstract network types: NetworkConnection, MainnetConnection <: NetworkConnection, SidechainConnection <: NetworkConnection, TestnetConnection <: NetworkConnection. Chain and product structs with fields: BlockchainConnection{T <: NetworkConnection}(network_type::Type{T}, endpoint::String, chain_id::Int, wallet_address::String, private_key::String, gas_price::Float64, confirmation_blocks::Int); ApeChainMainnet <: MainnetConnection end(ApeCoinPool, total_supply::Float64, circulating_supply::Float64, etd_backing::Float64, wrapped_eth_reserve::Float64, polygon_liquidity::Float64); ETDMetrics(issue_complexity::Symbol, baseline_hours::Float64, ai_solution_time::Float64, engineer_hourly_rate::Float64, confidence_score::Float64); TrajectoryRecord(id::String, issue_hash::String, solver_agent_id::UInt64, tool_calls::Vector{Dict{Symbol, Any}}, files_modified::Vector{String}, solution_hash::String, etd_value::Float64, timestamp::DateTime, proof::Union{Nothing, Vector{UInt8}}); SNSDAOGovernance(proposal_threshold::Float64, quorum::Float64, voting_period::Int, execution_delay::Int); ApeChainMainnet <: MainnetConnection; EthereumMainnet <: MainnetConnection; PolygonMainnet <: MainnetConnection; ApeChainTestnet <: TestnetConnection. Constants: const NETWORK_REGISTRY = Dict{Symbol, BlockchainConnection}().</web3-integration>",
+    "implementation": "<implementation>Exports: BlockchainConnection, SidechainConnection, TestnetConnection, ApeChainMainnet, PrimeSidechain, ApeSidechain, POASidechain, mint_apecoins, wrap_in_ethereum, coat_with_polygon, record_trajectory!, generate_zkml_proof, calculate_etd, initialize_networks, broadcast_to_apechain!, commit_to_expchain!. Functions: initialize_networks, calculate_etd, mint_apecoins, wrap_in_ethereum, coat_with_polygon, record_trajectory!, generate_zkml_proof, commit_to_expchain!, broadcast_to_apechain!, create_proposal, distribute_rewards, deploy_contract, call_contract, sha256. Full struct/field detail is in the web3-integration block; token-economics structs in the source (ApeCoinPool, ETDMetrics, TrajectoryRecord, SNSDAOGovernance) are among the structs listed there.</implementation>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\">ETD = 1</claim></etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "SOURCE/blockchain/blockchain_integration.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "SOURCE/blockchain/blockchain_integration.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

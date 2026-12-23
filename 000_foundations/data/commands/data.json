@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-command-data",
+  "description": "Enterprise Data Management System for Terminal Agents. Implements quantum-enhanced data processing, ETL operations, analytics, and enterprise data pipeline automation.",
+  "body": {
+    "module-metadata": "<module-metadata>Command specification converted from 010_function-patterns/commands/data.jl. Julia module: data (no module declaration found). Classification: GUIDANCE (W1 inventory; W2 meta-framework architecture s6.2). Source lines: 532. The same-named Markdown spec (data.md) stays untouched and is cross-linked in referenced_files.</module-metadata>",
+    "specification": "<specification>DataCommand\n\nEnterprise Data Management System for Terminal Agents.\nImplements quantum-enhanced data processing, ETL operations, analytics,\nand enterprise data pipeline automation.\n\n## [ascii_diagrams]\n\n**Enterprise Data Management Architecture**\n\n```\nDataCommand.jl - Data Intelligence & Pipeline System\n├── [Data Processing Engine]\n│   ├── DataIngestion          # Multi-source data ingestion and validation\n│   ├── TransformationPipeline # ETL operations and data transformation\n│   ├── QualityAssurance       # Data quality validation and cleansing\n│   └── OutputGeneration       # Formatted data output and export\n├── [Analytics & Intelligence]\n│   ├── StatisticalAnalysis    # Advanced statistical computation\n│   ├── PatternRecognition     # ML-powered pattern detection\n│   ├── TrendAnalysis          # Time-series and trend analysis\n│   └── PredictiveModeling     # Forecasting and predictive analytics\n├── [Data Storage & Management]\n│   ├── DatabaseConnections    # Multi-database connectivity\n│   ├── CloudStorageIntegration # S3, Azure, GCP storage integration\n│   ├── DataLakeManagement     # Big data lake operations\n│   └── VersionControl         # Data versioning and lineage tracking\n├── [Enterprise Integration]\n│   ├── APIConnectors          # REST/GraphQL API data integration\n│   ├── StreamProcessing       # Real-time data stream handling\n│   ├── BatchProcessing        # Large-scale batch data operations\n│   └── DataGovernance         # Compliance and governance enforcement\n└── [Quantum Enhancement]\n    ├── QuantumDataAnalysis    # Quantum-enhanced data processing\n    ├── CrownIntelligence      # Meta-level data insights\n    ├── ETDOptimization        # Productivity value calculation\n    └── BlockchainAuditing     # Immutable data operation logging\n```\n\n**Data Processing Pipeline Flow**\n\n```\nData Operation Flow:\nData Source → Ingestion → Validation → Transformation → Analysis\n    │            │           │             │             │\n    ▼            ▼           ▼             ▼             ▼\nMulti-Format → Quality → Standardization → Processing → Insights\n    │            │           │             │             │\n    ▼            ▼           ▼             ▼             ▼\nRaw Import → Clean Data → Transform → Analytics → Export\n($75K ETD)   ($125K ETD)  ($185K ETD)  ($275K ETD) ($145K ETD)\n```</specification>",
+    "implementation": "<implementation>Exports: DataAgent, DataResponse, DataOperation, ProcessingPipeline, process_data_request, create_data_agent, calculate_data_etd_value. Structs: DataAgent(session_id::String, data_operations::Vector{DataOperation}, data_sources::Dict{String, DataSource}, processing_pipelines::Dict{String, ProcessingPipeline}, audit_logger::AuditLogger, quantum_optimizer::QuantumProcessor, end); DataOperation(id::String, operation_type::Symbol, source_data::DataSource, target_format::String, processing_steps::Vector{ProcessingStep}, execution_time::DateTime, status::Symbol, results::Dict{String, Any}, etd_value::Float64); ProcessingPipeline(name::String, description::String, steps::Vector{ProcessingStep}, input_schema::Dict{String, Any}, output_schema::Dict{String, Any}, parallel_processing::Bool, etd_value::Float64); DataSource(name::String, source_type::Symbol, connection_string::String, credentials::Dict{String, String}, schema::Dict{String, Type}, validation_rules::Vector{ValidationRule}); DataResponse(success::Bool, results::Union{OutputResults, Nothing}, analytics::Union{AnalyticsResults, Nothing}, etd_value::Float64, error::Union{String, Nothing}, audit_trail::Vector{AuditLogEntry}, analytics::Union{AnalyticsResults, Nothing}=nothing,, etd_value::Float64=0.0, error::Union{String, Nothing}=nothing,, audit_trail::Vector{AuditLogEntry}=AuditLogEntry[]), end). Functions: process_data_request, analyze_data_request, ingest_and_validate_data, transform_and_process_data, generate_data_analytics, calculate_data_etd_value, determine_data_operation_type, ingest_data_from_source, ingest_file_data, generate_descriptive_statistics, load_data_sources, create_data_agent.</implementation>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\">$75K</claim></etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "010_function-patterns/commands/data.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "010_function-patterns/commands/data.jl",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "010_function-patterns/commands/data.md",
+      "role": "paired-markdown-spec",
+      "required": false
+    }
+  ]
+}

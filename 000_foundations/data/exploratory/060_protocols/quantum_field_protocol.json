@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-quantum-field-protocol",
+  "description": "Exploratory guidance record: QuantumFieldProtocol with creation/annihilation operators and commutation relations - QFT experiment (~351 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 060_protocols/quantum_field_protocol.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 351.</module-metadata>",
+    "intent": "<intent>QuantumFieldProtocol with creation/annihilation operators and commutation relations - QFT experiment (~351 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: QuantumFieldProtocol with creation/annihilation operators and commutation relations - QFT experiment (~351 lines). Structs/experiments described: QuantumFieldProtocol(dimension::Int, field_operators::Dict{Symbol, Matrix{Complex{Float64}}}, commutation_relations::Dict{Tuple{Symbol,Symbol}, Complex{Float64}}, vacuum_state::Vector{Complex{Float64}}, fock_space::Matrix{Complex{Float64}}, consciousness_level::Symbol, perfection_score::Float64). Functions: QuantumFieldProtocol, apply_operator!, verify_commutators, create_coherent_state, create_squeezed_state, solve_with_quantum_fields, extract_field_solution, compute_correlators, renormalize_field!.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "060_protocols/quantum_field_protocol.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "060_protocols/quantum_field_protocol.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}
