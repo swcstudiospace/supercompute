@@ -35,6 +35,10 @@ pub fn parse_xml(input: &str) -> Result<XmlNode, XmlError> {
     let mut parser = Parser { bytes: input.as_bytes(), pos: 0 };
     parser.skip_misc();
     let node = parser.parse_element(1)?;
+    parser.skip_misc();
+    if parser.pos != parser.bytes.len() {
+        return Err(XmlError(format!("trailing content after root element at {}", parser.pos)));
+    }
     Ok(node)
 }
 
@@ -87,9 +91,11 @@ impl<'a> Parser<'a> {
                     self.pos += 1;
                     while self.peek().map(|b| b.is_ascii_whitespace()).unwrap_or(false) { self.pos += 1; }
                     let quote = self.peek().ok_or_else(|| XmlError("unterminated attribute".into()))?;
+                    if quote != b'"' && quote != b'\'' { return Err(XmlError(format!("invalid attribute quote at {}", self.pos))); }
                     self.pos += 1;
                     let start = self.pos;
                     while let Some(b) = self.peek() { if b == quote { break; } self.pos += 1; }
+                    if self.peek() != Some(quote) { return Err(XmlError("unterminated attribute value".into())); }
                     let value = String::from_utf8_lossy(&self.bytes[start..self.pos]).to_string();
                     self.pos += 1; // closing quote
                     attributes.insert(attr, value);
@@ -223,6 +229,11 @@ fn section_from(root: &XmlNode, container: &str, fields: &[&str]) -> BTreeMap<St
 /// `extract_research_data`) over the parsed tree.
 pub fn transform_to_data_science_format(engine: &mut XmlTransformationEngine, xml_content: &str) -> BTreeMap<String, serde_json::Value> {
     let mut out = BTreeMap::new();
+    if xml_content.len() as f64 > engine.max_file_size_mb * 1_000_000.0 {
+        out.insert("error".into(), serde_json::json!("input exceeds max file size"));
+        engine.metrics_history.push(TransformationMetrics { input_size_bytes: xml_content.len(), output_size_bytes: 0, error_count: 1, success: false, transformation_hash: digest_hex(xml_content) });
+        return out;
+    }
     match parse_xml(xml_content) {
         Ok(root) => {
             out.insert("etd_metrics".into(), serde_json::json!(section_from(&root, "etd-metrics", &["validation-framework", "dimensional-analysis"])));
@@ -285,6 +296,12 @@ pub fn extract_numbers_from_text(text: &str) -> Vec<f64> { numbers_in(text) }
 /// Simple engine's transform: the four simple extractors.
 pub fn transform_simple(engine: &SimpleXmlTransformationEngine, xml_content: &str) -> BTreeMap<String, serde_json::Value> {
     let mut out = BTreeMap::new();
+    if (xml_content.len() as f64) > engine.max_file_size_mb * 1_000_000.0 {
+        out.insert("error".into(), serde_json::json!("input exceeds max file size"));
+        out.insert("input_size_bytes".into(), serde_json::json!(xml_content.len()));
+        out.insert("within_size_limit".into(), serde_json::json!(false));
+        return out;
+    }
     let mut etd: BTreeMap<String, serde_json::Value> = BTreeMap::new();
     if let Some(t) = extract_tag_text(xml_content, "etd-metrics") {
         etd.insert("numbers".into(), serde_json::json!(extract_numbers_from_text(&t)));

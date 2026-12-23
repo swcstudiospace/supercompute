@@ -78,16 +78,16 @@ pub struct MonetizationEngine {
 /// construction; unknown identities default to the base multiplier.)
 pub fn get_user_revenue_multiplier(user_identity: &str) -> f64 {
     let lower = user_identity.to_lowercase();
-    if lower.contains("omega") { 2.0 } else if lower.contains("premium") { 1.5 } else { 1.0 }
+    if lower.trim() == "omega" { 2.0 } else if lower.trim() == "premium" { 1.5 } else { 1.0 }
 }
 
 /// Julia `determine_user_specializations`: substring-derived, as written.
 pub fn determine_user_specializations(user_identity: &str) -> Vec<String> {
     let lower = user_identity.to_lowercase();
     let mut out = Vec::new();
-    if lower.contains("dev") || lower.contains("code") { out.push("software_engineering".into()); }
-    if lower.contains("quantum") || lower.contains("omega") { out.push("quantum_consciousness".into()); }
-    if lower.contains("opt") { out.push("optimization".into()); }
+    if lower == "dev" || lower == "code" { out.push("software_engineering".into()); }
+    if lower == "quantum" || lower == "omega" { out.push("quantum_consciousness".into()); }
+    if lower == "opt" { out.push("optimization".into()); }
     if out.is_empty() { out.push("general".into()); }
     out
 }

@@ -136,10 +136,24 @@ pub fn transform_value_representation(symbolizer: &mut ValueSymbolizer, command:
 /// Julia `find_similar_commands`: history entries whose recorded
 /// "similarity" (against the queried command's pattern, computed by
 /// [`update_learning_history`]) exceeds 0.5 — here: indices into history.
+fn pattern_hash(symbol: &str) -> u64 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for b in symbol.bytes() { h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3); }
+    h
+}
+
+/// Exact 32-bit halves of the u64 hash (both exactly representable as f64).
+fn pattern_hash_parts(symbol: &str) -> (f64, f64) {
+    let h = pattern_hash(symbol);
+    ((h as u32) as f64, ((h >> 32) as u32) as f64)
+}
+
 pub fn find_similar_commands(symbolizer: &ValueSymbolizer, command: &str) -> Vec<usize> {
     let target = find_best_pattern_match(symbolizer, command).symbol.clone();
+    let (target_lo, target_hi) = pattern_hash_parts(&target);
     symbolizer.learning_history.iter().enumerate()
-        .filter(|(_, h)| h.get("pattern_hash").map(|v| *v as i64 == target.len() as i64).unwrap_or(false))
+        .filter(|(_, h)| h.get("pattern_hash_lo").map(|v| *v == target_lo).unwrap_or(false)
+            && h.get("pattern_hash_hi").map(|v| *v == target_hi).unwrap_or(false))
         .map(|(i, _)| i).collect()
 }
 
@@ -148,7 +162,9 @@ pub fn find_similar_commands(symbolizer: &ValueSymbolizer, command: &str) -> Vec
 pub fn update_learning_history(symbolizer: &mut ValueSymbolizer, command: &str, multiplier: f64) {
     let pattern = find_best_pattern_match(symbolizer, command);
     let mut rec = BTreeMap::new();
-    rec.insert("pattern_hash".into(), pattern.symbol.len() as f64);
+    let (pattern_hash_lo, pattern_hash_hi) = pattern_hash_parts(&pattern.symbol);
+    rec.insert("pattern_hash_lo".into(), pattern_hash_lo);
+    rec.insert("pattern_hash_hi".into(), pattern_hash_hi);
     rec.insert("multiplier".into(), multiplier);
     rec.insert("base_value".into(), pattern.base_value);
     symbolizer.learning_history.push(rec);

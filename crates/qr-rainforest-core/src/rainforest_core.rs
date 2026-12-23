@@ -198,6 +198,8 @@ pub fn is_mature(sapling: &ContextSapling) -> bool { sapling.maturity_progress >
 /// hex (40 hex chars), accumulated ETD starts at 0.
 pub fn promote_to_tree(sapling: &ContextSapling) -> MatureContext {
     let digest = digest_hex(&format!("{:?}", sapling.growth_trajectory));
+    let extra = digest_hex(&format!("wallet:{}", digest));
+    let hex = format!("{}{}", digest, extra);
     MatureContext {
         id: sapling.seed.id,
         genetics: sapling.seed.genetics.clone(),
@@ -206,7 +208,7 @@ pub fn promote_to_tree(sapling: &ContextSapling) -> MatureContext {
         solution_hash: digest.as_bytes().to_vec(),
         canopy_size: sapling.canopy.iter().sum(),
         seed_production_rate: sapling.photosynthesis_rate,
-        wallet_address: format!("0x{}", &digest[..40.min(digest.len())]),
+        wallet_address: format!("0x{}", &hex[..40]),
         etd_accumulated: 0.0,
     }
 }

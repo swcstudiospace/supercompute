@@ -153,7 +153,7 @@ pub fn evaluate_solution(trajectory: &Trajectory, issue: &Issue) -> f64 {
     (0.6 + 0.3 * time_factor + 0.1 * review_factor).min(1.0)
 }
 
-/// Julia `create_demonstration`: proof hash is the crate digest of the
+/// Julia `create_demonstration`: proof hash is SHA-256 of the
 /// trajectory id + issue id (the source used SHA over the same material).
 pub fn create_demonstration(agent_id: u64, issue: &Issue, trajectory: &Trajectory) -> Demonstration {
     let _ = agent_id; // recorded on the trajectory in the source's flow
@@ -163,7 +163,7 @@ pub fn create_demonstration(agent_id: u64, issue: &Issue, trajectory: &Trajector
         variations: Vec::new(),
         similarity_scores: Vec::new(),
         knowledge_extracted: extract_knowledge_patterns(trajectory),
-        proof_hash: crate::rainforest_core::digest_hex(&format!("{}{}", trajectory.id, issue.id)),
+        proof_hash: qr_web3_chains::sha256::sha256_hex(&format!("len({}):{}|len({}):{}", trajectory.id.len(), trajectory.id, issue.id.len(), issue.id)),
     }
 }
 
