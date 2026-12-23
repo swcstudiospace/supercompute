@@ -57,6 +57,7 @@ pub struct EtdClaim {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ValidationResult {
     pub claim_id: String,
+    pub provenance: ProvenanceLabel,
     pub is_validated: bool,
     pub confidence_score: f64,
     pub statistical_significance: f64,
@@ -68,7 +69,7 @@ pub struct ValidationResult {
 }
 impl ValidationResult {
     pub fn new(claim_id: &str) -> Self {
-        ValidationResult { claim_id: claim_id.into(), is_validated: false, confidence_score: 0.0, statistical_significance: 0.0, risk_factors: Vec::new(), validation_level: EtdValidationLevel::Beta, methodology: String::new(), supporting_metrics: BTreeMap::new(), recommendations: Vec::new() }
+        ValidationResult { claim_id: claim_id.into(), provenance: ProvenanceLabel::Measured, is_validated: false, confidence_score: 0.0, statistical_significance: 0.0, risk_factors: Vec::new(), validation_level: EtdValidationLevel::Beta, methodology: String::new(), supporting_metrics: BTreeMap::new(), recommendations: Vec::new() }
     }
 }
 

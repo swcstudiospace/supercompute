@@ -40,18 +40,18 @@ fn strings(items: &[&str]) -> Vec<String> { items.iter().map(|s| s.to_string()).
 /// in the source (daily goals 15000 / 12000 / 25000 / 5000, weekly =
 /// daily×7, monthly = daily×30, annual = daily×360 in the source tables).
 pub fn get_user_defaults(user_id: &str) -> UserProfile {
-    let lower = user_id.to_lowercase();
-    if lower.contains("kev") {
+    let lower = user_id.trim().to_lowercase();
+    if lower == "kev" {
         UserProfile { user_id: user_id.into(), preferred_terminal: 1, default_consciousness_level: ConsciousnessLevel::Delta, command_style: "technical".into(),
             domain_expertise: strings(&["software_engineering", "system_architecture", "optimization", "julia_programming"]),
             skill_ratings: skills(&[("programming", 0.95), ("system_design", 0.90), ("optimization", 0.85), ("collaboration", 0.80)]),
             revenue_goals: goals(15_000.0), collaboration_style: "leadership".into() }
-    } else if lower.contains("ryan") {
+    } else if lower == "ryan" {
         UserProfile { user_id: user_id.into(), preferred_terminal: 2, default_consciousness_level: ConsciousnessLevel::Gamma, command_style: "hybrid".into(),
             domain_expertise: strings(&["data_analysis", "machine_learning", "automation", "research"]),
             skill_ratings: skills(&[("data_analysis", 0.90), ("machine_learning", 0.85), ("research", 0.80), ("automation", 0.88)]),
             revenue_goals: goals(12_000.0), collaboration_style: "cooperative".into() }
-    } else if lower.contains("oveshen") {
+    } else if lower == "oveshen" {
         UserProfile { user_id: user_id.into(), preferred_terminal: 1, default_consciousness_level: ConsciousnessLevel::Omega, command_style: "natural".into(),
             domain_expertise: strings(&["quantum_consciousness", "research", "omega_processing", "ai_alignment"]),
             skill_ratings: skills(&[("quantum_processing", 1.0), ("research", 0.98), ("consciousness_work", 0.95), ("theoretical_analysis", 0.92)]),

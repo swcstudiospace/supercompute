@@ -163,7 +163,7 @@ pub fn create_demonstration(agent_id: u64, issue: &Issue, trajectory: &Trajector
         variations: Vec::new(),
         similarity_scores: Vec::new(),
         knowledge_extracted: extract_knowledge_patterns(trajectory),
-        proof_hash: crate::rainforest_core::digest_hex(&format!("{}{}", trajectory.id, issue.id)),
+        proof_hash: crate::rainforest_core::digest_hex(&format!("len({}):{}|len({}):{}", trajectory.id.len(), trajectory.id, issue.id.len(), issue.id)),
     }
 }
 

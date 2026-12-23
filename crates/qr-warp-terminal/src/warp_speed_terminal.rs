@@ -234,6 +234,13 @@ pub fn execute_command(session: &mut TerminalSession, specification: &BTreeMap<S
             "fork" => serde_json::json!({"type": "fork", "action": action, "branches_created": 2}),
             "anchor" => serde_json::json!({"type": "anchor", "action": action, "anchored": true}),
             "quantum" => serde_json::json!({"type": "quantum", "action": action, "coherence": calculate_coherence(&session.quantum_field)}),
+            "collapse" => serde_json::json!({"type": "collapse", "action": action, "detected": true}),
+            "shell" => serde_json::json!({"type": "shell", "action": action, "protected": true}),
+            "field" => serde_json::json!({"type": "field", "action": action, "coherence": calculate_coherence(&session.quantum_field)}),
+            "trace" => serde_json::json!({"type": "trace", "action": action, "mapped": true}),
+            "memory" => serde_json::json!({"type": "memory", "action": action, "persisted": true}),
+            "loop" => serde_json::json!({"type": "loop", "action": action, "iterated": 1}),
+            "vector" => serde_json::json!({"type": "vector", "action": action, "searched": true}),
             other => serde_json::json!({"error": format!("unknown pareto category '{other}'")}),
         };
         results.push(result);
