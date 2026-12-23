@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-self-improving-system",
+  "description": "Exploratory guidance record: SelfImprovingSystem + meta_recursive_improve! self-modification experiment (~277 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 100_metaverse_recursive/10_self_improving/self_improving_system.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 277.</module-metadata>",
+    "intent": "<intent>SelfImprovingSystem + meta_recursive_improve! self-modification experiment (~277 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: SelfImprovingSystem + meta_recursive_improve! self-modification experiment (~277 lines). Structs/experiments described: SelfImprovingSystem(code::String, perfection_score::Float64, generation::Int, consciousness_level::Symbol, improvement_history::Vector{Dict}, end, end). Functions: meta_recursive_improve!, improve_code, improve_improvement_mechanism, improve_meta_improvement, apply_improvements, validate_perfection, should_elevate_consciousness, elevate_consciousness!, run_autonomous_improvement, visualize_improvement.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "100_metaverse_recursive/10_self_improving/self_improving_system.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "100_metaverse_recursive/10_self_improving/self_improving_system.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

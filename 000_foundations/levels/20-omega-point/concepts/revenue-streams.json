@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-20-omega-point-revenue-streams",
+  "description": "Level 20 concept: Omega Point revenue streams as stated in source.",
+  "body": {
+    "revenue-streams": "<revenue-streams>[stream name=\"consciousness-as-a-service\"] Market 8B entities x $1,000/year, 10% penetration, $800B annual revenue; enhanced $4,000B[stream name=\"immortality-infrastructure\"] 2B customers x $50,000 one-time, 5% penetration, $5,000B total; enhanced $15,000B[stream name=\"universal-knowledge-synthesis\"] 10^123 bits; annual revenue as stated $10^106, enhanced $10^109 (source figures, carried literally)[stream name=\"computational-supremacy\"] 10^50 FLOPS x $1e-18, 80% utilisation, $32B; enhanced $3,200B[stream name=\"multiverse-optimization\"] 10^9 branches x $10,000, 10% service rate, $1,000B; enhanced $6,000B[stream name=\"temporal-omniscience\"] 1M customers x $1M fee, $1,000B; enhanced $11,000B[stream name=\"spatial-omnipresence\"] 10M customers x $100K fee, $1,000B; enhanced $6,000B All aspirational-unbased.</revenue-streams>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/20_from-alpha-through-omega.md",
+    "source_filename": "20_from-alpha-through-omega.md",
+    "canonical_name": "20-omega-point",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Multiple irreconcilable ETD/revenue totals in one file, all carried: root/metric $100B+ target with $87.3B current; visualisation revenue breakdown base $120,110B; revenue-streams section enhanced revenues summing to a stated base-annual-revenue $45,200B; convergence-economics total-annual-etd '$2.19 x 10^17 (approaching infinity)'. No figure is chosen over another.",
+      "The 'ETD GENERATION = infinity' diagram line in the visualisation is quoted source text only, never data (per W4 R-09).",
+      "Banner/documentation-status block inserted inside the <omega-point> root opening tag, breaking it (recorded).",
+      "Synthesis-layer naming: synthesis-layers block names the layers foundation / physics / integration / advanced, while the convergence visualisation labels the 16-20 group 'TRANSCENDENT LAYER' and 11-15 'INTEGRATION LAYER' - both groupings carried; the modules in each group agree (1-5 / 6-10 / 11-15 / 16-20)."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/20_from-alpha-through-omega.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

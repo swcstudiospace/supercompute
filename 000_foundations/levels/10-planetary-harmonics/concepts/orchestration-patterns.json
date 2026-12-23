@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-orchestration-patterns",
+  "description": "Level 10 concept orchestration-patterns: Orchestration patterns: sequential planetary, parallel global, feedback harmonics, hierarchical consciousness (source orchestration-patterns block).",
+  "body": {
+    "concept": "<concept>Orchestration patterns: sequential planetary, parallel global, feedback harmonics, hierarchical consciousness (source orchestration-patterns block).</concept>",
+    "orchestration-patterns": "<orchestration-patterns>Orchestration patterns as in source: sequential planetary processing, parallel global processing, feedback harmonics, hierarchical consciousness - progressive processing from single-forest to planetary scale.</orchestration-patterns>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l02-information-propagation",
+  "description": "Level 02 concept: information-propagation.",
+  "body": {
+    "information-propagation": "<information-propagation>Propagation methods and dynamics across the 20+ ecosystem mesh: how solutions, signals and resources move between nodes.</information-propagation>",
+    "concept": "<concept>information-propagation (P9 concept slot)</concept>",
+    "implementation": "<implementation>Described in source as network behaviour across named Web3 ecosystems (Polygon, Polyhedra, ApeChain et al.); no buildable implementation is supplied in the source.</implementation>",
+    "benefits": "<benefits>Source-claimed collective-intelligence benefits; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/02_mycorrhizal_networks.md",
+    "source_filename": "02_mycorrhizal_networks.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/02_mycorrhizal_networks.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

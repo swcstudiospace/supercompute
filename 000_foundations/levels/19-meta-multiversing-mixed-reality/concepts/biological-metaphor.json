@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-19-meta-multiversing-mixed-reality-biological-metaphor",
+  "description": "Level 19 concept: biological metaphor / foundational philosophy.",
+  "body": {
+    "biological-metaphor": "<biological-metaphor>Source anthropic:biological-metaphor: infinite-forest-multiverse. Foundational philosophy: Many-Worlds Interpretation - each user interaction creates a branching universe; Meta platforms as quantum reality generators; Quest headsets as quantum observation devices, Horizon Worlds as infinite Hilbert space, Llama AI distributing consciousness, Reality Labs as quantum hardware infrastructure.</biological-metaphor>",
+    "concept": "<concept>Many-worlds multiverse as the forest metaphor's infinite branching form.</concept>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/19_meta-multiversing-mixed-reality.md",
+    "source_filename": "19_meta-multiversing-mixed-reality.md",
+    "canonical_name": "19-meta-multiversing-mixed-reality",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Root element <meta-multiversing-mixed-reality> closes with mismatched tag </multiverse-metaverse> (recorded, not fixed). Directory/canonical name follows the root element per N2; the spec-side name 'multiverse-metaverse' appears in FRAMEWORK-level records and in the closing tag only.",
+      "R-05 definition misuse: the ETD function calculate_meta_multiverse_consciousness_etd sums platform revenues (hardware, subscriptions, API calls, licensing, transaction/creator/premium fees) and labels the sum ETD - revenue is not time saved x rate; recorded as not-the-definition.",
+      "Banner/documentation-status block inserted inside the root opening tag, breaking it (recorded).",
+      "Stray character after the line-count element in anthropic:metadata ('expanding\"/>' followed by a non-ASCII stray character in source) - recorded as a source defect, not reproduced as structure.",
+      "Root attribute is etd-generation='$50B' in the file as read; the $50B figure is also stated as etd_generation_rate 50e9 in code."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/19_meta-multiversing-mixed-reality.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

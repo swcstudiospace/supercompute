@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-consciousness-evolution",
+  "description": "Level 10 concept consciousness-evolution: Consciousness evolution: attractor formation, planetary resonance, boundary dynamics (source consciousness-evolution block).",
+  "body": {
+    "concept": "<concept>Consciousness evolution: attractor formation, planetary resonance, boundary dynamics (source consciousness-evolution block).</concept>",
+    "consciousness-evolution": "<consciousness-evolution>Consciousness evolution as in source: attractor formation and evolution tracking, planetary resonance, boundary dynamics - planetary consciousness evolving alpha to omega.</consciousness-evolution>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

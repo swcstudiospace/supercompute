@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-polyhedra-zk-verification",
+  "description": "Level 08 concept polyhedra-zk-verification: Polyhedra zero-knowledge verification of quantum coherence (unitarity, conservation, causality); Julia PolyhedraQuantumProof implementation; source ETD line 35M hours/year x $150 = $5.25B.",
+  "body": {
+    "concept": "<concept>Polyhedra zero-knowledge verification of quantum coherence (unitarity, conservation, causality); Julia PolyhedraQuantumProof implementation; source ETD line 35M hours/year x $150 = $5.25B.</concept>",
+    "code-example": "<code-example language=\"julia\">PolyhedraQuantumProof / ZKCircuit / ZKProof structs and prove_quantum_field (unitarity / conservation / causality). Source diagram ETD line: 35M hours/year x $150 = $5.25B; verification time <100ms. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

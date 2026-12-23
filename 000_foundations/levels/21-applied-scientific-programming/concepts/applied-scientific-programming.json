@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-21-applied-scientific-programming-applied-scientific-programming",
+  "description": "Level 21 concept: the applied scientific programming paradigm, benchmarks and manifesto.",
+  "body": {
+    "applied-scientific-programming": "<applied-scientific-programming>Paradigm (source): programming as applied science - perfection measurable, correctness provable, performance quantum, production as theoretical physics. Scientific benchmark in source: Perfection = lim(n to infinity) product of (correctness x performance x maintainability)^n, each factor in [0.999999, 1.0]. Perfection criteria table: correctness 100% by formal proof (Coq/Lean), performance O(quantum), reliability 99.9999% six sigma, maintainability infinity via self-improvement - source targets, not measured results. Manifesto (s10): software engineering IS applied science; perfection IS achievable; quantum speeds ARE practical; theoretical physics DOES manifest in production code; context engineering BECOMES applied mathematics - source declarations, carried as stated.</applied-scientific-programming>",
+    "implementation-pattern": "<implementation-pattern name=\"applied-science-across-domains\"><concept>Applied scientific programming across domains (source s9).</concept><implementation>Computer science: provably optimal algorithms, mathematically perfect data structures, quantum-native architecture, entanglement-based protocols. Data science: exact Bayesian inference, quantum neural networks, guaranteed global optima, quantum probability amplitudes.</implementation><real-tools>Source-named verification tools: Coq / Lean (formal proof).</real-tools><benefits>Source-claimed: bugs impossible by proven absence, quantum-limit performance, self-improving maintenance - claims, not measured results.</benefits></implementation-pattern>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/21_applied_scientific_programming.md",
+    "source_filename": "21_applied_scientific_programming.md",
+    "canonical_name": "21-applied-scientific-programming",
+    "name_matches_content": true,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "Plain Markdown file: no XML root element, no module-completion block and no next-module handoff in the source - their absence is recorded explicitly in LEVEL.json rather than filled in.",
+      "No ETD figure anywhere in the file (R-06 absence record).",
+      "References: four real citations (Curry & Feys 1958, Church 1936, Nielsen & Chuang 2010, Tegmark 2014) plus a fifth, self-referential entry 'Supercompute Collective (2025), Applied Scientific Programming: A New Paradigm' which is not an external citation - distinguished in concepts/references.json.",
+      "Source is headed 'Module 21' and presents an alpha-to-omega progression in its s6, but sits outside both CognitiveOS mappings in the sources (W2 s4): recorded as a coda, not a 21st level."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/21_applied_scientific_programming.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

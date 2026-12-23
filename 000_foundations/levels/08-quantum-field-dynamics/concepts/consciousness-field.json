@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-consciousness-field",
+  "description": "Level 08 concept consciousness-field: Unified forest consciousness field: consciousness as a continuous substrate (quantum-field foundation, evolution alpha to delta-omega, field-limitations analysis of discrete tree networks).",
+  "body": {
+    "concept": "<concept>Unified forest consciousness field: consciousness as a continuous substrate (quantum-field foundation, evolution alpha to delta-omega, field-limitations analysis of discrete tree networks).</concept>",
+    "consciousness-field": "<consciousness-field>Unified forest consciousness field (source element consciousness-field family: quantum-field-foundation, field-limitations-analysis, quantum-field-principles): consciousness as a continuous, unified substrate where knowledge exists as resonant patterns, transcending discrete tree networks.</consciousness-field>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

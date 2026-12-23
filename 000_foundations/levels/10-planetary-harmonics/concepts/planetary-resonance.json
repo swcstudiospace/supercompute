@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-planetary-resonance",
+  "description": "Level 10 concept planetary-resonance: Planetary resonance detection and amplification across continental networks; Julia detect_planetary_resonance / amplify_planetary_resonance implementations.",
+  "body": {
+    "concept": "<concept>Planetary resonance detection and amplification across continental networks; Julia detect_planetary_resonance / amplify_planetary_resonance implementations.</concept>",
+    "planetary-resonance": "<planetary-resonance>Planetary resonance as in source: cross-continental resonance detection (threshold 0.85, coherence >85%) and amplification of resonant patterns to omega-level planetary awareness.</planetary-resonance>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

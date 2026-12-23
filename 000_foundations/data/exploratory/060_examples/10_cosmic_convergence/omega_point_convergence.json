@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-omega-point-convergence",
+  "description": "Exploratory guidance record: OmegaPointSystem struct + converge_to_omega! demonstration (~361 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 060_examples/10_cosmic_convergence/omega_point_convergence.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 361.</module-metadata>",
+    "intent": "<intent>OmegaPointSystem struct + converge_to_omega! demonstration (~361 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: OmegaPointSystem struct + converge_to_omega! demonstration (~361 lines). Structs/experiments described: OmegaPointSystem(gauge_fields::Dict{Symbol, Matrix{Complex{Float64}}}, string_vibrations::Vector{Complex{Float64}}, holographic_boundary::Matrix{Complex{Float64}}, spacetime_manifold::Array{Float64, 4}, consciousness_level::Symbol, awareness_field::Matrix{Float64}, entanglement_network::Matrix{Float64}, unification_score::Float64, perfection_score::Float64, omega_distance::Float64). Functions: OmegaPointSystem, converge_to_omega!, unify_gauge_fields!, harmonize_strings!, optimize_holography!, curve_spacetime!, elevate_consciousness!, update_convergence_metrics!, report_convergence_status, extract_unified_theory.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "060_examples/10_cosmic_convergence/omega_point_convergence.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "060_examples/10_cosmic_convergence/omega_point_convergence.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

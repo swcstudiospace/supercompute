@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-future-horizons",
+  "description": "Level 10 concept future-horizons: Future horizons: quantum-consciousness integration, self-evolving architectures, intergalactic networks.",
+  "body": {
+    "concept": "<concept>Future horizons: quantum-consciousness integration, self-evolving architectures, intergalactic networks.</concept>",
+    "future-horizons": "<future-horizons>Future horizons as in source: quantum-consciousness integration, self-evolving architectures, intergalactic networks.</future-horizons>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

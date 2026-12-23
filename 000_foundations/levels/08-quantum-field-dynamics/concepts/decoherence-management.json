@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-decoherence-management",
+  "description": "Level 08 concept decoherence-management: Quantum decoherence management and error correction in production engineering: apply_quantum_decoherence_management! with surface-code QEC and a 0.91 fidelity threshold filtering decoherent trees.",
+  "body": {
+    "concept": "<concept>Quantum decoherence management and error correction in production engineering: apply_quantum_decoherence_management! with surface-code QEC and a 0.91 fidelity threshold filtering decoherent trees.</concept>",
+    "decoherence-management": "<decoherence-management>Decoherence management as in source production engineering: quantum error correction (surface code) applied per tree state, decoherent trees below the 0.91 fidelity threshold filtered out, management event recorded on ApeChain.</decoherence-management>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

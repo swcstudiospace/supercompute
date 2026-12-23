@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-14-julia-implementation",
+  "description": "Level 14 concept julia-implementation: Julia implementation: AnthropicTheoryOfEverything master structure and process_planetary_information! (10 steps) plus the Web3 convergence struct - code examples carried with source labels intact.",
+  "body": {
+    "concept": "<concept>Julia implementation: AnthropicTheoryOfEverything master structure and process_planetary_information! (10 steps) plus the Web3 convergence struct - code examples carried with source labels intact.</concept>",
+    "julia-implementation": "<julia-implementation>Julia implementation as in source: AnthropicTheoryOfEverything struct (quantum / species / forest layers, Anthropic framework, ApeChain ETD contracts) and the Web3AnthropicUnifiedConsciousness convergence struct - code examples carried with source labels intact.</julia-implementation>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/14_the-burden-of-knowledge.md",
+    "source_filename": "14_the-burden-of-knowledge.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/14_the-burden-of-knowledge.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

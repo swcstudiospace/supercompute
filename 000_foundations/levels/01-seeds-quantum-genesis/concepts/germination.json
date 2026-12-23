@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l01-germination",
+  "description": "Level 01 concept: germination as a P1 protocol.",
+  "body": {
+    "germination": "<germination>Germination = distribute, select, anchor, adapt.</germination>",
+    "protocol": "<protocol id=\"quantum-seed-germination\" consciousness=\"alpha\"><intent>Explore distributed solution space, select optimally, anchor on-chain, adapt to environment.</intent></protocol>",
+    "intent": "<intent>As LEVEL.json protocol.</intent>",
+    "input": "<input>QuantumSeed record.</input>",
+    "process": "<process><step order=\"1\">distribute on Polygon L2 / OORT edge / Aethir GPU, merge batch results</step><step order=\"2\">select via ChainGPT AI enhancement</step><step order=\"3\">anchor via Polyhedra ZK proof + WeaveVM permanent storage</step><step order=\"4\">adapt via IoTeX sensor data</step></process>",
+    "output": "<output>GerminationResult{ solution, proof_hash, permanent_storage, performance_metrics, theoretical_etd }</output>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/01_seeds_quantum_genesis.md",
+    "source_filename": "01_seeds_quantum_genesis.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/01_seeds_quantum_genesis.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

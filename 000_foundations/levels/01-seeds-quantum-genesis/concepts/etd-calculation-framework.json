@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l01-etd-calculation-framework",
+  "description": "Level 01 concept: its ETD framework, source-labelled fictional.",
+  "body": {
+    "etd-calculation-framework": "<etd-calculation-framework>Source block headed: all economic projections ENTIRELY FICTIONAL.</etd-calculation-framework>",
+    "calculation-basis": "<calculation-basis>Engineering hours saved x hourly rate x success rate multiplier — a VARIANT adding a multiplier the canonical formula (00_CONCEPTUAL_FRAMEWORKS.md) does not have. Record R-02, status not-the-definition.</calculation-basis>",
+    "fictional-example": "<fictional-example>1M hours saved x $150/hour x 2.5x multiplier = $375M. Source-labelled fictional.</fictional-example>",
+    "economic-model-limitations": "<economic-model-limitations>No market validation; ignores implementation costs; assumes perfect adoption; multipliers speculative; economic cycles and regulation not considered.</economic-model-limitations>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"speculative-fiction\" record=\"R-02\">$375M fictional example</claim><claim provenance-label=\"speculative-fiction\" record=\"R-01\">$200.5T repeated ecosystem total</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "code-example": "<code-example language=\"julia\">calculate_speculative_etd(solution): base_value = complexity x 1000; fictional multipliers polygon 100x, ai 10000x, permanence 100000x; emits @warn ETD calculation is ENTIRELY FICTIONAL (source code, abridged here; labels intact).</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/01_seeds_quantum_genesis.md",
+    "source_filename": "01_seeds_quantum_genesis.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/01_seeds_quantum_genesis.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

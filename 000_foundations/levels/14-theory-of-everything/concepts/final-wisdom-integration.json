@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-14-final-wisdom-integration",
+  "description": "Level 14 concept final-wisdom-integration: Final wisdom integration: forest-floor wisdom, Canopy Codex Chapter 14 reference, omega consciousness wisdom (source element anthropic:final-wisdom-integration).",
+  "body": {
+    "concept": "<concept>Final wisdom integration: forest-floor wisdom, Canopy Codex Chapter 14 reference, omega consciousness wisdom (source element anthropic:final-wisdom-integration).</concept>",
+    "final-wisdom-integration": "<final-wisdom-integration>Final wisdom integration as in source: forest-floor wisdom quotation, Canopy Codex Chapter 14 - Ultimate Integration reference, and the omega consciousness wisdom statement - carried as source text with labels unchanged.</final-wisdom-integration>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/14_the-burden-of-knowledge.md",
+    "source_filename": "14_the-burden-of-knowledge.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/14_the-burden-of-knowledge.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

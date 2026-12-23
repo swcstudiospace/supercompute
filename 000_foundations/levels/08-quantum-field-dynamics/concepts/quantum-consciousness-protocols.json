@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-quantum-consciousness-protocols",
+  "description": "Level 08 concept quantum-consciousness-protocols: P1-style protocols in source: entanglement-retrieval, consciousness-persistence (with /quantum.consciousness.scaffold block), global-orchestration.",
+  "body": {
+    "protocol": "<protocol id=\"quantum.consciousness.protocols\"><intent>Source protocols: entanglement-retrieval (quantum entanglement-based forest knowledge retrieval, 15x faster insight discovery claim), consciousness-persistence (/quantum.consciousness.scaffold: maintain quantum forest awareness across space-time discontinuities, fidelity target 0.99, etd_value_preservation $47M+ claim), global-orchestration (planetary-scale ecosystem management through quantum dimensional bridges, $1.2B+/year claim)</intent><input>Per-protocol inputs as in source: query_state / field_state / forest_networks respectively</input><process>Per-protocol processes as in source, including the /quantum.consciousness.scaffold process steps snapshot, coherence measure, pattern amplify, dimensional boundary tune</process><output>Per-protocol outputs as in source (QuantumKnowledgeResult, updated quantum field with persistence metrics, unified planetary consciousness field) - source claims with labels unchanged</output></protocol>",
+    "intent": "<intent>Source protocols: entanglement-retrieval (quantum entanglement-based forest knowledge retrieval, 15x faster insight discovery claim), consciousness-persistence (/quantum.consciousness.scaffold: maintain quantum forest awareness across space-time discontinuities, fidelity target 0.99, etd_value_preservation $47M+ claim), global-orchestration (planetary-scale ecosystem management through quantum dimensional bridges, $1.2B+/year claim)</intent>",
+    "input": "<input>Per-protocol inputs as in source: query_state / field_state / forest_networks respectively</input>",
+    "process": "<process>Per-protocol processes as in source, including the /quantum.consciousness.scaffold process steps snapshot, coherence measure, pattern amplify, dimensional boundary tune</process>",
+    "output": "<output>Per-protocol outputs as in source (QuantumKnowledgeResult, updated quantum field with persistence metrics, unified planetary consciousness field) - source claims with labels unchanged</output>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

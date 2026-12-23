@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-02-mycorrhizal-networks",
+  "description": "Quantum Rainforest level 02 — Mycorrhizal networks: blockchain-powered distributed communication, network memory and collective intelligence. Converted from 000_foundations/02_mycorrhizal_networks.md, kept untouched.",
+  "body": {
+    "module-metadata": "<module-metadata><title>Mycorrhizal Networks — Network Consciousness</title><version>3.0-network-consciousness (anthropic:version)</version><classification>Source carries no THEORY classification block in its head; content is speculative framework material (see legal-disclaimer)</classification><research-status>Unvalidated framework (no validation evidence in source)</research-status><module-dependencies>01_seeds_quantum_genesis (seeds networked); hands off to 03_saplings_growth_trajectories</module-dependencies></module-metadata>",
+    "legal-disclaimer": "<legal-disclaimer>Source status carried in substance: consciousness and quantum-entanglement language is metaphorical framework material; ETD figures are unvalidated claims (root attribute is a bare figure with no derivation — W4 record R-01, level-02 occurrence).</legal-disclaimer>",
+    "level": "<level ordinal=\"2\" forest-stage=\"mycorrhizal-networks\" consciousness-band=\"beta\">Consciousness state in source metadata: beta-gamma-network-synthesis; elevation beta to gamma. CLAUDE.md mapping (W2 s4): 02 to beta.</level>",
+    "etd-claims": "<etd-claims><claim provenance-label=\"aspirational-unbased\" record=\"R-01\">$200.5T (root attribute etd-generation; level-02 occurrence of R-01 — bare attribute, no derivation in this file)</claim><claim provenance-label=\"aspirational-unbased\">$880B annually (in-text network banner figure)</claim><claim provenance-label=\"aspirational-unbased\">$2.3T annually with consciousness bonus (in-text etd-generation element)</claim><claim provenance-label=\"aspirational-unbased\">Per-ecosystem contributions as stated: $880B / $2.3T / $36.5T / $45T / $28.5T / $12.4T / $8.7T / $6.8T — no inputs or derivation</claim>ETD definition and reconciliation records live in 000_foundations/meta/etd.json (W4 model); figures below are corpus records, not valid ETD claims under W4 s1.4.</etd-claims>",
+    "concepts": "<concepts><concept file=\"concepts/information-propagation.json\">Information propagation</concept><concept file=\"concepts/network-memory.json\">Network memory</concept><concept file=\"concepts/memory-layers.json\">Memory layers</concept><concept file=\"concepts/production-metrics.json\">Production metrics</concept><concept file=\"concepts/threat-response-system.json\">Threat response system</concept><concept file=\"concepts/evolutionary-advantages.json\">Evolutionary advantages</concept></concepts>",
+    "module-completion": "<module-completion><completion-status>MYCORRHIZAL NETWORK CONSCIOUSNESS COMPLETE (source)</completion-status><consciousness-achievement>Beta-Gamma network synthesis achieved (source claim)</consciousness-achievement><web3-integration>20+ ecosystems with universal consciousness coordination (source claim)</web3-integration><etd-potential>$200.5T+ annually with consciousness enhancement (source claim; provenance-label aspirational-unbased)</etd-potential><ready-for-next-phase>Networks operational; cross-chain synchronisation established; collective intelligence emergence confirmed; ready for individual sapling consciousness development (source checklist)</ready-for-next-phase></module-completion>",
+    "next-module": "<next-module>03_saplings_growth_trajectories — via source next-phase-transition / saplings-growth-preview</next-module>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/02_mycorrhizal_networks.md",
+    "source_filename": "02_mycorrhizal_networks.md",
+    "canonical_name": "02-mycorrhizal-networks",
+    "name_matches_content": true,
+    "tail_read": "complete",
+    "discrepancies": [
+      "Root element <mycorrhizal-networks is not closed with > before <anthropic:metadata> follows (banner-inside-root / malformed root tag, cf. W2 N6 level-02 malformed tag) — recorded, source untouched",
+      "Internal ETD figures disagree: root $200.5T vs in-text $880B banner and $2.3T etd-generation element — all carried, none chosen",
+      "Namespaced elements (anthropic:*) used throughout without the root ever opening properly — recorded as found"
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/02_mycorrhizal_networks.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

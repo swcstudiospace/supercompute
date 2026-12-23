@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-geodnet-positioning-infrastructure",
+  "description": "Level 10 concept geodnet-positioning-infrastructure: GEODNET centimeter-precise positioning infrastructure; Julia GEODNETForestPositioning implementation; source ETD line 75M hours/year x $150 = $11.25B.",
+  "body": {
+    "concept": "<concept>GEODNET centimeter-precise positioning infrastructure; Julia GEODNETForestPositioning implementation; source ETD line 75M hours/year x $150 = $11.25B.</concept>",
+    "code-example": "<code-example language=\"julia\">GEODNETForestPositioning / GeoCoordinate / SatelliteLink structs; establish_planetary_positioning! and synchronize_planetary_forests! (sub-nanosecond sync, >99.8% coherence assertions in source). [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

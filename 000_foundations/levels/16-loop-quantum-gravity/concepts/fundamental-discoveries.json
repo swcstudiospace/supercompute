@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-16-loop-quantum-gravity-fundamental-discoveries",
+  "description": "Level 16 concept: fundamental discoveries claimed by the source.",
+  "body": {
+    "fundamental-discoveries": "<fundamental-discoveries>Source-claimed discoveries (all THEORETICAL/SPECULATIVE per source labels): (1) discrete quantum computing advantages - quantized allocation, discrete error correction, network coherence, spin-network scaling; (2) quantized spacetime implementation - discrete eigenvalues at Planck resolution, holonomy consistency; (3) discrete communication efficiency - packets, quantized channels, discrete modulation and error correction.</fundamental-discoveries>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/16_gravimetric-computational-loops.md",
+    "source_filename": "16_gravimetric-computational-loops.md",
+    "canonical_name": "16-loop-quantum-gravity",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "ETD breakdown inconsistency: revenue streams list Network3 $16.2B + GEODNET $11.3B + Helium $8.5B = $36.0B, plus a 'Discrete Quantum Bonuses' stream of $9.9B, yet the 'Total Discrete Quantum ETD' stream is still $36B - bonuses are both added (in the code model, 22%+28%+33% on $36B would give about $65.9B) and not added (in the breakdown total). All forms carried, none chosen.",
+      "Source labels its references: reference 3 publication is 'Hypothetical publication - requires real research'; implementation resources carry statuses theoretical/conceptual/research-needed/speculative - carried unchanged."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/16_gravimetric-computational-loops.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

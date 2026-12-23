@@ -1,0 +1,616 @@
+{
+  "body": {
+    "etd-calculation-framework": "<etd-calculation-framework>Recorded variants, each status not-the-definition: <calculation-basis>Level 01: engineering hours saved x hourly rate x success rate multiplier (multiplier absent from the canonical formula)</calculation-basis> <fictional-example>1M hours saved x $150/hour x 2.5x multiplier = $375M (source-labelled fictional)</fictional-example> Levels 15/16/18: hours x $150 with stacked bonus multipliers (multidimensional-etd-model, discrete-etd-model, etd-calculation-methodology / holographic-multipliers). Level 19 (etd-consciousness-calculation): platform revenues summed and labelled ETD.</etd-calculation-framework>",
+    "etd-claims": "<etd-claims>Reconciliation records — every corpus ETD figure accounted for with its label; contradictions recorded, never harmonised, nothing deleted. Full records in the reconciliation_records field of this file. <claim provenance-label=\"speculative-fiction\">R-01 (level 01 occurrence) / aspirational-unbased (levels 02, 08, 12 occurrences): $200.5T duplicated verbatim across levels 01, 02, 08, 12</claim> <claim provenance-label=\"speculative-fiction\">R-02: level 01 variant basis with success-rate multiplier; fictional example 1M hours x $150/hour x 2.5 = $375M</claim> <claim provenance-label=\"aspirational-unbased\">R-03: level 10 $35.2B (root) vs $5.2B+ (own summary)</claim> <claim provenance-label=\"aspirational-unbased\">R-04: level 17 $420B (root/footer) vs $42B (own metrics table current)</claim> <claim provenance-label=\"aspirational-unbased\">R-05: level 19 $50B target; its ETD function sums platform revenues — not the definition</claim> <claim provenance-label=\"aspirational-unbased\">R-06: level 21 — no ETD figure; absence recorded</claim> <claim provenance-label=\"speculative-fiction\">R-07: module 01 self-label — ETD values are speculative fiction</claim></etd-claims>",
+    "input": "<input>t_traditional (hours, decimal, &gt;= 0, same task/scope/quality bar as t_enhanced); t_enhanced (hours, decimal, &gt;= 0); rate (USD/hour, with a stated rate_source; the source file exemplifies $150/hour — an example, not a constant of the model)</input>",
+    "intent": "<intent>Compute the dollar value of engineering time saved by an enhanced method over a traditional method, at a stated rate: ETD = (T_traditional - T_enhanced) x Rate.</intent>",
+    "legal-disclaimer": "<legal-disclaimer>Honesty posture, carried from the sources and never upgraded by conversion: the definition's own worked examples are hypothetical projections, not measured results; level 01 labels its ETD values speculative fiction and its economic projections ENTIRELY FICTIONAL; every other corpus figure is a bare aspirational figure with no inputs, no rate and no derivation. No cost-side definition of ETD exists anywhere in the repo: cost_model in this file is null, and the gap is stated, not filled.</legal-disclaimer>",
+    "module-metadata": "<module-metadata><title>ETD — Engineering Time Diverted</title><classification>Framework component (meta)</classification><research-status>Definition source status, carried unchanged: Needs pilot implementation and validation</research-status><source-definition>000_foundations/00_CONCEPTUAL_FRAMEWORKS.md, section ETD (Engineering Time Diverted) Concept — the only computable ETD definition in the repo</source-definition></module-metadata>",
+    "output": "<output>{ etd: USD, delta_t: hours, provenance-label: measured | hypothetical | speculative-fiction | aspirational-unbased }</output>",
+    "process": "<process><step order=\"1\">delta_t = t_traditional - t_enhanced</step><step order=\"2\">etd = delta_t * rate; if t_enhanced &gt; t_traditional the result is negative and is reported negative, not clamped</step><step order=\"3\">attach provenance-label per the figure rule</step></process>",
+    "protocol": "<protocol id=\"etd.calculate\" implementable=\"formula-only; no metering procedure exists in the sources\"><intent>Compute the dollar value of engineering time saved by an enhanced method over a traditional method, at a stated rate.</intent><input>{ t_traditional: hours, t_enhanced: hours, rate: USD/hour with rate_source }</input><process>[ <step order=\"1\">subtract: delta_t = t_traditional - t_enhanced (hours)</step>, <step order=\"2\">multiply: etd = delta_t * rate (USD)</step>, <step order=\"3\">label: attach the provenance-label the inputs earn (measured only if both times were measured and the rate source is stated; otherwise at most hypothetical)</step> ]</process><output measurable=\"true\">{ etd (USD), delta_t (hours), provenance-label } — the label is part of the output; a result without a label is incomplete and does not validate</output></protocol>",
+    "provenance-label": "<provenance-label>Figure rule (w2/tag-registry.json conventions.figure_rule): any ETD or monetary figure must be paired with a provenance-label — measured | hypothetical | speculative-fiction | aspirational-unbased. A figure without a label does not validate. No figure in the existing corpus is measured. Derived is not a registry label: arithmetic on stated inputs is recorded with its inputs, and the figure carries hypothetical if the inputs are assumed, measured only if they are measured.</provenance-label>",
+    "scenario": "<scenario>Source worked table, 00_CONCEPTUAL_FRAMEWORKS.md, at rate $150/hour; source label: hypothetical projections, not measured results. <claim provenance-label=\"hypothetical\">Design: 40h -&gt; 2.7h, delta 37.3h, ETD $5,595</claim> <claim provenance-label=\"hypothetical\">Simulation: 200h -&gt; 1h, delta 199h, ETD $29,850</claim> <claim provenance-label=\"hypothetical\">QA Testing: 100h -&gt; 0.3h, delta 99.7h, ETD $14,955</claim></scenario>",
+    "status": "<status>Component status: definition modelled from the single source formula; reconciliation complete against the W1 census; cost_model: null — no cost-side definition of ETD exists anywhere in the repo (remainder R-ETD, open). OMEGAMETERING.md contributes nothing: it contains no ETD, no cost, no formula and no money/time units.</status>"
+  },
+  "cost_model": null,
+  "cost_model_requirements": [
+    {
+      "id": "C1",
+      "must_specify": "Whose diverted time is the cost borne by / charged to: the individual engineer, a team, a project budget, a client, or the platform operator. A cost model needs a cost-bearer; the value-side formula is bearer-free, which is why it cannot be reused as a cost by relabelling.",
+      "requirement": "Whose time"
+    },
+    {
+      "id": "C2",
+      "must_specify": "What event counts as diversion, observably: time reallocated to other work (opportunity cost), time billed elsewhere, time written off, or compute substituted for time — and what would count as evidence that a diversion happened. Each reading gives different inputs and a different sign convention.",
+      "requirement": "What diverted means operationally"
+    },
+    {
+      "id": "C3",
+      "must_specify": "Whether cost-side ETD is a debit against the value-side figure (a net ETD equation), a separate ledger entry, or a charge per unit of enhanced computation — with its relationship, if any, to ETD = (T_traditional - T_enhanced) * Rate stated as an equation or explicitly disclaimed.",
+      "requirement": "Direction and sign"
+    },
+    {
+      "id": "C4",
+      "must_specify": "The cost-side analogues of the definition's inputs: what is measured (hours, compute-hours, tokens, dollars already spent), in what units, over what period; and whether any rate used is the same Rate as the value side or a different (e.g. loaded-cost) rate, with its source, under the same stated-rate-source discipline.",
+      "requirement": "Cost inputs and units"
+    },
+    {
+      "id": "C5",
+      "must_specify": "Where the numbers come from in a running system: the instrument, counter or records system; the sampling rule; who or what writes the record; and how a figure can be audited back to its inputs.",
+      "requirement": "Data source / metering"
+    },
+    {
+      "id": "C6",
+      "must_specify": "How the same hour is prevented from counting as both value generated (value side) and cost incurred (cost side), and how T_enhanced itself (the enhanced method's own time and compute consumption) is treated.",
+      "requirement": "Double-counting rule"
+    },
+    {
+      "id": "C7",
+      "must_specify": "Cost figures carry the same provenance labels under the same rule: no label, no validation; assumed inputs cap the label at hypothetical; no cost figure is presented as measured without C5 metering behind it.",
+      "requirement": "Provenance discipline"
+    },
+    {
+      "id": "C8",
+      "must_specify": "A cost-side definition is new material, not found in the corpus. It enters the framework only when supplied or approved by the owner, recorded as a new definition with its own provenance — never as a conversion of an existing file.",
+      "requirement": "Owner decision"
+    }
+  ],
+  "definition": {
+    "expansion": "Engineering Time Diverted",
+    "formula": "ETD = (T_traditional - T_enhanced) * Rate",
+    "formula_xml": "<metric name=\"etd\"><measurement-unit>USD</measurement-unit>ETD = (T_traditional - T_enhanced) * Rate</metric>",
+    "inputs": [
+      {
+        "meaning": "Time using traditional methods, for the same task, scope and quality bar as T_enhanced",
+        "name": "T_traditional",
+        "type": "decimal >= 0",
+        "unit": "hours"
+      },
+      {
+        "meaning": "Time using computational / enhanced methods; if greater than T_traditional, ETD is negative and is reported negative",
+        "name": "T_enhanced",
+        "type": "decimal >= 0",
+        "unit": "hours"
+      },
+      {
+        "example_status": "Example given in the source file (e.g. $150/hour). An example, not a constant of the model; every claim must state the rate it used and the rate's source.",
+        "example_value": 150,
+        "meaning": "Market rate for engineering time",
+        "name": "Rate",
+        "type": "decimal > 0",
+        "unit": "USD/hour"
+      }
+    ],
+    "name": "ETD",
+    "not_supplied_by_sources": [
+      "No metering procedure: no instrument, counter, data source, sampling rule or accounting procedure for measuring T_traditional or T_enhanced in a running system exists in the sources, and none is invented here.",
+      "No reconciliation between the formula and any headline figure: nothing connects (hours saved x $150) to $5M-$25M per ecosystem, the per-module figures, or $145.76B+."
+    ],
+    "output": {
+      "meaning": "Dollar value of engineering time saved (value generated/saved — not a cost, charge, debit or expense)",
+      "name": "ETD",
+      "unit": "USD"
+    },
+    "source": "000_foundations/00_CONCEPTUAL_FRAMEWORKS.md",
+    "source_labels": [
+      "hypothetical projections, not measured results",
+      "Needs pilot implementation and validation",
+      "How to measure actual ETD generation? (open research question in the source)"
+    ],
+    "source_section": "ETD (Engineering Time Diverted) Concept",
+    "valid_claim_requirements": [
+      "All three inputs stated, with units: T_traditional (hours), T_enhanced (hours), Rate (USD/hour).",
+      "For a measured label: both times actually measured for the same task under the two methods, with measurement method, task/scope identity, sample and date/period recorded. Assumed or projected times cap the label at hypothetical.",
+      "A stated rate source: where the rate came from, its currency and its date. Carrying forward the source file's $150/hour example must be recorded as exactly that.",
+      "The formula as written, with no extra multiplier, uplift, success-rate factor or revenue term. Anything else is a variant, recorded as not-the-definition.",
+      "A provenance label on the figure itself, in the same record as the figure. A figure without a label does not validate against the tag registry.",
+      "No silent aggregation: a total is valid only if every summand is a valid claim at a compatible label and the aggregation is shown; a mixed total inherits the weakest summand's label."
+    ],
+    "worked_examples": [
+      {
+        "delta_t_hours": 37.3,
+        "domain": "Design",
+        "etd_usd": 5595,
+        "provenance_label": "hypothetical",
+        "rate_usd_per_hour": 150,
+        "t_enhanced_hours": 2.7,
+        "t_traditional_hours": 40
+      },
+      {
+        "delta_t_hours": 199,
+        "domain": "Simulation",
+        "etd_usd": 29850,
+        "provenance_label": "hypothetical",
+        "rate_usd_per_hour": 150,
+        "t_enhanced_hours": 1,
+        "t_traditional_hours": 200
+      },
+      {
+        "delta_t_hours": 99.7,
+        "domain": "QA Testing",
+        "etd_usd": 14955,
+        "provenance_label": "hypothetical",
+        "rate_usd_per_hour": 150,
+        "t_enhanced_hours": 0.3,
+        "t_traditional_hours": 100
+      }
+    ]
+  },
+  "description": "ETD (Engineering Time Diverted) component for the Quantum Rainforest foundations meta-framework. Draft content for 000_foundations/meta/etd.json, designed in programme supercompute-foundations-upgrade W4 (design phase only; in-repo landing waits on an owner decision). Contains exactly one definition, the corpus reconciliation records with provenance labels, the recorded variants, and cost_model: null with its requirements.",
+  "framework_integration": {
+    "etd_potential_note": "Per-level completion blocks carry an etd-potential slot (tag: etd-potential); its contents are claims under this node's discipline, never values computed by this node.",
+    "level_reference_rule": "A level with no ETD (level 21) records the absence in its etd-claims as an explicit no-claims entry pointing at record R-06, rather than omitting the tag; omission and absence must be distinguishable.",
+    "placement": "000_foundations/meta/etd.json — a single framework-level component, referenced by every level's etd-claims; not distributed per-level, because the sources' per-level figures contradict each other and a per-level ETD file would launder them into structure (W2 architecture section 5).",
+    "referenced_by": [
+      "000_foundations/FRAMEWORK.json (referenced_files)",
+      "levels/NN-*/LEVEL.json (each level's etd-claims carry this node's record IDs; referenced_files entry with role etd-definition-and-reconciliation)",
+      "000_foundations/meta/cognitiveos.json (may cite this node as the CognitiveOS value component, with cost_model: null visible)",
+      "Cosmo component skill qr-etd (W6: this file is the skill body, no re-encoding)"
+    ]
+  },
+  "gap_statement": "No cost-side definition of ETD exists anywhere in the repo — ETD is defined only as value generated/saved by (T_traditional - T_enhanced) x Rate, so cost_model is null and what a cost-side ETD would require is specified as requirements C1-C8 for a future definition, not filled in.",
+  "name": "qr-etd",
+  "provenance": {
+    "converted_from": "000_foundations/00_CONCEPTUAL_FRAMEWORKS.md (definition); corpus figures per w1 census",
+    "designed_in": "programme supercompute-foundations-upgrade, Wave 4 (design phase only, programme folder w4/)",
+    "evidence": [
+      "w1/etd-cognitiveos-patterns.md section 1 and 1.5 (gap statement)",
+      "w1/W1-CENSUS-SYNTHESIS.md section 2 (verdict)",
+      "w1/foundations-census.md (per-level ETD lines)",
+      "w2/meta-framework-architecture.md section 5 (ETD placement) and section 2.3 (figure rule)",
+      "w2/tag-registry.json (figure rule and tag definitions)"
+    ],
+    "landing_status": "LANDED as 000_foundations/meta/etd.json under the owner's authorisations of 2026-12-24 08:08 and 08:10 AEDT (HITL cards widget-2195071f and widget-c9db8066), programme supercompute-foundations-upgrade, Wave 4 (W4 landing).",
+    "model_specification": "w4/etd-model.md",
+    "source_file_tag": "<source-file path=\"000_foundations/00_CONCEPTUAL_FRAMEWORKS.md\">ETD formula source</source-file>"
+  },
+  "provenance_labels": {
+    "rule": "Every ETD or monetary figure is bound to a provenance label in the same record; a figure without a label does not validate (w2/tag-registry.json, conventions.figure_rule).",
+    "values": {
+      "aspirational-unbased": "A bare dollar figure with no time inputs, no rate and no derivation in its source.",
+      "hypothetical": "Computed by the canonical formula from stated inputs that are assumed/projected, not measured. The source scenario table carries this label by its own wording.",
+      "measured": "Both times actually measured per the valid-claim requirements, rate source stated. No figure in the existing corpus qualifies.",
+      "speculative-fiction": "The source itself labels the figure speculative fiction / entirely fictional. A source self-label is never weakened or upgraded."
+    }
+  },
+  "reconciliation_records": [
+    {
+      "brief_item": "$200.5T duplicated across levels 01/02/08/12",
+      "figure": "$200.5T annual theoretical value",
+      "id": "R-01",
+      "note": "The same figure duplicated verbatim across four levels, with no derivation in any of them. Duplication is not corroboration: one claim copied, not four measurements. None silently harmonised, none deleted.",
+      "occurrences": [
+        {
+          "form": "Repeated speculative ecosystem models totalling $200.5T",
+          "provenance_label": "speculative-fiction",
+          "source": "000_foundations/01_seeds_quantum_genesis.md"
+        },
+        {
+          "form": "Root attribute etd-generation=\"$200.5T\"",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/02_mycorrhizal_networks.md"
+        },
+        {
+          "form": "Root attribute etd-generation=\"$200.5T\"",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/08_quantum_fields.md"
+        },
+        {
+          "form": "Root attribute etd-generation=\"$200.5T\" (content: universal-language)",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/12_heuristics.md"
+        }
+      ],
+      "provenance_label": "speculative-fiction (level 01 occurrence, source self-label) / aspirational-unbased (02, 08, 12 occurrences)",
+      "sources": [
+        "000_foundations/01_seeds_quantum_genesis.md",
+        "000_foundations/02_mycorrhizal_networks.md",
+        "000_foundations/08_quantum_fields.md",
+        "000_foundations/12_heuristics.md"
+      ]
+    },
+    {
+      "brief_item": "module 01 variant basis and fictional example",
+      "figure": "$375M (fictional example)",
+      "form": "Basis: Engineering hours saved x hourly rate x success rate multiplier. Example: 1M hours saved x $150/hour x 2.5x multiplier = $375M",
+      "id": "R-02",
+      "note": "Variant V-01, not the definition: the basis adds a multiplier the canonical formula does not have. Source block headed: All economic projections in this section are ENTIRELY FICTIONAL.",
+      "provenance_label": "speculative-fiction",
+      "sources": [
+        "000_foundations/01_seeds_quantum_genesis.md"
+      ]
+    },
+    {
+      "brief_item": "level 10 internal $35.2B vs $5.2B+ contradiction",
+      "figures": [
+        {
+          "form": "Root attribute etd-generation=\"$35.2B\"",
+          "provenance_label": "aspirational-unbased",
+          "value": "$35.2B"
+        },
+        {
+          "form": "Executive summary etd-generation element, plus $30B additional via Web3",
+          "provenance_label": "aspirational-unbased",
+          "value": "$5.2B+ annually"
+        },
+        {
+          "form": "Component credits: GEODNET / Network3 / Polygon",
+          "provenance_label": "aspirational-unbased",
+          "value": "$11.25B / $11.25B / $7.5B"
+        }
+      ],
+      "id": "R-03",
+      "note": "Internal contradiction within one file: root total differs from summary total, and neither the summary split nor the component credits reconcile to $35.2B. All figures carried; none chosen, none averaged.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "000_foundations/10_planetary_harmonics.md"
+      ]
+    },
+    {
+      "brief_item": "level 17 $420B vs $42B",
+      "figures": [
+        {
+          "form": "Root attribute etd-generation=\"$420B-annually\"; footer: ETD Generated: $420B/year",
+          "provenance_label": "aspirational-unbased",
+          "value": "$420B annually"
+        },
+        {
+          "form": "Own metrics table; metrics struct carries 42e9 as an initial rate",
+          "provenance_label": "aspirational-unbased",
+          "value": "$42B/year current -> $420B/year target"
+        }
+      ],
+      "id": "R-04",
+      "note": "A 10x internal discrepancy. The table's current/target reading is a possible explanation, but the root attribute and footer state $420B as generated, not targeted, so the discrepancy is recorded as a discrepancy, not explained away.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "000_foundations/17_gravity-forest-manifestation.md"
+      ]
+    },
+    {
+      "brief_item": "level 19 revenue-sum misuse",
+      "figure": "$50B annual ETD target",
+      "form": "Root attribute etd-target=\"50000000000\"; code comment: $50B annual ETD target; etd-consciousness-calculation section",
+      "id": "R-05",
+      "note": "Definition misuse (variant V-03): the level's ETD function sums platform revenues (hardware, subscriptions, API calls, licensing) and labels the sum ETD. Revenue is not time saved x rate.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "000_foundations/19_meta-multiversing-mixed-reality.md"
+      ]
+    },
+    {
+      "brief_item": "level 21 absence",
+      "figure": null,
+      "form": "Absence record: no mention of ETD or Engineering Time Diverted anywhere in the file as read — the only level file with no ETD at all",
+      "id": "R-06",
+      "note": "Recorded as an explicit absence so a framework-wide ETD index neither silently skips level 21 nor back-fills a figure for it. A level's LEVEL.json records this absence in its etd-claims rather than omitting the tag.",
+      "provenance_label": null,
+      "sources": [
+        "000_foundations/21_applied_scientific_programming.md"
+      ]
+    },
+    {
+      "brief_item": "module 01 speculative fiction self-label",
+      "figure": null,
+      "form": "Self-label record: legal disclaimer lists ETD values are speculative fiction; the etd-calculation-framework block states its economic projections are ENTIRELY FICTIONAL and created for conceptual exploration only",
+      "id": "R-07",
+      "note": "The source labelling its own ETD values. Governs R-01 (level 01 occurrence) and R-02: presenting level 01 ETD material without this label contradicts the source itself.",
+      "provenance_label": "speculative-fiction",
+      "sources": [
+        "000_foundations/01_seeds_quantum_genesis.md"
+      ]
+    },
+    {
+      "figure": "$145.76B+ ETD Generation Potential (headline total)",
+      "form": "Per-module figures include Module 01 $45K+ ETD/seed, Module 05 $50M+ ETD/forest, Module 13 $25.6B+ ETD/observer; team figures $2.3M annual ETD (startup team) and $127.8M annual ETD (Fortune 500); REASSEMBLY line: $2,500+/hour at Omega consciousness",
+      "id": "R-08",
+      "note": "No derivation of $145.76B from the per-module figures is shown; the per-module units (per seed / per forest / per observer) are incommensurable as stated, so the total cannot be checked or rebuilt.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "README.md"
+      ]
+    },
+    {
+      "figure": "$100B+ target; $87.3B stated current",
+      "form": "Root attribute etd-generation=\"$100B+\"; metric name=\"etd-generation\" target=\"$100B+\" current=\"$87.3B\"; code field 100e9 as $100B initial ETD target; convergence diagram line ETD GENERATION = infinity (quoted source text only, not data)",
+      "id": "R-09",
+      "note": "No inputs are given for the $87.3B current value — a current value with no measurement behind it.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "000_foundations/20_from-alpha-through-omega.md"
+      ]
+    },
+    {
+      "figure": "$5M-$25M annual ETD per deployed multi-agent ecosystem, and related figures",
+      "form": "Per-layer figures: $25M+ ETD/network, $8M+ ETD/branch, $2.5M+ ETD/coordination, $1.2M+ ETD/knowledge_transfer, $125K+ ETD/orchestrated_seed; use cases $15M+ / $18M+ / $22M+ per year; scaling $250K-$500K to $20M-$50M+ per year; percentage uplifts +35% to +120% with no base value",
+      "id": "R-10b",
+      "note": "No inputs, rate or derivation for any figure; percentage uplifts have no base value they apply to. ETD also appears as a named activity (ETD calculation and optimization; etd_distribution step) with no calculation given. ID is R-10b to preserve the brief's numbering, in which R-06 above is the level 21 absence record.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "figures": [
+        {
+          "form": "Root attribute etd-generation=\"$4.71M\"; stated as 31,400 hours/year at $150/hour",
+          "provenance_label": "aspirational-unbased",
+          "value": "$4.71M"
+        },
+        {
+          "form": "Later total in the same file; at $150/hour this is about $23.9M",
+          "provenance_label": "aspirational-unbased",
+          "value": "159,584 hours/year total (32x enhancement)"
+        }
+      ],
+      "id": "R-11",
+      "note": "Two totals in one file that contradict each other. The first shows the hours x rate shape with consistent arithmetic and unmeasured hours. Both carried.",
+      "sources": [
+        "000_foundations/03_saplings_growth_trajectories.md"
+      ]
+    },
+    {
+      "figure": "$50M annually",
+      "form": "Root attribute etd-generation=\"$50000000\"; stated as 333,333 hours/year x $150, split $16.7M / $16.7M / $16.6M across DeFi / Anoma / Plume (tag: etd-split)",
+      "id": "R-12",
+      "note": "Hours x rate shape with a stated split that sums to the total; the hours are unmeasured and underived. Shape noted; figure not upgraded.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "000_foundations/05_ecosystem_services.md"
+      ]
+    },
+    {
+      "figures": [
+        {
+          "form": "Total Core ETD: 821.57M hours x $150",
+          "provenance_label": "aspirational-unbased",
+          "value": "$123.2B"
+        },
+        {
+          "form": "TOTAL ETD GENERATION 1.621B hours/year x $150; also the root attribute etd-generation=\"$243.2B\"",
+          "provenance_label": "aspirational-unbased",
+          "value": "$243.2B"
+        }
+      ],
+      "id": "R-13",
+      "note": "Two different totals in one file, each with its own hours figure. Both carried; neither chosen.",
+      "sources": [
+        "000_foundations/06_enterprise_forests.md"
+      ]
+    },
+    {
+      "figures": [
+        {
+          "form": "Root attribute etd-generation=\"$250M+\"",
+          "provenance_label": "aspirational-unbased",
+          "value": "$250M+"
+        },
+        {
+          "form": "Internal metrics in the same file",
+          "provenance_label": "aspirational-unbased",
+          "value": "$22.5B annual ETD; $36.5T ChainGPT potential"
+        }
+      ],
+      "id": "R-14",
+      "note": "Three incompatible scales in one file. All carried.",
+      "sources": [
+        "000_foundations/07_genetic_programming.md"
+      ]
+    },
+    {
+      "figures": [
+        {
+          "form": "Root attribute etd-generation=\"$847M\"",
+          "provenance_label": "aspirational-unbased",
+          "value": "$847M"
+        },
+        {
+          "form": "Component claims in the same file",
+          "provenance_label": "aspirational-unbased",
+          "value": "$7.5B each / $22.5B total"
+        }
+      ],
+      "id": "R-15",
+      "note": "Root total and component total disagree by about 26x. Both carried.",
+      "sources": [
+        "000_foundations/09_ancestral_memory.md"
+      ]
+    },
+    {
+      "figure": "$10.1B+",
+      "form": "Root attribute etd-generation=\"$10.1B+\" (content name: emergent-superintelligence)",
+      "id": "R-16",
+      "note": "Single bare figure; no derivation observed.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "000_foundations/11_savant-propation.md"
+      ]
+    },
+    {
+      "figure": "$37.5B",
+      "form": "Validation line: 250 million consciousness hours x $150/hour = $37.5B",
+      "id": "R-17",
+      "note": "One of the few internally consistent ETD figures in the set: arithmetic and stated inputs agree, in the canonical formula's shape. Consistency is not measurement — the hours are unmeasured, so the label does not rise. Not a variant.",
+      "provenance_label": "aspirational-unbased",
+      "sources": [
+        "000_foundations/13_quantum_consciousness.md"
+      ]
+    },
+    {
+      "figures": [
+        {
+          "form": "Root attribute etd-generation=\"$40B+\"",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/14_the-burden-of-knowledge.md",
+          "value": "$40B+"
+        },
+        {
+          "form": "Root attribute etd-target=\"38000000000\"; model re-derives $38B as 253M hours x $150 with bonus multipliers stacked on top (variant V-02)",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/15_double-dimensional-decentralisation.md",
+          "value": "$38B"
+        },
+        {
+          "form": "Root attribute etd-target=\"36000000000\"; model likewise 240M hours x $150 with multipliers (variant V-02)",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/16_gravimetric-computational-loops.md",
+          "value": "$36B"
+        },
+        {
+          "form": "Root attribute etd-target=\"45000000000\"",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/18_holonovel-tokenization.md",
+          "value": "$45B"
+        }
+      ],
+      "id": "R-18",
+      "note": "Headline figures for levels 14, 15, 16 and 18, carried per level. Levels 15/16 figures involve variant V-02 multipliers.",
+      "sources": [
+        "000_foundations/14_the-burden-of-knowledge.md",
+        "000_foundations/15_double-dimensional-decentralisation.md",
+        "000_foundations/16_gravimetric-computational-loops.md",
+        "000_foundations/18_holonovel-tokenization.md"
+      ]
+    },
+    {
+      "figures": [
+        {
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/00_CONCEPTUAL_FRAMEWORKS.md",
+          "value": "$378B AUD; 85,000-engineer shortage"
+        },
+        {
+          "form": "Python ETDEconomicModel code block, base_engineer_rate = 150",
+          "provenance_label": "aspirational-unbased",
+          "source": "000_foundations/00_MEMORIES.md",
+          "value": "$810 billion annually (computed line: 180000 * 15 * 2000 * 150)"
+        }
+      ],
+      "id": "R-19",
+      "note": "Front-matter figures carried for completeness: neither is produced by the canonical formula (no T_traditional / T_enhanced pair is stated for them), and the Australia figure is in AUD with no conversion to the formula's USD example stated.",
+      "sources": [
+        "000_foundations/00_CONCEPTUAL_FRAMEWORKS.md",
+        "000_foundations/00_MEMORIES.md"
+      ]
+    },
+    {
+      "figure": null,
+      "form": "No-figure record: ETD named but never computed — protocol step Assess resource requirements and ETD potential; output etd-projection with value_generation_estimate; tool named quantum-etd-calculator, its arithmetic nowhere in the file",
+      "id": "R-20",
+      "note": "Recorded so the framework does not imply a calculator definition exists. Julia ETD calculator code artefacts exist elsewhere in the repo (W1 Julia inventory: 010_function-patterns/lib/etd_calculator.jl and commands/shared/etd_foundation.jl, dispositioned to crate qr-etd-core in W2 section 6); a code artefact is not a definition, and no definition is inferred from it here.",
+      "provenance_label": null,
+      "sources": [
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "figure": null,
+      "form": "Non-findings: OMEGAMETERING.md contains no ETD, no cost, no formula and no money/time units at all (a narrative around a dimensionless 11.7 reading with threshold bands); token_budgeting.md contains token-value formulas only, unconnected to ETD; level 04 has no ETD observed in the file as read (head plus completed tail)",
+      "id": "R-21",
+      "note": "Recorded so no ETD content is ever sourced from OMEGAMETERING.md and no token-value formula is presented as an ETD formula.",
+      "provenance_label": null,
+      "sources": [
+        "OMEGAMETERING.md",
+        "100_reference/token_budgeting.md",
+        "000_foundations/04_mature_trees_canopy_intelligence.md"
+      ]
+    }
+  ],
+  "referenced_files": [
+    {
+      "path": "000_foundations/00_CONCEPTUAL_FRAMEWORKS.md",
+      "required": true,
+      "role": "etd-formula-source"
+    },
+    {
+      "path": "000_foundations/01_seeds_quantum_genesis.md",
+      "required": false,
+      "role": "variant-and-self-label-source (R-01, R-02, R-07)"
+    },
+    {
+      "path": "000_foundations/meta/tag-registry.json",
+      "required": true,
+      "role": "tag-and-label-contract"
+    },
+    {
+      "path": "OMEGAMETERING.md",
+      "required": false,
+      "role": "checked-non-source (contains no ETD)"
+    }
+  ],
+  "remainders": [
+    "R-ETD (open): no cost-side ETD definition exists; cost_model stays null until the owner supplies one against requirements C1-C8."
+  ],
+  "schema_version": "1.0.0",
+  "tags_used": [
+    "protocol",
+    "intent",
+    "input",
+    "process",
+    "step",
+    "output",
+    "module-metadata",
+    "legal-disclaimer",
+    "status",
+    "metric",
+    "measurement-unit",
+    "scenario",
+    "provenance-label",
+    "etd-claims",
+    "claim",
+    "etd-calculation-framework",
+    "calculation-basis",
+    "fictional-example",
+    "etd-potential",
+    "etd-split",
+    "multidimensional-etd-model",
+    "etd-breakdown",
+    "discrete-etd-model",
+    "etd-calculation-methodology",
+    "holographic-multipliers",
+    "etd-consciousness-calculation",
+    "source-file",
+    "superseded-by"
+  ],
+  "tags_used_note": "Every tag above is defined in w2/tag-registry.json (to be copied to meta/tag-registry.json at build time). source-file is the provenance-pointer convention used in this node's provenance/referenced_files structure; superseded-by is registered for future corrections of this node and is unused in this draft. No tag is invented for this component.",
+  "variants": [
+    {
+      "basis": "Engineering hours saved x hourly rate x success rate multiplier",
+      "difference": "Adds a success-rate multiplier the canonical formula does not have.",
+      "example": {
+        "provenance_label": "speculative-fiction",
+        "statement": "1M hours saved x $150/hour x 2.5x multiplier = $375M",
+        "tag": "fictional-example"
+      },
+      "id": "V-01",
+      "source": "000_foundations/01_seeds_quantum_genesis.md",
+      "status": "not-the-definition",
+      "tag": "calculation-basis"
+    },
+    {
+      "basis": "Hours x $150 with stacked bonus multipliers (level 15: 253M hours toward $38B; level 16: 240M hours toward $36B)",
+      "difference": "Base shape is hours x rate; the stacked multipliers are not in the canonical formula.",
+      "id": "V-02",
+      "provenance_label": "aspirational-unbased",
+      "source": "000_foundations/15_double-dimensional-decentralisation.md; 000_foundations/16_gravimetric-computational-loops.md; 000_foundations/18_holonovel-tokenization.md",
+      "status": "not-the-definition",
+      "tags": [
+        "multidimensional-etd-model",
+        "etd-breakdown",
+        "discrete-etd-model",
+        "etd-calculation-methodology",
+        "holographic-multipliers"
+      ]
+    },
+    {
+      "basis": "Sum of platform revenues (hardware, subscriptions, API calls, licensing), labelled ETD by the source function calculate_meta_multiverse_consciousness_etd",
+      "difference": "A different quantity entirely: revenue, with no time inputs. See reconciliation record R-05.",
+      "id": "V-03",
+      "provenance_label": "aspirational-unbased",
+      "source": "000_foundations/19_meta-multiversing-mixed-reality.md",
+      "status": "not-the-definition",
+      "tag": "etd-consciousness-calculation"
+    }
+  ]
+}

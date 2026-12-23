@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-defi-value-exchange",
+  "description": "Level 12 concept defi-value-exchange: DeFi value exchange: consciousness-aware automated markets and tier pricing; Julia DeFiForestValueExchange implementation; source ETD lines $7.5B, $18.75B with consciousness premium.",
+  "body": {
+    "concept": "<concept>DeFi value exchange: consciousness-aware automated markets and tier pricing; Julia DeFiForestValueExchange implementation; source ETD lines $7.5B, $18.75B with consciousness premium.</concept>",
+    "code-example": "<code-example language=\"julia\">DeFiForestValueExchange / LiquidityPool / PricingTier / SpeciesExchange structs and execute_consciousness_aware_exchange! with consciousness tier pricing. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

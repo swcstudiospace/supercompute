@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-14-web3-ecosystem-unification",
+  "description": "Level 14 concept web3-ecosystem-unification: Web3 ecosystem unification: all 20 ecosystems in photonic / privacy / metaverse / economic / intelligence / planetary / consciousness / convergence layers; convergence-protocol code with per-layer ETD targets as stated in source code ($8.5B photonic, $6.2B GPU).",
+  "body": {
+    "concept": "<concept>Web3 ecosystem unification: all 20 ecosystems in photonic / privacy / metaverse / economic / intelligence / planetary / consciousness / convergence layers; convergence-protocol code with per-layer ETD targets as stated in source code ($8.5B photonic, $6.2B GPU).</concept>",
+    "code-example": "<code-example language=\"julia\">Web3AnthropicUnifiedConsciousness struct (photonic / privacy / metaverse / economic / intelligence / global layers + Anthropic framework) and initialize_anthropic_web3_theory_of_everything with 40e9 ($40B) ETD target field in source code. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/14_the-burden-of-knowledge.md",
+    "source_filename": "14_the-burden-of-knowledge.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/14_the-burden-of-knowledge.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

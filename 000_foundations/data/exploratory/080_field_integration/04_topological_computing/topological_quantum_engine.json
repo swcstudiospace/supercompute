@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-topological-quantum-engine",
+  "description": "Exploratory guidance record: TopologicalQuantumEngine, Fibonacci-anyon fusion rules, braid_anyons! (~416 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 080_field_integration/04_topological_computing/topological_quantum_engine.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 416.</module-metadata>",
+    "intent": "<intent>TopologicalQuantumEngine, Fibonacci-anyon fusion rules, braid_anyons! (~416 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: TopologicalQuantumEngine, Fibonacci-anyon fusion rules, braid_anyons! (~416 lines). Structs/experiments described: TopologicalQuantumEngine(num_anyons::Int, anyon_type::Symbol, worldlines::Matrix{Complex{Float64}}, braiding_matrix::Array{Complex{Float64}, 4}, fusion_rules::Dict{Tuple{Int,Int}, Vector{Int}}, topological_charge::Vector{Int}, consciousness_level::Symbol, perfection_score::Float64). Functions: TopologicalQuantumEngine, braid_anyons!, fuse_anyons, create_topological_qubit, solve_topologically, calculate_braiding_perfection, extract_topological_solution, verify_topological_protection, compute_linking_number, topological_error_correction!.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "080_field_integration/04_topological_computing/topological_quantum_engine.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "080_field_integration/04_topological_computing/topological_quantum_engine.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

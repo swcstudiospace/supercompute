@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-enhancement-strategies",
+  "description": "Level 12 concept enhancement-strategies: Enhancement strategies: quantum pattern focus, universal symbol anchoring, quantum indirection enhancement (YAML examples carried as code examples).",
+  "body": {
+    "concept": "<concept>Enhancement strategies: quantum pattern focus, universal symbol anchoring, quantum indirection enhancement (YAML examples carried as code examples).</concept>",
+    "enhancement-strategies": "<enhancement-strategies>Enhancement strategies as in source: quantum pattern focus (delta), universal symbol anchoring (omega), quantum indirection enhancement (omega) - YAML examples carried as code examples.</enhancement-strategies>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

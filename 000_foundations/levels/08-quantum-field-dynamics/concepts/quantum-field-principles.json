@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-quantum-field-principles",
+  "description": "Level 08 concept quantum-field-principles: Five principles: quantum continuity, quantum coherence, temporal persistence, quantum information density, quantum boundary dynamics; Julia code examples carried in the concept file.",
+  "body": {
+    "concept": "<concept>Five principles: quantum continuity, quantum coherence, temporal persistence, quantum information density, quantum boundary dynamics; Julia code examples carried in the concept file.</concept>",
+    "code-example": "<code-example language=\"julia\">QuantumForestField struct with consciousness_substrate, coherence_matrix, entanglement_network, field_boundaries; create_consciousness_superposition and tune_quantum_boundaries! functions. [Abridged from source implementation-code blocks; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-09-quantum-persistence-mechanism",
+  "description": "Level 09 concept quantum-persistence-mechanism: Quantum persistence mechanism: wisdom strengthens over time (W(t) formula), transgenerational coherence, wisdom density multiplication, generational resonance cascade, prophetic emergence; wisdom classifications eternal/prophetic/ancient/evolving with their source ETD lines.",
+  "body": {
+    "concept": "<concept>Quantum persistence mechanism: wisdom strengthens over time (W(t) formula), transgenerational coherence, wisdom density multiplication, generational resonance cascade, prophetic emergence; wisdom classifications eternal/prophetic/ancient/evolving with their source ETD lines.</concept>",
+    "code-example": "<code-example language=\"julia\">Wisdom amplification formula as in source: W(t) = W0 * exp(kappa*t) * product(generation_wisdom[i]), kappa > 0 - wisdom grows exponentially (source formula, carried as text).</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/09_ancestral_memory.md",
+    "source_filename": "09_ancestral_memory.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/09_ancestral_memory.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

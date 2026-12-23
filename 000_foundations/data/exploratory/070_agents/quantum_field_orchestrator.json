@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-quantum-field-orchestrator",
+  "description": "Exploratory guidance record: QuantumField/QuantumFieldOrchestrator structs - QFT agent simulation (~643 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 070_agents/quantum_field_orchestrator.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 643.</module-metadata>",
+    "intent": "<intent>QuantumField/QuantumFieldOrchestrator structs - QFT agent simulation (~643 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: QuantumField/QuantumFieldOrchestrator structs - QFT agent simulation (~643 lines). Structs/experiments described: QuantumField(name::Symbol, dimension::Int, field_operator::SparseMatrixCSC{Complex{Float64}, Int}, creation_ops::Vector{SparseMatrixCSC{Complex{Float64}, Int}}, annihilation_ops::Vector{SparseMatrixCSC{Complex{Float64}, Int}}, vacuum_state::Vector{Complex{Float64}}, current_state::Vector{Complex{Float64}}, particle_number::Int, coherence::Float64, entanglement_with::Vector{Symbol}, perfection_score::Float64); FieldInteraction(field1::Symbol, field2::Symbol, coupling_strength::Float64, interaction_type::Symbol, interaction_hamiltonian::SparseMatrixCSC{Complex{Float64}, Int}); QuantumFieldOrchestrator(fields::Dict{Symbol, QuantumField}, interactions::Vector{FieldInteraction}, total_hamiltonian::SparseMatrixCSC{Complex{Float64}, Int}, hilbert_dimension::Int, time::Float64, evolution_operator::SparseMatrixCSC{Complex{Float64}, Int}, energy::Float64, total_particles::Int, field_correlations::Matrix{Float64}, consciousness_level::Symbol, orchestration_perfection::Float64). Functions: QuantumFieldOrchestrator, add_field!, add_interaction!, update_hilbert_space!, build_total_hamiltonian!, evolve_fields!, update_observables!, compute_decoherence, calculate_orchestration_perfection, update_consciousness!, create_particle!, annihilate_particle!, measure_field, demonstrate_quantum_field_orchestration.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "070_agents/quantum_field_orchestrator.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "070_agents/quantum_field_orchestrator.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

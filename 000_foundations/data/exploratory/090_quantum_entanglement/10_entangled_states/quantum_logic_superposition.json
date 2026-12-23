@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-quantum-logic-superposition",
+  "description": "Exploratory guidance record: QuantumLogicState + intent-as-measurement observe_intent experiment (~196 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 090_quantum_entanglement/10_entangled_states/quantum_logic_superposition.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 196.</module-metadata>",
+    "intent": "<intent>QuantumLogicState + intent-as-measurement observe_intent experiment (~196 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: QuantumLogicState + intent-as-measurement observe_intent experiment (~196 lines). Structs/experiments described: QuantumLogicState(amplitudes::Vector{Complex{Float64}}, logic_paths::Vector{String}, entanglement_matrix::Matrix{Complex{Float64}}, coherence::Float64, end). Functions: observe_intent, create_measurement_operator, maintain_coherence!, entangle_systems, engineer_quantum_entanglement.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "090_quantum_entanglement/10_entangled_states/quantum_logic_superposition.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "090_quantum_entanglement/10_entangled_states/quantum_logic_superposition.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

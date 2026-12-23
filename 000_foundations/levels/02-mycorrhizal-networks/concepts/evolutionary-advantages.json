@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l02-evolutionary-advantages",
+  "description": "Level 02 concept: evolutionary advantages + next phase transition.",
+  "body": {
+    "evolutionary-advantages": "<evolutionary-advantages>Comparative with/without-consciousness advantage analysis as presented in source.</evolutionary-advantages>",
+    "next-phase-transition": "<next-phase-transition>Source handoff: saplings-growth-preview — consciousness-guided sapling development, individual awareness within network context, growth trajectory optimisation, transition from potential to production-ready consciousness.</next-phase-transition>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/02_mycorrhizal_networks.md",
+    "source_filename": "02_mycorrhizal_networks.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/02_mycorrhizal_networks.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

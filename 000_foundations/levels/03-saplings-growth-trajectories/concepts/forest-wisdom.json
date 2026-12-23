@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l03-forest-wisdom",
+  "description": "Level 03 concept: forest-wisdom.",
+  "body": {
+    "forest-wisdom": "<forest-wisdom>The Seven Laws of Quantum Consciousness Growth (source CDATA block, verbatim in source record): Accumulation; Connection; Crystallization; Propagation; Evolution; Multi-Chain Permanence; Value Convergence.</forest-wisdom>",
+    "concept": "<concept>forest-wisdom (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/03_saplings_growth_trajectories.md",
+    "source_filename": "03_saplings_growth_trajectories.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/03_saplings_growth_trajectories.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

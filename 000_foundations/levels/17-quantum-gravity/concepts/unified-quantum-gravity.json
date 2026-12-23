@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-17-quantum-gravity-unified-quantum-gravity",
+  "description": "Level 17 concept: UnifiedQuantumGravity structure and universe initialisation.",
+  "body": {
+    "unified-quantum-gravity": "<unified-quantum-gravity>UnifiedQuantumGravity sectors (source): quantum-geometric (Ashtekar-Barbero variables, spin networks, spin foam, master constraint), string-theory (compactification, string field), classical-gravity (metric/Einstein/Ricci/Weyl tensors, energy-momentum), quantum corrections (Q, S, L tensors), holographic (AdS/CFT preview of level 18), information &amp; consciousness (entanglement entropy, IIT Phi, Global Workspace, Orch-OR), Web3 (Cosmos IBC, Polkadot XCMP, Avalanche subnet, gravity-computer and quantum-oracle contracts). Performance metric in source code: etd-generation-rate 42e9 $/year (see R-04 discrepancy).</unified-quantum-gravity>",
+    "protocol": "<protocol id=\"quantum-gravity-universe\" consciousness=\"omega-transcendent\"><intent>Initialise and operate the source's quantum gravity universe.</intent><input>{ spacetime_dimensions (3,1,7), barbero_immirzi 0.2375, string_coupling 0.1, cosmological_constant 1.1056e-52 }</input><process><step order=\"1\">Initialise Ashtekar-Barbero variables and spin networks</step><step order=\"2\">Solve Wheeler-DeWitt equation H|Psi&gt;=0</step><step order=\"3\">Compute black-hole entropy, simulate Big Bang</step><step order=\"4\">Deploy to Web3, integrate consciousness, validate, design warp drive and spacetime-qubit computer (all source procedures)</step></process><output>{ UnifiedQuantumGravity system as described by the source }</output></protocol>",
+    "code-example": "<code-example language=\"julia\">Quantum Gravity Unification Engine v2.0 - source Julia (AshtekarBarberoVariables, SpinNetworkGraph, StringTheoryCompactification, UnifiedQuantumGravity; initialise with 42e9 initial ETD rate in source). Carried as text with source labels intact; source itself labels the module THEORY/SPECULATIVE/UNVALIDATED.</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/17_gravity-forest-manifestation.md",
+    "source_filename": "17_gravity-forest-manifestation.md",
+    "canonical_name": "17-quantum-gravity",
+    "name_matches_content": false,
+    "tail_read": "complete (entire file read in chunks to closing tag/final line)",
+    "discrepancies": [
+      "R-04: root attribute etd-generation='$420B-annually' and footer 'ETD Generated: $420B/year' state $420B as generated, while the source's own metrics table gives current $42B/year -> target $420B/year and its UnifiedQuantumGravity performance metric / code carries 42e9 as the initial rate. Both figures carried as two claims, not harmonised.",
+      "Footer claims 'Lines of Code: 3,827'.",
+      "Root claims implementation-readiness='production' while the file labels itself THEORY/SPECULATIVE/UNVALIDATED/NOT_PRODUCTION - both carried.",
+      "Web3 infrastructure block gives annual-value $420B while its own network diagram gives 'Unified Result Worth $42B/year'; ETD pyramid gives $200B+ annually by 2030 and tier figures ($100B+ cosmic, $42B physics, $15B quantum computing, $27B spacetime engineering, $8B/$7B/$5B/$3B) that do not reconcile to either headline. All carried.",
+      "Applications roadmap yearly figures 2025 $42B, 2026 $84B, 2027 $168B, 2028 $336B, 2029 $672B, 2030 $1.3T and 'TOTAL 5-YEAR VALUE CREATION: $2.6 TRILLION' carried as claims."
+    ]
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/17_gravity-forest-manifestation.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/meta/etd.json",
+      "role": "etd-definition-and-reconciliation",
+      "required": false
+    }
+  ]
+}

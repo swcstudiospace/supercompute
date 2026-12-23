@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-exploratory-lqg-spacetime-engine",
+  "description": "Exploratory guidance record: SpinNode/SpinEdge/LQGSpacetimeEngine spin-network simulation (~508 lines).",
+  "body": {
+    "module-metadata": "<module-metadata>Exploratory guidance record for 080_field_integration/05_loop_quantum_gravity/lqg_spacetime_engine.jl. Classification: EXPLORATORY (W1 inventory; W2 s6.3 - preserved as structured guidance, not rewritten as Rust, not deleted). Julia module: none (script). Source lines: 508.</module-metadata>",
+    "intent": "<intent>SpinNode/SpinEdge/LQGSpacetimeEngine spin-network simulation (~508 lines).</intent>",
+    "implementation": "<implementation>W1 inventory evidence: SpinNode/SpinEdge/LQGSpacetimeEngine spin-network simulation (~508 lines). Structs/experiments described: SpinNode(id::Int, spin::Float64, volume::Float64, connections::Vector{Int}); SpinEdge(source::Int, target::Int, spin::Float64, area::Float64); LQGSpacetimeEngine(nodes::Vector{SpinNode}, edges::Vector{SpinEdge}, holonomies::Dict{Tuple{Int,Int}, Matrix{Complex{Float64}}}, wilson_loops::Vector{Complex{Float64}}, hamiltonian_constraint::Function, consciousness_level::Symbol, perfection_score::Float64). Functions: LQGSpacetimeEngine, quantum_volume, quantum_area, calculate_holonomy!, compute_wilson_loop, hamiltonian_constraint_operator, evolve_geometry!, apply_pachner_move!, evolve_spins!, calculate_observables, calculate_geometric_perfection, solve_with_lqg.</implementation>",
+    "metric": "<metric>Key parameters (const declarations in source): none declared.</metric>",
+    "etd-claims": "<etd-claims>No monetary or ETD figure was found in the source by the converter's figure scan.</etd-claims>"
+  },
+  "provenance": {
+    "converted_from": "080_field_integration/05_loop_quantum_gravity/lqg_spacetime_engine.jl",
+    "conversion": "supercompute-foundations-upgrade W3 part D",
+    "method": "Full-source parse: leading specification docstring carried as the specification; module, exports, structs with fields, functions and constants extracted structurally; every monetary/ETD figure carries a provenance-label (aspirational-unbased unless the source itself labels it otherwise; labels never upgraded)."
+  },
+  "referenced_files": [
+    {
+      "path": "080_field_integration/05_loop_quantum_gravity/lqg_spacetime_engine.jl",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

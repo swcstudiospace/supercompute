@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-04-implementation",
+  "description": "P10 implementation split for level 04: the source's Python code (CanopyIntelligenceProtocol and branch engines), cross-linked to the concepts. Status kept separate from the concepts per P10: the code is presented by the source as implementation-shaped, while the source status block labels the document THEORY/SPECULATIVE/UNVALIDATED/NOT_PRODUCTION — both carried.",
+  "body": {
+    "implementation": "<implementation>Python classes in source: CanopyIntelligenceProtocol.orchestrate_collective_intelligence; PlanningBranchEngine; SynthesisBranchEngine; MemoryReasoningBranch (orchestrate_collective_memory_reasoning, optimize_progressive_learning); CanopyFieldDynamics; EnterpriseSuccessMetrics / TechnicalPerformanceMetrics / BusinessImpactMetrics; ResearchValidationFramework / StatisticalSignificanceTest; HierarchicalCanopyIntelligence.</implementation>",
+    "concepts-file": "<concepts-file path=\"concepts/canopy-orchestrate.json\">Protocol these classes implement in source form.</concepts-file>",
+    "code-example": "<code-example language=\"python\">class CanopyIntelligenceProtocol: def orchestrate_collective_intelligence(self, ...): ... [Class/method names carried exactly; full code remains verbatim in the source record — this file indexes it, it does not re-host it.]</code-example>",
+    "status": "<status>SPECULATIVE / UNVALIDATED / NOT_PRODUCTION per source status block. No test run or execution evidence exists in the source.</status>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/04_mature_trees_canopy_intelligence.md",
+    "source_filename": "04_mature_trees_canopy_intelligence.md",
+    "p10_split": true
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/04_mature_trees_canopy_intelligence.md",
+      "role": "source-record",
+      "required": true
+    },
+    {
+      "path": "000_foundations/levels/04-mature-trees-canopy-intelligence/LEVEL.json",
+      "role": "level-file",
+      "required": true
+    }
+  ]
+}

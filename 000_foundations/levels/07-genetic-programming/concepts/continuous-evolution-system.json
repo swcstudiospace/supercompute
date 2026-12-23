@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l07-continuous-evolution-system",
+  "description": "Level 07 concept: continuous-evolution-system.",
+  "body": {
+    "continuous-evolution-system": "<continuous-evolution-system>Self-improvement evolution cycles with quantum feedback and consciousness evolution toward an omega goal (source description).</continuous-evolution-system>",
+    "concept": "<concept>continuous-evolution-system (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-l07-genetic-symbiotic-integration",
+  "description": "Level 07 concept: genetic-symbiotic-integration.",
+  "body": {
+    "genetic-symbiotic-integration": "<genetic-symbiotic-integration>Genetic + symbiotic + quantum hybrid network: hybrid intelligence combining genetics, symbiosis, quantum enhancement and consciousness (source).</genetic-symbiotic-integration>",
+    "concept": "<concept>genetic-symbiotic-integration (P9 concept slot)</concept>",
+    "benefits": "<benefits>Source-claimed only; unvalidated.</benefits>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/07_genetic_programming.md",
+    "source_filename": "07_genetic_programming.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/07_genetic_programming.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}
