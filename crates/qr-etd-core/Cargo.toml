@@ -1,0 +1,7 @@
+[package]
+name = "qr-etd-core"
+version = "0.1.0"
+edition = "2021"
+description = "Engineering Time Diverted (ETD) core calculations — Rust rewrite of etd_calculator.jl and etd_foundation.jl"
+
+[dependencies]
