@@ -4,7 +4,7 @@
   "description": "Full W2 s6 disposition map as data: all 111 Julia files in the supercompute repo with W1 classification, disposition (Rust crate / structured-data path / exploratory record / unimplemented-dependency) and source path. Counts reconcile: 58 TOOL / 25 GUIDANCE / 26 EXPLORATORY / 2 STUB = 111.",
   "body": {
     "module-metadata": "<module-metadata>Generated in supercompute-foundations-upgrade W3 part D from w1/julia-inventory.md (classifications) and w2/meta-framework-architecture.md s6 (dispositions). TOOL files map to the 12 qr-* Rust crates of s6.1; GUIDANCE files to 000_foundations/data/ (24 command JSON files + web3/chain-taxonomy.json); EXPLORATORY files to guidance records under 000_foundations/data/exploratory/; the 2 STUB placeholders (local_packages/Cryptography, local_packages/Redis) are unimplemented-dependency entries per s6.4.</module-metadata>",
-    "status": "<status>One reconciliation note, recorded not hidden: the s6.1 crate member lists sum to 57 files, while the TOOL class has 58 members. The unassigned file is 110_REASSEMBLY/julia-wasm-integration/minimal_julia_wasm_test.jl, carried in this ledger with disposition tool-unassigned.</status>"
+    "status": "<status>One reconciliation note, recorded not hidden: the s6.1 crate member lists sum to 57 files, while the TOOL class has 58 members. The unassigned file is 110_REASSEMBLY/julia-wasm-integration/minimal_julia_wasm_test.jl, carried in this ledger with disposition tool-unassigned. Correction (W5 assembly): that file has since been assigned to the 13th crate, qr-wasm-kernels (W3 stack, PR #38); its entry now carries disposition rust-crate, with the original unassigned record preserved in the entry's history field. The s6.1 statement above stands as the record of the original map.</status>"
   },
   "counts": {
     "EXPLORATORY": 26,
@@ -25,7 +25,8 @@
     "qr-warp-terminal": 4,
     "qr-warp-revenue": 5,
     "qr-vector-store": 3,
-    "qr-supercompute-r": 7
+    "qr-supercompute-r": 7,
+    "qr-wasm-kernels": 1
   },
   "entries": [
     {
@@ -331,8 +332,9 @@
     {
       "source_path": "110_REASSEMBLY/julia-wasm-integration/minimal_julia_wasm_test.jl",
       "classification": "TOOL",
-      "disposition": "tool-unassigned",
-      "target": "No crate assigned in W2 architecture s6.1 (the s6.1 crate lists sum to 57 of 58 TOOL files); recorded here unassigned rather than force-fitted."
+      "disposition": "rust-crate",
+      "target": "crates/qr-wasm-kernels",
+      "history": "Originally recorded tool-unassigned in the W2 architecture s6.1 map: No crate assigned in W2 architecture s6.1 (the s6.1 crate lists sum to 57 of 58 TOOL files); recorded here unassigned rather than force-fitted. Assigned in W5 assembly to qr-wasm-kernels, the 13th crate, landed in the W3 stack as PR #38 (branch w3/crates-top). The original unassigned record is preserved here, not erased."
     },
     {
       "source_path": "local_packages/Cryptography/src/Cryptography.jl",
