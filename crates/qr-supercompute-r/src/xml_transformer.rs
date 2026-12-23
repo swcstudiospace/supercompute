@@ -34,7 +34,7 @@ pub const MAX_XML_DEPTH: usize = 128;
 pub fn parse_xml(input: &str) -> Result<XmlNode, XmlError> {
     let mut parser = Parser { bytes: input.as_bytes(), pos: 0 };
     parser.skip_misc();
-    let node = parser.parse_element()?;
+    let node = parser.parse_element(1)?;
     Ok(node)
 }
 
@@ -62,7 +62,10 @@ impl<'a> Parser<'a> {
         if self.pos == start { return Err(XmlError(format!("expected name at {}", self.pos))); }
         Ok(String::from_utf8_lossy(&self.bytes[start..self.pos]).to_string())
     }
-    fn parse_element(&mut self) -> Result<XmlNode, XmlError> {
+    fn parse_element(&mut self, depth: usize) -> Result<XmlNode, XmlError> {
+        if depth > MAX_XML_DEPTH {
+            return Err(XmlError(format!("xml nesting exceeds maximum depth {MAX_XML_DEPTH}")));
+        }
         if self.peek() != Some(b'<') { return Err(XmlError(format!("expected '<' at {}", self.pos))); }
         self.pos += 1;
         let name = self.read_name()?;
@@ -109,7 +112,7 @@ impl<'a> Parser<'a> {
             } else if self.starts_with("<!--") {
                 self.skip_misc();
             } else if self.peek() == Some(b'<') {
-                children.push(self.parse_element()?);
+                children.push(self.parse_element(depth + 1)?);
             } else {
                 let start = self.pos;
                 while let Some(b) = self.peek() { if b == b'<' { break; } self.pos += 1; }
@@ -330,6 +333,18 @@ mod tests {
         assert_eq!(calculate_xml_depth(&root), 3);
         let vf = find_first(&root, "validation-framework").unwrap();
         assert_eq!(vf.text, "Statistical Monte Carlo");
+    }
+
+    #[test]
+    fn parser_enforces_max_depth() {
+        let nested = |depth: usize| format!("{}{}", "<a>".repeat(depth), "</a>".repeat(depth));
+        assert!(parse_xml(&nested(MAX_XML_DEPTH)).is_ok());
+        assert!(parse_xml(&nested(MAX_XML_DEPTH + 1)).is_err());
+        assert!(parse_xml(&nested(MAX_XML_DEPTH * 80)).is_err());
+        let engine = XmlTransformationEngine::default();
+        let v = validate_xml_input(&engine, &nested(MAX_XML_DEPTH + 1));
+        assert!(!v.is_valid);
+        assert!(v.errors.iter().any(|e| e.contains("maximum depth")));
     }
 
     #[test]

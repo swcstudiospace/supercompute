@@ -1,38 +1,208 @@
 {
-  "briefHash": "e19c5de3c9b90b8ad121a700dff43cc3e2623ac02b260448c888874993a2a2a4",
+  "briefHash": "56550b5d896e9e78fc134c9736d75fc1868aebc71f087b7f7f933c480ad8a9c3",
   "verdict": {
-    "briefHash": "e19c5de3c9b90b8ad121a700dff43cc3e2623ac02b260448c888874993a2a2a4",
+    "briefHash": "56550b5d896e9e78fc134c9736d75fc1868aebc71f087b7f7f933c480ad8a9c3",
     "repo": "swcstudiospace/supercompute",
-    "pr": 39,
-    "headSha": "17db8db6cb56631b8b9c10ca12d09dde72f89117",
+    "pr": 38,
+    "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
     "round": 1,
     "score": {
-      "score": 4,
+      "score": 0,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 0,
-      "openMinors": 0,
+      "openMajors": 6,
+      "openMinors": 3,
       "openNits": 0,
-      "minorDeduction": 0,
-      "caps": [
-        "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
-      ],
+      "minorDeduction": 1.5,
+      "caps": [],
       "missingStages": [
         "incumbent"
       ],
       "stagesComplete": false
     },
-    "findings": [],
+    "findings": [
+      {
+        "id": "F-1",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-supercompute-r/src/xml_transformer.rs defines MAX_XML_DEPTH but never enforces it: parse_element, count_elements, calculate_xml_depth and find_all recurse without depth limits, so untrusted deeply ",
+        "body": "qr-supercompute-r/src/xml_transformer.rs defines MAX_XML_DEPTH but never enforces it: parse_element, count_elements, calculate_xml_depth and find_all recurse without depth limits, so untrusted deeply nested XML can overflow the stack (DoS).",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-2",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-supercompute-r/src/xml_transformer.rs attribute parsing accepts any character as the quote (no check for \" or ') and parse_xml ignores trailing content after the root element, so malformed XML is m",
+        "body": "qr-supercompute-r/src/xml_transformer.rs attribute parsing accepts any character as the quote (no check for \" or ') and parse_xml ignores trailing content after the root element, so malformed XML is mis-parsed/accepted instead of rejected.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-warp-revenue/src/value_maximizer.rs find_similar_commands uses pattern string length as the hash (pattern_hash = symbol.len()); omega/basic (both 5) and quantum/analyze (both 7) collide, returning ",
+        "body": "qr-warp-revenue/src/value_maximizer.rs find_similar_commands uses pattern string length as the hash (pattern_hash = symbol.len()); omega/basic (both 5) and quantum/analyze (both 7) collide, returning false similar commands.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-4",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-warp-terminal/src/warp_speed_terminal.rs generate_pareto_lang emits .p/field.resonate at OMEGA but execute_command only handles reflect/fork/anchor/quantum, so generated field (and collapse/shell/t",
+        "body": "qr-warp-terminal/src/warp_speed_terminal.rs generate_pareto_lang emits .p/field.resonate at OMEGA but execute_command only handles reflect/fork/anchor/quantum, so generated field (and collapse/shell/trace/memory/loop/vector) commands error as unknown.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-5",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-rainforest-core/src/rainforest_core.rs promote_to_tree wallet_address is documented as 40 hex chars but digest_hex returns 32 hex chars, so format!(\"0x{}\", &digest[..40.min(digest.len())]) yields a",
+        "body": "qr-rainforest-core/src/rainforest_core.rs promote_to_tree wallet_address is documented as 40 hex chars but digest_hex returns 32 hex chars, so format!(\"0x{}\", &digest[..40.min(digest.len())]) yields a 34-char wallet instead of 42 chars.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-6",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "qr-warp-revenue/src/revenue_science.rs normalize_features, handle_missing_values and calculate_correlation_matrix index r[c] without ragged-row validation, panicking on inconsistent row lengths instea",
+        "body": "qr-warp-revenue/src/revenue_science.rs normalize_features, handle_missing_values and calculate_correlation_matrix index r[c] without ragged-row validation, panicking on inconsistent row lengths instead of returning an error.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-7",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-supercompute-r/src/etd_validator.rs",
+          "lineStart": 365,
+          "side": "RIGHT"
+        },
+        "title": "ETD validation is provenance-blind: is_validated is decided from confidence, risk count and significance only, never from ProvenanceLabel::Measured. A speculative-fiction or aspirational-unbased claim",
+        "body": "ETD validation is provenance-blind: is_validated is decided from confidence, risk count and significance only, never from ProvenanceLabel::Measured. A speculative-fiction or aspirational-unbased claim can therefore be marked validated and counted in validation statistics as if it were a measured measurement. Combined with the synthetic fallback benchmark (generate_benchmark_data) when no historical series is supplied, an attacker can obtain a validated fictional ETD claim and have downstream consumers trust the boolean while the label is ignored.\n\nChain: 1. Attacker submits EtdClaim with provenance=SpeculativeFiction/AspirationalUnbased, amount near the generated benchmark mean and a dimensional factor such as 11.0. 2. validate_etd_claim falls back to deterministic synthetic benchmark data, passes sanity checks and accumulates confidence via statistical, multidimensional and Monte-Carlo phases. 3. make_validation_decision sets is_validated=true based only on confidence/risk/significance thresholds, without checking provenance. 4. The result is pushed to validation_history and reported via generate_validation_report/get_validation_statistics as a validated claim, letting fabricated ETD value be presented as validated revenue/ETD.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: demonstrate_capabilities in crates/qr-supercompute-r/src/lib.rs runs a Hypothetical claim through the same validation entry point and records it in history, demonstrating non-measured claims are treated as validatable, while generate_validation_report emits provenance as a separate string field from is_validated.\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-8",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-warp-terminal/src/dual_terminal_identity.rs",
+          "lineStart": 35,
+          "side": "RIGHT"
+        },
+        "title": "Privileged user profiles and revenue multipliers are derived from untrusted substring matching on attacker-controlled identity strings. Any user whose ID contains oveshen, kev or ryan receives that na",
+        "body": "Privileged user profiles and revenue multipliers are derived from untrusted substring matching on attacker-controlled identity strings. Any user whose ID contains oveshen, kev or ryan receives that named user's defaults, and any revenue identity containing omega or premium receives a revenue multiplier. No authentication or canonical identity check exists before DualTerminalManager or RevenueTerminal creation.\n\nChain: 1. Attacker registers/claims an identity containing oveshen and omega. 2. get_user_defaults returns the Omega profile with highest consciousness level, skill rating 1.0 and premium revenue goals, and get_user_revenue_multiplier returns 2.0. 3. initialize_dual_terminals/initialize_revenue_terminal build terminals from that identity, enabling high consciousness multipliers, collaboration bonuses and production amplifiers. 4. execute_revenue_command/calculate_production_etd accrue inflated ETD, crossing nft_creation_threshold and revenue projections, yielding financial credit/mint eligibility the user would not have as a generic Beta user.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: get_user_revenue_multiplier and determine_user_specializations in crates/qr-warp-revenue/src/warp_speed_revenue.rs independently apply the same substring rule on the same identity string (omega->2.0, premium->1.5, quantum/omega->quantum_consciousness), compounding the dual-terminal profile privilege.\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-9",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "02a7568bdf84d1f722c8817e1580ffac5a9ad068",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-supercompute-r/src/xml_transformer.rs",
+          "lineStart": 31,
+          "side": "RIGHT"
+        },
+        "title": "The XML parser defines MAX_XML_DEPTH=128 supposedly to prevent stack overflow from untrusted deeply nested XML, but the parser never enforces it. parse_element is unbounded recursion and the full tran",
+        "body": "The XML parser defines MAX_XML_DEPTH=128 supposedly to prevent stack overflow from untrusted deeply nested XML, but the parser never enforces it. parse_element is unbounded recursion and the full transform path calls parse_xml directly without validate_xml_input or any size/depth gate, so deeply nested XML can exhaust the stack and crash the process.\n\nChain: 1. Untrusted XML is intended to reach POST /api/xml/transform (route table in web_interface.rs) and SupercomputeRApp::transform_xml_data. 2. transform_to_data_science_format calls parse_xml directly without the size check in validate_xml_input and without any depth limit. 3. parse_element recursively descends per nesting level with no depth parameter, so input with tens/hundreds of thousands of nested elements overflows the stack. 4. count_elements/calculate_xml_depth recurse over the parsed tree as a second recursive sink. Impact is remote denial of service/crash of the embedding service.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: MAX_XML_DEPTH const exists with the explicit rationale of rejecting deeply nested XML to avoid stack overflow, but no reference to it appears in parse_xml/Parser/parse_element, and web_interface.rs exposes the XML transform endpoint expecting external XML input.\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      }
+    ],
     "stageRuns": [
       {
         "stage": "kb-context",
         "status": "ran",
-        "detail": "3 parts across 5 files"
+        "detail": "6 parts across 28 files"
       },
       {
         "stage": "ember",
         "status": "ran",
-        "detail": "score 5 confidence 0.95"
+        "detail": "score 3 confidence 0.85"
       },
       {
         "stage": "claude",
@@ -42,7 +212,7 @@
       {
         "stage": "security",
         "status": "ran",
-        "detail": "0 trio findings"
+        "detail": "3 trio findings"
       },
       {
         "stage": "sca",
@@ -52,17 +222,17 @@
       {
         "stage": "opengrep",
         "status": "ran",
-        "detail": "0 finding(s) from 0 match(es) on added lines (5 file(s) scanned, engine cache)"
+        "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine cache)"
       },
       {
         "stage": "ai-security",
         "status": "ran",
-        "detail": "0 AI finding(s) after ceiling enforcement"
+        "detail": "3 AI finding(s) after ceiling enforcement"
       },
       {
         "stage": "adversary",
-        "status": "ran",
-        "detail": "0 refutation runs"
+        "status": "failed",
+        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/supercompute/supercompute (cwd default)\nmuse: warning: rules file at /home/runner/work/supercompute/supercompute/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project rules\nmuse: Age)"
       }
     ],
     "panelComplete": false,
@@ -161,33 +331,31 @@
         }
       ]
     },
-    "synthesisAt": 1798063632616,
-    "signature": "84c50ca6703effa5d8aaf1130ceada4976da0850b8296fb171d5044538abbe6e"
+    "synthesisAt": 1798063895207,
+    "signature": "2f1fb9fb7821c10952f3527889adda09a42fb8ac17270ed3a574d52f41f3dc63"
   },
   "panelScore": {
-    "score": 4,
+    "score": 0,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 0,
-    "openMinors": 0,
+    "openMajors": 6,
+    "openMinors": 3,
     "openNits": 0,
-    "minorDeduction": 0,
-    "caps": [
-      "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
-    ],
+    "minorDeduction": 1.5,
+    "caps": [],
     "missingStages": [
       "incumbent"
     ],
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 3.5,
+    "score": 2.5,
     "rubricVersion": "v2",
     "openBlockers": 0,
     "openMajors": 1,
-    "openMinors": 1,
+    "openMinors": 3,
     "openNits": 0,
-    "minorDeduction": 0.5,
+    "minorDeduction": 1.5,
     "caps": [],
     "missingStages": [],
     "stagesComplete": true
@@ -205,20 +373,32 @@
     {
       "stage": "opengrep",
       "status": "ran",
-      "detail": "0 finding(s) from 0 match(es) on added lines (5 file(s) scanned, engine pinned-download)"
+      "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine pinned-download)"
     },
     {
       "stage": "ai-security",
       "status": "ran",
-      "detail": "0 AI finding(s) after ceiling enforcement"
+      "detail": "3 AI finding(s) after ceiling enforcement"
     }
   ],
   "diff": {
     "agreed": [],
-    "panelOnly": [],
+    "panelOnly": [
+      "crates/qr-supercompute-r/src/etd_validator.rs|security|ETD validation is provenance-blind: is_validated is decided from confidence, risk count and significance only, never fro",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|The XML parser defines MAX_XML_DEPTH=128 supposedly to prevent stack overflow from untrusted deeply nested XML, but the ",
+      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Privileged user profiles and revenue multipliers are derived from untrusted substring matching on attacker-controlled id",
+      "|correctness|qr-rainforest-core/src/rainforest_core.rs promote_to_tree wallet_address is documented as 40 hex chars but digest_hex re",
+      "|correctness|qr-supercompute-r/src/xml_transformer.rs attribute parsing accepts any character as the quote (no check for \" or ') and ",
+      "|correctness|qr-supercompute-r/src/xml_transformer.rs defines MAX_XML_DEPTH but never enforces it: parse_element, count_elements, cal",
+      "|correctness|qr-warp-revenue/src/revenue_science.rs normalize_features, handle_missing_values and calculate_correlation_matrix index ",
+      "|correctness|qr-warp-revenue/src/value_maximizer.rs find_similar_commands uses pattern string length as the hash (pattern_hash = symb",
+      "|correctness|qr-warp-terminal/src/warp_speed_terminal.rs generate_pareto_lang emits .p/field.resonate at OMEGA but execute_command on"
+    ],
     "incumbentOnly": [
-      ".muse-review-artifacts/shadow-1.json|pattern-consistency|Stale CI review artifact for PR 32 (pr: 32, headSha b7823f45239be33812a171ce7e3ea4b399251533) is committed in PR 39 (hea",
-      "000_foundations/meta/cognitiveos.json|correctness|Canonical name for ordinal 19 is 19-multiverse-metaverse in module_level_mapping (and in body.workflow), but FRAMEWORK.j"
+      "crates/qr-rainforest-core/src/demonstration_learning.rs|security|Non-cryptographic digest used as demonstration proof_hash with ambiguous concatenation allows proof forgery. create_demo",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|MAX_XML_DEPTH (128) is defined as the parser's nesting limit but never checked — Parser::parse_element recurses unbounde",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Unused MAX_XML_DEPTH limit with unbounded recursive XML parsing enables stack-exhaustion DoS. parse_element recurses per",
+      "crates/qr-warp-revenue/src/warp_speed_revenue.rs|security|Substring-trusted user identity enables privilege escalation and ETD/revenue inflation across qr-warp-revenue and qr-war"
     ]
   },
   "perLens": [
@@ -231,9 +411,9 @@
     },
     {
       "lens": "ember",
-      "raised": 0,
+      "raised": 6,
       "matched": 0,
-      "precision": 1,
+      "precision": 0,
       "recall": 0
     },
     {
@@ -245,9 +425,9 @@
     },
     {
       "lens": "security",
-      "raised": 0,
+      "raised": 3,
       "matched": 0,
-      "precision": 1,
+      "precision": 0,
       "recall": 0
     },
     {
@@ -259,7 +439,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-39-17db8db6cb56",
+    "runId": "ci-swcstudiospace/supercompute-38-02a7568bdf84",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }
