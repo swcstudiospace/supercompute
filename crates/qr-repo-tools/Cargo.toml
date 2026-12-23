@@ -1,0 +1,7 @@
+[package]
+name = "qr-repo-tools"
+version = "0.1.0"
+edition = "2021"
+description = "Repository text-transformation and verification tools — Rust rewrite of the agent→programmer and Julia-conversion Julia scripts"
+
+[dependencies]

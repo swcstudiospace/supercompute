@@ -1,0 +1,11 @@
+[package]
+name = "qr-command-runtime"
+version = "0.1.0"
+edition = "2021"
+description = "Command runtime: Claude adapter, Warp-Speed commands, SDLC types, team protocols and enterprise utilities — Rust rewrite of the 010_function-patterns agent_adapters/commands Julia modules"
+
+[dependencies]
+qr-etd-core = { path = "../qr-etd-core" }
+qr-protocol = { path = "../qr-protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
