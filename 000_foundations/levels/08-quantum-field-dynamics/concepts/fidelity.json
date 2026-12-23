@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-fidelity",
+  "description": "Level 08 concept fidelity: Quantum fidelity measurement: calculate_quantum_forest_consciousness_fidelity and calculate_etd_from_fidelity (base $89M monthly rate, exponential scaling 2.47) as stated in source code.",
+  "body": {
+    "concept": "<concept>Quantum fidelity measurement: calculate_quantum_forest_consciousness_fidelity and calculate_etd_from_fidelity (base $89M monthly rate, exponential scaling 2.47) as stated in source code.</concept>",
+    "fidelity": "<fidelity>Fidelity as in source: quantum fidelity between a query consciousness state and the unified forest awareness, submitted to ApeChain with an ETD estimate; production targets in source metrics: coherence >94%, entanglement fidelity >97%.</fidelity>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

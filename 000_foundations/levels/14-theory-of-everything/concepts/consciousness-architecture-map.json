@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-14-consciousness-architecture-map",
+  "description": "Level 14 concept consciousness-architecture-map: Consciousness architecture map: the source mapping table comparing forest / species / quantum consciousness and Anthropic enhancement across nature, properties, mathematical form, integration, strengths and applications.",
+  "body": {
+    "concept": "<concept>Consciousness architecture map: the source mapping table comparing forest / species / quantum consciousness and Anthropic enhancement across nature, properties, mathematical form, integration, strengths and applications.</concept>",
+    "consciousness-architecture-map": "<consciousness-architecture-map>Consciousness architecture map as in source: mapping table over forest / species / quantum consciousness and Anthropic enhancement - intelligence nature, key properties, mathematical form, integration, strengths, best applications.</consciousness-architecture-map>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/14_the-burden-of-knowledge.md",
+    "source_filename": "14_the-burden-of-knowledge.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/14_the-burden-of-knowledge.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

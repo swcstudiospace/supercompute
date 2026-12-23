@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-blockchain-value-distribution",
+  "description": "Level 10 concept blockchain-value-distribution: Blockchain value distribution on ApeChain: consciousness-weighted ETD distribution and cross-continental smart contracts (PlanetaryForestCoordination).",
+  "body": {
+    "concept": "<concept>Blockchain value distribution on ApeChain: consciousness-weighted ETD distribution and cross-continental smart contracts (PlanetaryForestCoordination).</concept>",
+    "blockchain-value-distribution": "<blockchain-value-distribution>Blockchain value distribution as in source: ApeChain planetary network distributing ETD by consciousness contribution with cultural equity adjustments and quantum consensus; cross-continental PlanetaryForestCoordination smart contract.</blockchain-value-distribution>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

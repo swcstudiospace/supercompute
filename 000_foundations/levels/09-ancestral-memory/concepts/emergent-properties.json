@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-09-emergent-properties",
+  "description": "Level 09 concept emergent-properties: Emergent properties: self-organisation, quantum criticality, symbolic processing (source emergent-properties block).",
+  "body": {
+    "concept": "<concept>Emergent properties: self-organisation, quantum criticality, symbolic processing (source emergent-properties block).</concept>",
+    "emergent-properties": "<emergent-properties>Emergent properties as in source: self-organisation (spontaneous clustering into value-generating attractors), quantum criticality (optimal state between temporal order and ancestral chaos), symbolic processing (deep-time abstraction, cross-generational induction, quantum symbolic binding, prophetic symbol synthesis).</emergent-properties>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/09_ancestral_memory.md",
+    "source_filename": "09_ancestral_memory.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/09_ancestral_memory.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

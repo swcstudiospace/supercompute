@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-08-weavevm-eternal-storage",
+  "description": "Level 08 concept weavevm-eternal-storage: WeaveVM eternal storage of quantum field states on Arweave; Julia WeaveVMQuantumField implementation; source ETD line 25M hours/year x $150 = $3.75B.",
+  "body": {
+    "concept": "<concept>WeaveVM eternal storage of quantum field states on Arweave; Julia WeaveVMQuantumField implementation; source ETD line 25M hours/year x $150 = $3.75B.</concept>",
+    "code-example": "<code-example language=\"julia\">WeaveVMQuantumField / ArweaveBlock structs and store_quantum_field! (permanent Arweave snapshot, ETD from eternal availability). Source diagram ETD line: 25M hours/year x $150 = $3.75B. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/08_quantum_fields.md",
+    "source_filename": "08_quantum_fields.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/08_quantum_fields.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

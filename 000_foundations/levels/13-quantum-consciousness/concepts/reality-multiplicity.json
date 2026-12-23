@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-13-reality-multiplicity",
+  "description": "Level 13 concept reality-multiplicity: Reality multiplicity: multidimensional observer architecture, complexity scaling, business implications matrix (multi-reality optimisation, observer-dependent value, reality arbitrage, consciousness-as-service).",
+  "body": {
+    "concept": "<concept>Reality multiplicity: multidimensional observer architecture, complexity scaling, business implications matrix (multi-reality optimisation, observer-dependent value, reality arbitrage, consciousness-as-service).</concept>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/13_quantum_consciousness.md",
+    "source_filename": "13_quantum_consciousness.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/13_quantum_consciousness.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-theta-global-delivery",
+  "description": "Level 12 concept theta-global-delivery: Theta global delivery: consciousness-aware translation CDN, 12,000 edge nodes; Julia ThetaUniversalTranslationCDN implementation; source ETD lines 75M hours/year x $150 = $11.25B, $28.125B with 2.5x consciousness multiplier.",
+  "body": {
+    "concept": "<concept>Theta global delivery: consciousness-aware translation CDN, 12,000 edge nodes; Julia ThetaUniversalTranslationCDN implementation; source ETD lines 75M hours/year x $150 = $11.25B, $28.125B with 2.5x consciousness multiplier.</concept>",
+    "code-example": "<code-example language=\"julia\">ThetaUniversalTranslationCDN / ThetaEdgeNode / TranslationProcessingCenter structs and deliver_universal_translation! with 2.5x delta consciousness multiplier in source. [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

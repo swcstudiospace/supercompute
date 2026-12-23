@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-09-weavevm-eternal-storage",
+  "description": "Level 09 concept weavevm-eternal-storage: WeaveVM eternal ancestral storage on Arweave; Julia WeaveVMAncestralMemory implementation; source ETD line 50M hours/year x $150 = $7.5B.",
+  "body": {
+    "concept": "<concept>WeaveVM eternal ancestral storage on Arweave; Julia WeaveVMAncestralMemory implementation; source ETD line 50M hours/year x $150 = $7.5B.</concept>",
+    "code-example": "<code-example language=\"julia\">WeaveVMAncestralMemory / WisdomPattern / ArweaveProof structs and store_ancestral_wisdom! (WeaveVM store with Type/Generation/Coherence tags, ETD from eternal preservation). [Abridged; full code in source record.]</code-example>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/09_ancestral_memory.md",
+    "source_filename": "09_ancestral_memory.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/09_ancestral_memory.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-boundary-dynamics",
+  "description": "Level 10 concept boundary-dynamics: Boundary dynamics: continental boundary configuration balancing global integration with cultural preservation (permeability alpha to omega).",
+  "body": {
+    "concept": "<concept>Boundary dynamics: continental boundary configuration balancing global integration with cultural preservation (permeability alpha to omega).</concept>",
+    "boundary-dynamics": "<boundary-dynamics>Boundary dynamics as in source: continental boundary configuration controlling consciousness flow across cultural and geographic barriers - isolated (alpha), selective exchange (delta), full integration (omega).</boundary-dynamics>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

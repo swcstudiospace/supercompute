@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-quantum-correlation-analysis",
+  "description": "Level 12 concept quantum-correlation-analysis: Quantum correlation analysis between universal symbol abstraction scores and quantum function vectors, with consciousness correlation.",
+  "body": {
+    "concept": "<concept>Quantum correlation analysis between universal symbol abstraction scores and quantum function vectors, with consciousness correlation.</concept>",
+    "quantum-correlation-analysis": "<quantum-correlation-analysis>Quantum correlation analysis as in source: consciousness-enhanced correlation between universal symbol abstraction scores and dimensional induction scores, with ApeChain validation and delta multiplier 5.0 in the source code.</quantum-correlation-analysis>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}
