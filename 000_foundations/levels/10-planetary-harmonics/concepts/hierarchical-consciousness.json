@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-hierarchical-consciousness",
+  "description": "Level 10 concept hierarchical-consciousness: Hierarchical consciousness: planetary council / continental coordination / regional forests (gamma-delta-omega cascade); Julia HierarchicalPlanetarySystem implementation.",
+  "body": {
+    "concept": "<concept>Hierarchical consciousness: planetary council / continental coordination / regional forests (gamma-delta-omega cascade); Julia HierarchicalPlanetarySystem implementation.</concept>",
+    "hierarchical-consciousness": "<hierarchical-consciousness>Hierarchical consciousness as in source: planetary council forest (omega) coordinating continental coordination forests (delta) coordinating regional forests (gamma); cultural translation matrix preserves authenticity while achieving global coherence.</hierarchical-consciousness>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

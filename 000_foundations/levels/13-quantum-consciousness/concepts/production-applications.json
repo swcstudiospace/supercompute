@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-13-production-applications",
+  "description": "Level 13 concept production-applications: Production applications: multi-reality optimisation systems, quantum reality portfolio management, consciousness-as-service models; source profit-target $15B+ annual through multi-reality systems.",
+  "body": {
+    "concept": "<concept>Production applications: multi-reality optimisation systems, quantum reality portfolio management, consciousness-as-service models; source profit-target $15B+ annual through multi-reality systems.</concept>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/13_quantum_consciousness.md",
+    "source_filename": "13_quantum_consciousness.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/13_quantum_consciousness.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

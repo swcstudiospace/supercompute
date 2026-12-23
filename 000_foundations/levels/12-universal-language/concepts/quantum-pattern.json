@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-12-quantum-pattern",
+  "description": "Level 12 concept quantum-pattern: Quantum pattern records: pattern examples with dimensional instances, ETD values and consciousness multipliers as stated in the source YAML examples.",
+  "body": {
+    "concept": "<concept>Quantum pattern records: pattern examples with dimensional instances, ETD values and consciousness multipliers as stated in the source YAML examples.</concept>",
+    "quantum-pattern": "<quantum-pattern>Quantum pattern records as in source YAML examples: apex-botanical-apex and apex-canopy-canopy patterns with dimensional instances, ETD values (1247.3 / 1189.7 / 1356.8) and consciousness multipliers (3.5 / 3.2 / 4.1) as stated.</quantum-pattern>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/12_heuristics.md",
+    "source_filename": "12_heuristics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/12_heuristics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}

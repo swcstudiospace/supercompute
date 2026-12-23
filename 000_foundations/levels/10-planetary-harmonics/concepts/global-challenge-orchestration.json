@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qr-level-10-global-challenge-orchestration",
+  "description": "Level 10 concept global-challenge-orchestration: Global challenge orchestration: multi-continental crisis response, knowledge-augmented intelligence, planetary reasoning networks.",
+  "body": {
+    "concept": "<concept>Global challenge orchestration: multi-continental crisis response, knowledge-augmented intelligence, planetary reasoning networks.</concept>",
+    "global-challenge-orchestration": "<global-challenge-orchestration>Global challenge orchestration as in source: multi-continental crisis response, knowledge-augmented planetary intelligence, planetary reasoning networks.</global-challenge-orchestration>"
+  },
+  "provenance": {
+    "converted_from": "000_foundations/10_planetary_harmonics.md",
+    "source_filename": "10_planetary_harmonics.md"
+  },
+  "referenced_files": [
+    {
+      "path": "000_foundations/10_planetary_harmonics.md",
+      "role": "source-record",
+      "required": true
+    }
+  ]
+}
