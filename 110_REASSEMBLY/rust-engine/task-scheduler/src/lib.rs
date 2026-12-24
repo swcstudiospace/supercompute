@@ -398,7 +398,7 @@ impl Scheduler {
                         }
                     });
                     attempts.insert(handle.id(), (id.clone(), attempt));
-                    state.running.insert(id, handle);
+                    state.running.insert(id, handle.abort_handle());
                 }
             }
             let Some(joined) = flights.join_next_with_id().await else {

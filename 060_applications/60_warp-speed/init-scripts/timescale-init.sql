@@ -104,7 +104,7 @@ SELECT add_retention_policy('quantum_metrics.training_metrics', INTERVAL '90 day
 
 -- Create user for application access
 \getenv app_password WARPSPEED_APP_PASSWORD
-\if :{?app_password}
+\if :'app_password' <> ''
 \else
   DO $$ BEGIN RAISE EXCEPTION 'WARPSPEED_APP_PASSWORD must be set'; END $$;
 \endif
