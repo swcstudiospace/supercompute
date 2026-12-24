@@ -342,9 +342,8 @@ jobs:
           MUSE_PANEL_SECRET: ${{ secrets.MUSE_PANEL_SECRET }}
         run: |
           set -euo pipefail
-          # cwd is the PR tree. Without these flags Bun takes that tree's config into this step:
-          # bunfig.toml (a `preload` entry would run with every secret above), .env files and
-          # tsconfig.json (whose `paths` could redirect the driver's imports).
+          # cwd is the PR tree, whose bunfig.toml (`preload` runs code) and .env files Bun would load
+          # into this step beside every secret above. --config names an empty bunfig.toml instead,
+          # --env-file=/dev/null skips the .env files and --no-install stops Bun fetching packages.
           : > "$RUNNER_TEMP/bunfig.toml"
-          bun --config="$RUNNER_TEMP/bunfig.toml" --env-file=/dev/null --no-install \
-            --tsconfig-override="$GITHUB_WORKSPACE/.muse-reviewer/tsconfig.json" ./.muse-reviewer/src/ship/muse-ci.ts
+          bun --config="$RUNNER_TEMP/bunfig.toml" --env-file=/dev/null --no-install ./.muse-reviewer/src/ship/muse-ci.ts
