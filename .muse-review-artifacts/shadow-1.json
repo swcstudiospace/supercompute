@@ -1,130 +1,38 @@
 {
-  "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
+  "briefHash": "157c79ccc8a4d9d47d8b797b5bf776d63b2358b5f4cbd6f18def574fbcd0ff28",
   "verdict": {
-    "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
+    "briefHash": "157c79ccc8a4d9d47d8b797b5bf776d63b2358b5f4cbd6f18def574fbcd0ff28",
     "repo": "swcstudiospace/supercompute",
-    "pr": 38,
-    "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+    "pr": 43,
+    "headSha": "a3fcb9f3b31540f1680351d8706cd72a29c780be",
     "round": 1,
     "score": {
-      "score": 1,
+      "score": 4,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 3,
-      "openMinors": 2,
+      "openMajors": 0,
+      "openMinors": 0,
       "openNits": 0,
-      "minorDeduction": 1,
-      "caps": [],
+      "minorDeduction": 0,
+      "caps": [
+        "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
+      ],
       "missingStages": [
         "incumbent"
       ],
       "stagesComplete": false
     },
-    "findings": [
-      {
-        "id": "F-1",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), ",
-        "body": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), so x=[[1.0,2.0],[1.0]] panics instead of returning Err",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-2",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores no",
-        "body": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores non-measured claims as Measured; make_validation_decision ignores provenance, so a hypothetical/speculative-fiction claim can be marked is_validated and counted in get_validation_statistics",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-3",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enfo",
-        "body": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enforced by validate_xml_input and transform_to_data_science_format",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-4",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
-        "kind": "security",
-        "severity": "minor",
-        "provenance": "panel:security",
-        "location": {
-          "path": "crates/qr-warp-terminal/src/dual_terminal_identity.rs"
-        },
-        "title": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_",
-        "body": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_validated.\n\nChain: 1. Attacker claims user_id exact omega/oveshen/kev (initialize_dual_terminals -> create_user_profile/get_user_defaults returns Omega profile, 25000 daily goal, quantum_consciousness expertise, collaboration_mode=true; get_user_revenue_multiplier omega->2.0, determine_user_specializations omega->quantum_consciousness). No authentication links the string to a person. 2. Attacker issues command containing omega/quantum/consciousness keywords: calculate_base_etd, classify_command_etd_value, find_best_pattern_match all take top omega/quantum tier via substring matches on attacker text; calculate_speed_bonus_potential adds quantum bonus. 3. execute_revenue_command / calculate_production_etd multiply base x complexity x speed x collaboration x revenue_multiplier x quantum variant x consciousness amplifier x symbolic multiplier, accruing total_etd and crossing nft_creation_threshold (100000) and projected_annual in one command. 4. Attacker submits amount as EtdClaim with provenance SpeculativeFiction/AspirationalUnbased. validate_etd_claim falls back to synthetic benchmark data when historical is None, runs sanity/statistical/multidimensional/Monte-Carlo phases that never read claim.provenance, make_validation_decision sets is_validated from confidence/risk/significance only. 5. generate_validation_report/get_validation_statistics emit validated financial figure eligible for downstream trust/mint/credit decisions. No single component alone yields mint eligibility plus validated fictional record; chaining does.",
-        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: command-text substring classification in qr-warp-revenue (calculate_base_etd/classify_command_etd_value) is independent of identity check in qr-warp-terminal, and etd_validator make_validation_decision emits is_validated separately from ProvenanceLabel::Measured\" is not driver-verifiable and does not lift the ceiling",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-5",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 38,
-        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
-        "kind": "security",
-        "severity": "minor",
-        "provenance": "panel:security",
-        "location": {
-          "path": "crates/qr-supercompute-r/src/xml_transformer.rs"
-        },
-        "title": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is t",
-        "body": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is transformed as different attacker-controlled data and oversized input reaches O(n) scan.\n\nChain: 1. Attacker reaches POST /api/xml/transform (route table in web_interface.rs) -> SupercomputeRApp::transform_xml_data -> transform_simple. 2. validate_xml_input enforces max_file_size_mb via parse_xml, but transform_simple does not call validate_xml_input and does not reject oversized input, only reports within_size_limit; transform_to_data_science_format checks size but transform_simple does not. 3. transform_simple/extract_tag_text ignores parsed tree and textually scans whole input for <etd-metrics>...</etd-metrics> etc., including fragments the tree parser would interpret differently than the scanner, including attribute-bearing open tags handled by '\" + tag + unknown quote handling. 4. Attacker crafts document that validates benign on tree path while scanner extracts attacker-chosen numbers from elsewhere in string. 5. Impact is validation bypass/sanitization bypass (attacker numbers in etd_data/performance_data despite clean validation) plus size-policy bypass feeding arbitrarily large input into parse/scan work for DoS.",
-        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: validate_xml_input enforces max_file_size_mb while transform_simple only reports within_size_limit, and parse_xml/validate path vs extract_tag_text string scan operate on different representations observed in two separate engines\" is not driver-verifiable and does not lift the ceiling",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      }
-    ],
+    "findings": [],
     "stageRuns": [
       {
         "stage": "kb-context",
         "status": "ran",
-        "detail": "7 parts across 29 files"
+        "detail": "3 parts across 29 files"
       },
       {
         "stage": "ember",
-        "status": "ran",
-        "detail": "score 2 confidence 0.88"
+        "status": "failed",
+        "detail": "ember review transport failed: muse completion failed (muse: workspace root: /home/runner/work/supercompute/supercompute (cwd default)\nmuse: warning: rules file at /home/runner/work/supercompute/supercompute/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project rules\nmuse: Age)"
       },
       {
         "stage": "claude",
@@ -134,7 +42,7 @@
       {
         "stage": "security",
         "status": "ran",
-        "detail": "2 trio findings"
+        "detail": "0 trio findings"
       },
       {
         "stage": "sca",
@@ -144,17 +52,17 @@
       {
         "stage": "opengrep",
         "status": "ran",
-        "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine cache)"
+        "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine cache)"
       },
       {
         "stage": "ai-security",
         "status": "ran",
-        "detail": "2 AI finding(s) after ceiling enforcement"
+        "detail": "0 AI finding(s) after ceiling enforcement"
       },
       {
         "stage": "adversary",
-        "status": "failed",
-        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/supercompute/supercompute (cwd default)\nmuse: warning: rules file at /home/runner/work/supercompute/supercompute/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project rules\nmuse: Age)"
+        "status": "ran",
+        "detail": "0 refutation runs"
       }
     ],
     "panelComplete": false,
@@ -253,32 +161,36 @@
         }
       ]
     },
-    "synthesisAt": 1798064508903,
-    "signature": "97f7c2f6aff071f9776eb725eba6b58eb6a2118ea7b70d92737b7dd15ffa547a"
+    "synthesisAt": 1798153855672,
+    "signature": "885e12254a32e03a7e5a4b9a5181ed25c9813f168a79cfa38fb0b980285c015f"
   },
   "panelScore": {
-    "score": 1,
+    "score": 4,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 3,
-    "openMinors": 2,
+    "openMajors": 0,
+    "openMinors": 0,
     "openNits": 0,
-    "minorDeduction": 1,
-    "caps": [],
+    "minorDeduction": 0,
+    "caps": [
+      "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
+    ],
     "missingStages": [
       "incumbent"
     ],
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 0,
+    "score": 2,
     "rubricVersion": "v2",
-    "openBlockers": 0,
-    "openMajors": 3,
-    "openMinors": 4,
+    "openBlockers": 1,
+    "openMajors": 1,
+    "openMinors": 3,
     "openNits": 0,
-    "minorDeduction": 2,
-    "caps": [],
+    "minorDeduction": 1.5,
+    "caps": [
+      "1 open blocker(s): capped at 2/5"
+    ],
     "missingStages": [],
     "stagesComplete": true
   },
@@ -295,31 +207,23 @@
     {
       "stage": "opengrep",
       "status": "ran",
-      "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine pinned-download)"
+      "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine pinned-download)"
     },
     {
       "stage": "ai-security",
       "status": "ran",
-      "detail": "2 AI finding(s) after ceiling enforcement"
+      "detail": "0 AI finding(s) after ceiling enforcement"
     }
   ],
   "diff": {
     "agreed": [],
-    "panelOnly": [
-      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree",
-      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command ",
-      "|correctness|crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_clai",
-      "|correctness|crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized",
-      "|correctness|crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but "
-    ],
+    "panelOnly": [],
     "incumbentOnly": [
-      "crates/qr-rainforest-core/src/demonstration_learning.rs|security|create_demonstration sets proof_hash from crate::rainforest_core::digest_hex, a documented non-cryptographic FNV-style d",
-      "crates/qr-supercompute-r/src/etd_validator.rs|correctness|validate_etd_claim builds ValidationResult::new(&claim.claim_id) which defaults provenance to Measured and never copies ",
-      "crates/qr-supercompute-r/src/etd_validator.rs|security|Provenance-blind ETD validation launders an inflated, unauthenticated revenue figure into a validated record. No single ",
-      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Simple XML transform path skips validation and size enforcement entirely, so content the validating engine rejects is st",
-      "crates/qr-supercompute-r/src/xml_transformer.rs|security|transform_simple never enforces max_file_size_mb: it only reports the within_size_limit boolean while still scanning the",
-      "crates/qr-warp-revenue/src/revenue_science.rs|runtime|normalize_features now returns Err on ragged rows, but handle_missing_values and calculate_correlation_matrix still do l",
-      "crates/qr-warp-revenue/src/value_maximizer.rs|correctness|pattern_hash returns a 64-bit FNV hash as f64 and find_similar_commands compares (*v as i64) == (pattern_hash(&target) a"
+      "060_applications/60_warp-speed/deployment/production/build-rust-server.sh|correctness|Health check builds the curl config with printf 'user = \"%s:%s\"\\n' \"$WARP_AUTH_USERNAME\" \"$WARP_AUTH_PASSWORD\" piped to ",
+      "060_applications/60_warp-speed/deployment/production/warp-server/src/main.rs|correctness|generate_dashboard_html removes terminal_html and bonus_text from the format! argument list (- \"#, terminal_html, annual",
+      "060_applications/60_warp-speed/setup-warp-speed-1.sh|correctness|Embeds POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD directly into TIMESCALE_URL/PGVECTOR_URL/MONGODB_URL without URL-enc",
+      "060_applications/60_warp-speed/setup-warp-speed-2.sh|correctness|Embeds POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD directly into TIMESCALE_URL/PGVECTOR_URL/MONGODB_URL without URL-enc",
+      "110_REASSEMBLY/rust-engine/src/scheduler.rs|correctness|Deletes ~560 lines of public scheduler API (TaskScheduler, DagScheduler, Task, TaskId, Priority, etc.) and replaces the "
     ]
   },
   "perLens": [
@@ -332,9 +236,9 @@
     },
     {
       "lens": "ember",
-      "raised": 3,
+      "raised": 0,
       "matched": 0,
-      "precision": 0,
+      "precision": 1,
       "recall": 0
     },
     {
@@ -346,9 +250,9 @@
     },
     {
       "lens": "security",
-      "raised": 2,
+      "raised": 0,
       "matched": 0,
-      "precision": 0,
+      "precision": 1,
       "recall": 0
     },
     {
@@ -360,7 +264,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-38-91cfb32f315d",
+    "runId": "ci-swcstudiospace/supercompute-43-a3fcb9f3b315",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }

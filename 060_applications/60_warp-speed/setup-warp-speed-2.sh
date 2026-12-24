@@ -32,9 +32,19 @@ export DRAGONFLY_URL="redis://localhost:6379/1"  # Different DB index
 export SPACETIME_URL="http://localhost:3000"
 : "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}"
 : "${WARPSPEED_APP_PASSWORD:?set WARPSPEED_APP_PASSWORD}"
-export TIMESCALE_URL="postgresql://quantum:${POSTGRES_PASSWORD}@localhost:5432/warpspeed"
-export PGVECTOR_URL="postgresql://quantum:${POSTGRES_PASSWORD}@localhost:5433/warpvector"
-export MONGODB_URL="mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@localhost:27017/warpspeed"
+# Percent-encode credentials for safe embedding in connection URLs.
+urlencode() {
+  local s="$1" out="" i c h
+  for ((i=0; i<${#s}; i++)); do
+    c="${s:i:1}"
+    case "$c" in [A-Za-z0-9._~-]) out+="$c" ;; *) printf -v h '%%%02X' "'$c"; out+="$h" ;; esac
+  done
+  printf '%s' "$out"
+}
+POSTGRES_PASSWORD_ENCODED=$(urlencode "$POSTGRES_PASSWORD")
+export TIMESCALE_URL="postgresql://quantum:${POSTGRES_PASSWORD_ENCODED}@localhost:5432/warpspeed"
+export PGVECTOR_URL="postgresql://quantum:${POSTGRES_PASSWORD_ENCODED}@localhost:5433/warpvector"
+export MONGODB_URL="mongodb://warpspeed_app:$(urlencode "$WARPSPEED_APP_PASSWORD")@localhost:27017/warpspeed"
 
 # CUDA configuration for GPU 1
 export CUDA_VISIBLE_DEVICES=1
