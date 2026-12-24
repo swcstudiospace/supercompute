@@ -55,7 +55,11 @@ pub fn update_readme_content(content: &str) -> String {
     s = s.replace("protocol.agent.md", "protocol.programmer.md");
     // Template references in code blocks
     s = replace_word_pattern(&s, "'PROMPTS/{}.agent.md'", "'PROMPTS/{}.programmer.md'");
-    s = replace_word_pattern(&s, "\"PROMPTS/{}.agent.md\"", "\"PROMPTS/{}.programmer.md\"");
+    s = replace_word_pattern(
+        &s,
+        "\"PROMPTS/{}.agent.md\"",
+        "\"PROMPTS/{}.programmer.md\"",
+    );
     // Quantum forest references
     s = s.replace("agent mode=\"academic\"", "programmer mode=\"academic\"");
 

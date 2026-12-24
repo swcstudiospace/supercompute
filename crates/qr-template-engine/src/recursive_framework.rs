@@ -104,7 +104,8 @@ impl RecursiveContext {
             self.quantum_state
                 .insert("entanglement".to_string(), mean(&child_entanglements));
             let coherence = self.quantum_state["coherence"] * (1.0 - branching_penalty);
-            self.quantum_state.insert("coherence".to_string(), coherence);
+            self.quantum_state
+                .insert("coherence".to_string(), coherence);
         }
     }
 }
@@ -116,10 +117,7 @@ pub fn generate_transformations(data: &ContextData, depth: usize) -> Vec<Context
             ContextData::Text(format!("Expanded: {s}")),
             ContextData::Text(format!("Refined: {s}")),
         ],
-        ContextData::Number(n) => vec![
-            ContextData::Number(n * 1.618),
-            ContextData::Number(n * n),
-        ],
+        ContextData::Number(n) => vec![ContextData::Number(n * 1.618), ContextData::Number(n * n)],
         ContextData::Other(s) => vec![ContextData::Other(format!("Transform({depth}): {s}"))],
     }
 }
@@ -186,7 +184,10 @@ mod tests {
             ]
         );
         let n = generate_transformations(&ContextData::Number(2.0), 0);
-        assert_eq!(n, vec![ContextData::Number(3.236), ContextData::Number(4.0)]);
+        assert_eq!(
+            n,
+            vec![ContextData::Number(3.236), ContextData::Number(4.0)]
+        );
     }
 
     #[test]

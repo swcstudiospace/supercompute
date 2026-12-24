@@ -30,8 +30,9 @@ pub use calculator::{
 pub use foundation::{
     calculate_etd_hours, create_expchain_transaction, create_quantum_etd_state,
     generate_blockchain_proof, get_final_etd_hours, get_stablecoin_value_aud,
-    initialize_australian_stablecoin_foundation, validate_etd_quantum_state, AustralianStablecoinFoundation,
-    BlockchainProof, EtdFoundationError, EtdHourCalculation, ExpChainTransaction, QuantumEtdState,
+    initialize_australian_stablecoin_foundation, validate_etd_quantum_state,
+    AustralianStablecoinFoundation, BlockchainProof, EtdFoundationError, EtdHourCalculation,
+    ExpChainTransaction, QuantumEtdState,
 };
 
 /// The canonical ETD formula: `ETD = (T_traditional − T_enhanced) × Rate`.

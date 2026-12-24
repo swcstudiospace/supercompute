@@ -23,7 +23,10 @@ impl C64 {
         C64 { re, im: 0.0 }
     }
     pub fn conj(self) -> Self {
-        C64 { re: self.re, im: -self.im }
+        C64 {
+            re: self.re,
+            im: -self.im,
+        }
     }
     pub fn abs(self) -> f64 {
         (self.re * self.re + self.im * self.im).sqrt()
@@ -37,11 +40,17 @@ impl C64 {
     /// `exp(self)` for complex self.
     pub fn exp(self) -> Self {
         let e = self.re.exp();
-        C64 { re: e * self.im.cos(), im: e * self.im.sin() }
+        C64 {
+            re: e * self.im.cos(),
+            im: e * self.im.sin(),
+        }
     }
     /// `exp(i * theta)` (Julia `exp(im * x)` for real x).
     pub fn exp_i(theta: f64) -> Self {
-        C64 { re: theta.cos(), im: theta.sin() }
+        C64 {
+            re: theta.cos(),
+            im: theta.sin(),
+        }
     }
 }
 
@@ -138,9 +147,9 @@ pub fn hermitian_eigenvalues(input: &[Vec<C64>]) -> Vec<f64> {
     let mut a = input.to_vec();
     for _sweep in 0..100 {
         let mut off = 0.0;
-        for p in 0..n {
-            for q in (p + 1)..n {
-                off += a[p][q].abs2();
+        for (p, row) in a.iter().enumerate() {
+            for v in row.iter().skip(p + 1) {
+                off += v.abs2();
             }
         }
         if off < 1e-24 {
@@ -156,11 +165,11 @@ pub fn hermitian_eigenvalues(input: &[Vec<C64>]) -> Vec<f64> {
                 let alpha = apq.arg();
                 let d = C64::exp_i(-alpha); // multiply column q
                 let d_conj = d.conj(); // multiply row q
-                for i in 0..n {
-                    a[i][q] = a[i][q] * d;
+                for row in a.iter_mut() {
+                    row[q] = row[q] * d;
                 }
-                for j in 0..n {
-                    a[q][j] = d_conj * a[q][j];
+                for v in a[q].iter_mut() {
+                    *v = d_conj * *v;
                 }
                 let r = a[p][q].re;
                 if r.abs() < 1e-15 {
@@ -172,18 +181,19 @@ pub fn hermitian_eigenvalues(input: &[Vec<C64>]) -> Vec<f64> {
                 let c = 1.0 / (1.0 + t * t).sqrt();
                 let s = t * c;
                 // A := A * J (columns p, q)
-                for i in 0..n {
-                    let aip = a[i][p];
-                    let aiq = a[i][q];
-                    a[i][p] = aip * c - aiq * s;
-                    a[i][q] = aip * s + aiq * c;
+                for row in a.iter_mut() {
+                    let aip = row[p];
+                    let aiq = row[q];
+                    row[p] = aip * c - aiq * s;
+                    row[q] = aip * s + aiq * c;
                 }
                 // A := J^T * A (rows p, q)
-                for j in 0..n {
-                    let apj = a[p][j];
-                    let aqj = a[q][j];
-                    a[p][j] = apj * c - aqj * s;
-                    a[q][j] = apj * s + aqj * c;
+                let (upper, lower) = a.split_at_mut(q);
+                for (vp, vq) in upper[p].iter_mut().zip(lower[0].iter_mut()) {
+                    let apj = *vp;
+                    let aqj = *vq;
+                    *vp = apj * c - aqj * s;
+                    *vq = apj * s + aqj * c;
                 }
             }
         }
@@ -216,7 +226,13 @@ pub fn mat_exp(a: &[Vec<C64>]) -> Vec<Vec<C64>> {
     let mut result: Vec<Vec<C64>> = (0..n)
         .map(|i| {
             (0..n)
-                .map(|j| if i == j { C64::from_real(1.0) } else { C64::ZERO })
+                .map(|j| {
+                    if i == j {
+                        C64::from_real(1.0)
+                    } else {
+                        C64::ZERO
+                    }
+                })
                 .collect()
         })
         .collect();

@@ -48,9 +48,10 @@ jobs:
 
       - name: Determine version
         id: version
+        env:
+          TARGET_VERSION: ${{ github.event.inputs.target_version }}
+          RELEASE_TYPE: ${{ github.event.inputs.release_type }}
         run: |
-          TARGET_VERSION="${{ github.event.inputs.target_version }}"
-          RELEASE_TYPE="${{ github.event.inputs.release_type }}"
           
           if [ "$RELEASE_TYPE" != "custom" ]; then
             # Get current version and bump it
@@ -58,6 +59,10 @@ jobs:
             TARGET_VERSION=$(npx semver $CURRENT_VERSION -i $RELEASE_TYPE)
           fi
           
+          if ! [[ "$TARGET_VERSION" =~ ^[0-9A-Za-z][0-9A-Za-z.+-]*$ ]]; then
+            echo "::error::Invalid target version"
+            exit 1
+          fi
           echo "target_version=$TARGET_VERSION" >> $GITHUB_OUTPUT
           echo "Target version: $TARGET_VERSION"
 
@@ -175,6 +180,7 @@ jobs:
         uses: actions/github-script@v7
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TARGET_VERSION: ${{ steps.version.outputs.target_version }}
         with:
           script: |
             const Anthropic = require('@anthropic-ai/sdk');
@@ -183,7 +189,7 @@ jobs:
             });
             
             const { commits, prDetails, issueDetails, lastTag, config } = ${{ steps.changes.outputs.result }};
-            const targetVersion = '${{ steps.version.outputs.target_version }}';
+            const targetVersion = process.env.TARGET_VERSION;
             const includeDate = ${{ github.event.inputs.include_date }};
             
             // Prepare detailed context for Claude
@@ -243,10 +249,13 @@ jobs:
 
       - name: Preview or create PR
         uses: actions/github-script@v7
+        env:
+          CHANGELOG: ${{ steps.changelog.outputs.result }}
+          TARGET_VERSION: ${{ steps.version.outputs.target_version }}
         with:
           script: |
-            const changelog = `${{ steps.changelog.outputs.result }}`;
-            const targetVersion = '${{ steps.version.outputs.target_version }}';
+            const changelog = JSON.parse(process.env.CHANGELOG);
+            const targetVersion = process.env.TARGET_VERSION;
             const isDryRun = ${{ github.event.inputs.dry_run }};
             
             if (isDryRun) {

@@ -53,6 +53,38 @@ pub struct AccountData {
     pub available_borrow_capacity: u128,
 }
 
+/// Arguments of [`ChainGateway::swap_amm`].
+#[derive(Debug, Clone, Copy)]
+pub struct AmmSwap<'a> {
+    pub path: &'a [String],
+    pub amount_in: u128,
+    pub min_output: u128,
+    pub recipient: &'a str,
+    pub deadline: i64,
+}
+
+/// Arguments of [`ChainGateway::swap_uniswap_v3`].
+#[derive(Debug, Clone, Copy)]
+pub struct UniswapV3Swap<'a> {
+    pub from_token: &'a str,
+    pub to_token: &'a str,
+    pub amount: u128,
+    pub min_output: u128,
+    pub recipient: &'a str,
+    pub fee_tier: u32,
+}
+
+/// A prepared contract call for
+/// [`ChainGateway::send_contract_call_with_gas`].
+#[derive(Debug, Clone)]
+pub struct ContractCall<'a> {
+    pub from: &'a str,
+    pub to: &'a str,
+    pub value: u128,
+    pub method: &'a str,
+    pub params: Vec<Value>,
+}
+
 /// The chain/analytics backend. `network` is the source's network string
 /// (`"polygon"` / `"ethereum"`); prepared contract calls carry the target
 /// address, method name and JSON-encoded parameters (the ABI encoding
@@ -64,11 +96,7 @@ pub trait ChainGateway {
         &self,
         network: &str,
         router: &str,
-        path: &[String],
-        amount_in: u128,
-        min_output: u128,
-        recipient: &str,
-        deadline: i64,
+        swap: AmmSwap<'_>,
     ) -> Result<GatewayReceipt, DefiError>;
 
     /// Uniswap V3 exact-input-single swap (Julia: `swap_uniswap_v3`,
@@ -77,12 +105,7 @@ pub trait ChainGateway {
         &self,
         network: &str,
         router: &str,
-        from_token: &str,
-        to_token: &str,
-        amount: u128,
-        min_output: u128,
-        recipient: &str,
-        fee_tier: u32,
+        swap: UniswapV3Swap<'_>,
     ) -> Result<GatewayReceipt, DefiError>;
 
     /// Execute a prepared contract call as a transaction (the source's
@@ -103,14 +126,17 @@ pub trait ChainGateway {
     fn send_contract_call_with_gas(
         &self,
         network: &str,
-        from: &str,
-        to: &str,
-        value: u128,
-        method: &str,
-        params: Vec<Value>,
+        call: ContractCall<'_>,
         _gas_limit: Option<u64>,
     ) -> Result<GatewayReceipt, DefiError> {
-        self.send_contract_call(network, from, to, value, method, params)
+        self.send_contract_call(
+            network,
+            call.from,
+            call.to,
+            call.value,
+            call.method,
+            call.params,
+        )
     }
 
     /// Read-only contract call (Julia: `call_contract`).
@@ -190,11 +216,7 @@ impl ChainGateway for UnavailableGateway {
         &self,
         _network: &str,
         _router: &str,
-        _path: &[String],
-        _amount_in: u128,
-        _min_output: u128,
-        _recipient: &str,
-        _deadline: i64,
+        _swap: AmmSwap<'_>,
     ) -> Result<GatewayReceipt, DefiError> {
         Err(DefiError::Unavailable("swap_amm".into()))
     }
@@ -202,12 +224,7 @@ impl ChainGateway for UnavailableGateway {
         &self,
         _network: &str,
         _router: &str,
-        _from_token: &str,
-        _to_token: &str,
-        _amount: u128,
-        _min_output: u128,
-        _recipient: &str,
-        _fee_tier: u32,
+        _swap: UniswapV3Swap<'_>,
     ) -> Result<GatewayReceipt, DefiError> {
         Err(DefiError::Unavailable("swap_uniswap_v3".into()))
     }
@@ -220,7 +237,9 @@ impl ChainGateway for UnavailableGateway {
         method: &str,
         _params: Vec<Value>,
     ) -> Result<GatewayReceipt, DefiError> {
-        Err(DefiError::Unavailable(format!("send_contract_call({method})")))
+        Err(DefiError::Unavailable(format!(
+            "send_contract_call({method})"
+        )))
     }
     fn call_contract(
         &self,
@@ -302,30 +321,16 @@ impl ChainGateway for StubGateway {
         // The source's placeholder reserves, verbatim.
         Ok((1_000_000, 2_000_000))
     }
-    fn swap_amm(
-        &self,
-        n: &str,
-        r: &str,
-        p: &[String],
-        a: u128,
-        m: u128,
-        rc: &str,
-        d: i64,
-    ) -> Result<GatewayReceipt, DefiError> {
-        UnavailableGateway.swap_amm(n, r, p, a, m, rc, d)
+    fn swap_amm(&self, n: &str, r: &str, swap: AmmSwap<'_>) -> Result<GatewayReceipt, DefiError> {
+        UnavailableGateway.swap_amm(n, r, swap)
     }
     fn swap_uniswap_v3(
         &self,
         n: &str,
         r: &str,
-        f: &str,
-        t: &str,
-        a: u128,
-        m: u128,
-        rc: &str,
-        fee: u32,
+        swap: UniswapV3Swap<'_>,
     ) -> Result<GatewayReceipt, DefiError> {
-        UnavailableGateway.swap_uniswap_v3(n, r, f, t, a, m, rc, fee)
+        UnavailableGateway.swap_uniswap_v3(n, r, swap)
     }
     fn send_contract_call(
         &self,
@@ -338,13 +343,7 @@ impl ChainGateway for StubGateway {
     ) -> Result<GatewayReceipt, DefiError> {
         UnavailableGateway.send_contract_call(n, f, t, v, m, p)
     }
-    fn call_contract(
-        &self,
-        n: &str,
-        t: &str,
-        m: &str,
-        p: Vec<Value>,
-    ) -> Result<Value, DefiError> {
+    fn call_contract(&self, n: &str, t: &str, m: &str, p: Vec<Value>) -> Result<Value, DefiError> {
         UnavailableGateway.call_contract(n, t, m, p)
     }
     fn deploy_contract(
@@ -429,7 +428,9 @@ mod tests {
             g.pool_reserves("polygon", "r", "a", "b").unwrap(),
             (1_000_000, 2_000_000)
         );
-        assert!(g.send_contract_call("polygon", "f", "t", 0, "m", vec![]).is_err());
+        assert!(g
+            .send_contract_call("polygon", "f", "t", 0, "m", vec![])
+            .is_err());
     }
 
     #[test]

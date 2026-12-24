@@ -64,7 +64,10 @@ fn data_file_integrity_when_present() {
         }
         // Absent → the Julia suite skips; here the check is vacuous.
     }
-    for rel in ["indices/template_index.faiss", "indices/foundations_index.faiss"] {
+    for rel in [
+        "indices/template_index.faiss",
+        "indices/foundations_index.faiss",
+    ] {
         let path = root.join(rel);
         if path.is_file() {
             let bytes = std::fs::read(&path).unwrap();
@@ -77,10 +80,7 @@ fn data_file_integrity_when_present() {
 
 #[test]
 fn initialize_store_from_temp_files() {
-    let base = std::env::temp_dir().join(format!(
-        "qr-vector-store-init-{}",
-        std::process::id()
-    ));
+    let base = std::env::temp_dir().join(format!("qr-vector-store-init-{}", std::process::id()));
     let data_root = base.join("data");
     std::fs::create_dir_all(data_root.join("templates")).unwrap();
     std::fs::create_dir_all(data_root.join("foundations")).unwrap();
@@ -97,8 +97,16 @@ fn initialize_store_from_temp_files() {
     .unwrap();
     // Placeholder index files: initialize_store validates presence (the
     // FAISS binary is not parsed by this port — see crate docs).
-    std::fs::write(data_root.join("indices/template_index.faiss"), b"IxFI-placeholder").unwrap();
-    std::fs::write(data_root.join("indices/foundations_index.faiss"), b"IxFI-placeholder").unwrap();
+    std::fs::write(
+        data_root.join("indices/template_index.faiss"),
+        b"IxFI-placeholder",
+    )
+    .unwrap();
+    std::fs::write(
+        data_root.join("indices/foundations_index.faiss"),
+        b"IxFI-placeholder",
+    )
+    .unwrap();
 
     let mut m = VectorStoreManager::new(data_root);
     assert!(m.initialize_store("both").unwrap());
@@ -169,7 +177,11 @@ fn end_to_end_pipeline_across_consciousness_levels() {
 #[test]
 fn etd_generation_and_tracking() {
     let mut m = populated_manager();
-    for query in ["ETD generation test", "consciousness tracking", "quantum field measurement"] {
+    for query in [
+        "ETD generation test",
+        "consciousness tracking",
+        "quantum field measurement",
+    ] {
         m.search_semantic(query, "both", 5, ConsciousnessLevel::Omega, 0.1);
     }
     let stats = m.get_store_stats("both");

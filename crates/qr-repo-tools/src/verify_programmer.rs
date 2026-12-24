@@ -147,18 +147,19 @@ mod tests {
 
     #[test]
     fn system_prompt_detection() {
-        assert!(contains_programmer_system_prompt("run /research.programmer now"));
+        assert!(contains_programmer_system_prompt(
+            "run /research.programmer now"
+        ));
         assert!(contains_agent_system_prompt("run /research.agent now"));
-        assert!(!contains_agent_system_prompt("run /research.programmer now"));
+        assert!(!contains_agent_system_prompt(
+            "run /research.programmer now"
+        ));
         assert!(!contains_agent_system_prompt("no prompts here"));
     }
 
     #[test]
     fn verify_directory_end_to_end() {
-        let dir = std::env::temp_dir().join(format!(
-            "qr-repo-tools-verify-{}",
-            std::process::id()
-        ));
+        let dir = std::env::temp_dir().join(format!("qr-repo-tools-verify-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(
             dir.join("alpha.programmer.md"),

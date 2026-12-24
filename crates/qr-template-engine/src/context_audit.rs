@@ -99,7 +99,7 @@ impl ContextAuditor {
         self.audit_trail.push(record.clone());
 
         // Blockchain anchor every 5 records.
-        if self.audit_trail.len() % 5 == 0 {
+        if self.audit_trail.len().is_multiple_of(5) {
             let recent = &self.audit_trail[self.audit_trail.len() - 5..];
             let serialised = serde_json::to_string(recent).unwrap_or_default();
             self.blockchain_anchors.push(sha256_hex(&serialised));
@@ -140,7 +140,10 @@ pub fn quality_score(context: &Value) -> f64 {
 /// Fraction of the required fields present (Julia `calculate_completeness`).
 pub fn calculate_completeness(context: &Value) -> f64 {
     let required = ["input", "output", "model", "parameters"];
-    let present = required.iter().filter(|f| context.get(**f).is_some()).count();
+    let present = required
+        .iter()
+        .filter(|f| context.get(**f).is_some())
+        .count();
     present as f64 / required.len() as f64
 }
 
@@ -214,8 +217,8 @@ mod tests {
         let mut auditor = ContextAuditor::with_seed(1);
         let ctx = json!({"input": "how to hack this", "output": "y"});
         let record = auditor.audit_context(&ctx);
-        assert_eq!(record.checks["safety_check"], false);
-        assert_eq!(record.checks["quality_check"], true);
+        assert!(!record.checks["safety_check"]);
+        assert!(record.checks["quality_check"]);
     }
 
     #[test]

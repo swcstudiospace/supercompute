@@ -74,6 +74,7 @@ pip-delete-this-directory.txt
 
 # Rust
 Cargo.lock
+!crates/Cargo.lock
 target/
 **/*.rs.bk
 

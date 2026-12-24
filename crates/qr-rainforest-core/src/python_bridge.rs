@@ -71,27 +71,45 @@ impl PythonBridge {
     }
 
     /// Julia `pyimport_try(module)`.
-    pub fn pyimport_try(&self, _module_name: &str) -> Result<(), BridgeError> { Err(unavailable("pyimport")) }
+    pub fn pyimport_try(&self, _module_name: &str) -> Result<(), BridgeError> {
+        Err(unavailable("pyimport"))
+    }
     /// Julia `run_python_code(code)`.
-    pub fn run_python_code(&self, _code: &str) -> Result<serde_json::Value, BridgeError> { Err(unavailable("run_python_code")) }
+    pub fn run_python_code(&self, _code: &str) -> Result<serde_json::Value, BridgeError> {
+        Err(unavailable("run_python_code"))
+    }
     /// Julia `python_eval(expression, globals)`.
-    pub fn python_eval(&self, _expression: &str, _globals: &BTreeMap<String, serde_json::Value>) -> Result<serde_json::Value, BridgeError> { Err(unavailable("python_eval")) }
+    pub fn python_eval(
+        &self,
+        _expression: &str,
+        _globals: &BTreeMap<String, serde_json::Value>,
+    ) -> Result<serde_json::Value, BridgeError> {
+        Err(unavailable("python_eval"))
+    }
     /// Julia `import_python_module(module_path)` / `wrap_python_class(..)`.
-    pub fn import_python_module(&self, _module_path: &str) -> Result<(), BridgeError> { Err(unavailable("import_python_module")) }
+    pub fn import_python_module(&self, _module_path: &str) -> Result<(), BridgeError> {
+        Err(unavailable("import_python_module"))
+    }
     /// Julia `migrate_python_to_julia(..)` — in Rust terms a Python→Rust
     /// migration helper; also interpreter-dependent for parsing, so it
     /// reports unavailable rather than emitting pseudo-converted code.
-    pub fn migrate_python_source(&self, _source: &str) -> Result<String, BridgeError> { Err(unavailable("migrate_python_to_julia")) }
+    pub fn migrate_python_source(&self, _source: &str) -> Result<String, BridgeError> {
+        Err(unavailable("migrate_python_to_julia"))
+    }
 }
 
 /// Julia `numpy_to_julia` / `julia_to_numpy` shape logic, interpreter-free:
 /// validates a rectangular nested array and returns its shape. The actual
 /// numpy object conversion remains behind the FFI boundary above.
 pub fn nested_array_shape(values: &[Vec<f64>]) -> Result<Vec<usize>, BridgeError> {
-    if values.is_empty() { return Ok(vec![0, 0]); }
+    if values.is_empty() {
+        return Ok(vec![0, 0]);
+    }
     let width = values[0].len();
     if values.iter().any(|row| row.len() != width) {
-        return Err(BridgeError::InvalidShape("ragged nested array has no numpy shape".into()));
+        return Err(BridgeError::InvalidShape(
+            "ragged nested array has no numpy shape".into(),
+        ));
     }
     Ok(vec![values.len(), width])
 }
@@ -119,19 +137,37 @@ pub trait Web3PyBridge {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct UnavailablePythonBridges;
 impl PyTorchBridge for UnavailablePythonBridges {
-    fn create_tensor(&self, _data: &[f64]) -> Result<Vec<f64>, BridgeError> { Err(unavailable("pytorch create_tensor")) }
-    fn load_model(&self, _path: &str) -> Result<(), BridgeError> { Err(unavailable("pytorch load_model")) }
-    fn save_model(&self, _path: &str) -> Result<(), BridgeError> { Err(unavailable("pytorch save_model")) }
+    fn create_tensor(&self, _data: &[f64]) -> Result<Vec<f64>, BridgeError> {
+        Err(unavailable("pytorch create_tensor"))
+    }
+    fn load_model(&self, _path: &str) -> Result<(), BridgeError> {
+        Err(unavailable("pytorch load_model"))
+    }
+    fn save_model(&self, _path: &str) -> Result<(), BridgeError> {
+        Err(unavailable("pytorch save_model"))
+    }
 }
 impl TransformersBridge for UnavailablePythonBridges {
-    fn load_model(&self, _name: &str) -> Result<(), BridgeError> { Err(unavailable("transformers load_model")) }
-    fn load_tokenizer(&self, _name: &str) -> Result<(), BridgeError> { Err(unavailable("transformers load_tokenizer")) }
-    fn tokenize(&self, _text: &str) -> Result<Vec<u32>, BridgeError> { Err(unavailable("transformers tokenize")) }
-    fn generate_text(&self, _prompt: &str, _max_length: usize) -> Result<String, BridgeError> { Err(unavailable("transformers generate_text")) }
+    fn load_model(&self, _name: &str) -> Result<(), BridgeError> {
+        Err(unavailable("transformers load_model"))
+    }
+    fn load_tokenizer(&self, _name: &str) -> Result<(), BridgeError> {
+        Err(unavailable("transformers load_tokenizer"))
+    }
+    fn tokenize(&self, _text: &str) -> Result<Vec<u32>, BridgeError> {
+        Err(unavailable("transformers tokenize"))
+    }
+    fn generate_text(&self, _prompt: &str, _max_length: usize) -> Result<String, BridgeError> {
+        Err(unavailable("transformers generate_text"))
+    }
 }
 impl Web3PyBridge for UnavailablePythonBridges {
-    fn connect_to_network(&self, _rpc_url: &str) -> Result<(), BridgeError> { Err(unavailable("web3.py connect")) }
-    fn get_balance(&self, _address: &str) -> Result<f64, BridgeError> { Err(unavailable("web3.py get_balance")) }
+    fn connect_to_network(&self, _rpc_url: &str) -> Result<(), BridgeError> {
+        Err(unavailable("web3.py connect"))
+    }
+    fn get_balance(&self, _address: &str) -> Result<f64, BridgeError> {
+        Err(unavailable("web3.py get_balance"))
+    }
 }
 
 #[cfg(test)]
@@ -149,13 +185,25 @@ mod tests {
     #[test]
     fn interpreter_ops_are_unavailable_not_faked() {
         let b = PythonBridge::initialize("x");
-        assert!(matches!(b.run_python_code("1+1"), Err(BridgeError::Unavailable(_))));
-        assert!(matches!(UnavailablePythonBridges.tokenize("hi"), Err(BridgeError::Unavailable(_))));
+        assert!(matches!(
+            b.run_python_code("1+1"),
+            Err(BridgeError::Unavailable(_))
+        ));
+        assert!(matches!(
+            UnavailablePythonBridges.tokenize("hi"),
+            Err(BridgeError::Unavailable(_))
+        ));
     }
 
     #[test]
     fn shape_check_is_real() {
-        assert_eq!(nested_array_shape(&[vec![1.0, 2.0], vec![3.0, 4.0]]).unwrap(), vec![2, 2]);
-        assert!(matches!(nested_array_shape(&[vec![1.0], vec![1.0, 2.0]]), Err(BridgeError::InvalidShape(_))));
+        assert_eq!(
+            nested_array_shape(&[vec![1.0, 2.0], vec![3.0, 4.0]]).unwrap(),
+            vec![2, 2]
+        );
+        assert!(matches!(
+            nested_array_shape(&[vec![1.0], vec![1.0, 2.0]]),
+            Err(BridgeError::InvalidShape(_))
+        ));
     }
 }

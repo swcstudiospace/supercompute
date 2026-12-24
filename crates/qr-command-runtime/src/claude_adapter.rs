@@ -231,11 +231,7 @@ impl UniversalCommandAdapter for ClaudeCodeAdapter {
         let caps = self.get_capabilities()?;
         parsed.extras.insert(
             "capabilities".into(),
-            Value::Object(
-                caps.into_iter()
-                    .map(|(k, v)| (k, Value::Bool(v)))
-                    .collect(),
-            ),
+            Value::Object(caps.into_iter().map(|(k, v)| (k, Value::Bool(v))).collect()),
         );
         Ok(parsed)
     }
@@ -246,12 +242,17 @@ impl UniversalCommandAdapter for ClaudeCodeAdapter {
     /// requested.
     fn execute_command(&self, parsed: &ParsedCommand) -> Result<JuliaCommandResult, ProtocolError> {
         let start = std::time::Instant::now();
-        let (result, quantum_metrics) =
-            if self.quantum_enabled && parsed.web3.quantum {
-                (self.quantum_execute(parsed), create_quantum_metrics(4, 0.97))
-            } else {
-                (self.standard_execute(parsed), create_quantum_metrics(1, 1.0))
-            };
+        let (result, quantum_metrics) = if self.quantum_enabled && parsed.web3.quantum {
+            (
+                self.quantum_execute(parsed),
+                create_quantum_metrics(4, 0.97),
+            )
+        } else {
+            (
+                self.standard_execute(parsed),
+                create_quantum_metrics(1, 1.0),
+            )
+        };
         let execution_time = start.elapsed().as_secs_f64();
         let etd_value = calculate_command_etd(parsed.command_name(), execution_time, &result);
         let blockchain_record = if self.web3_enabled && parsed.web3.blockchain {
@@ -500,7 +501,9 @@ mod tests {
     #[test]
     fn standard_execute_routes() {
         let a = ClaudeCodeAdapter::new();
-        let parsed = a.parse_command("/optimize target=\"api\" metric=\"memory\"").unwrap();
+        let parsed = a
+            .parse_command("/optimize target=\"api\" metric=\"memory\"")
+            .unwrap();
         let r = a.standard_execute(&parsed);
         assert_eq!(r["improvement"], "42% faster");
         assert_eq!(r["target"], "api");
@@ -521,10 +524,7 @@ mod tests {
         let a = ClaudeCodeAdapter::new();
         let parsed = a.parse_command("/research topic=\"x\"").unwrap();
         let r = a.quantum_execute(&parsed);
-        assert_eq!(
-            r["unified_solution"],
-            "Quantum-synthesized from 4 branches"
-        );
+        assert_eq!(r["unified_solution"], "Quantum-synthesized from 4 branches");
         assert_eq!(r["key_insights"].as_array().unwrap().len(), 8);
         assert_eq!(r["confidence_score"], 0.95); // no branch reports confidence
         assert_eq!(r["optimization_achieved"], true);
@@ -534,7 +534,9 @@ mod tests {
     fn execute_command_quantum_and_standard_paths() {
         let a = ClaudeCodeAdapter::new();
         // quantum=true → quantum branches, 4-branch metrics at 0.97.
-        let parsed = a.parse_command("/research topic=\"x\" quantum=true").unwrap();
+        let parsed = a
+            .parse_command("/research topic=\"x\" quantum=true")
+            .unwrap();
         let result = a.execute_command(&parsed).unwrap();
         assert!(result.success);
         assert_eq!(result.quantum_metrics.branches_activated, 4);

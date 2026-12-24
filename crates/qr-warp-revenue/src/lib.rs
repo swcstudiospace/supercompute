@@ -29,9 +29,9 @@ pub mod value_maximizer;
 pub mod warp_speed_revenue;
 
 pub use production_revenue::{
-    calculate_base_etd, calculate_production_etd, deploy_revenue_strategies, get_production_metrics,
-    initialize_production_system, project_exponential_growth, EtdPredictor, LinearEtdPredictor,
-    ProductionRevenueEngine, UnavailableMlPredictor,
+    calculate_base_etd, calculate_production_etd, deploy_revenue_strategies,
+    get_production_metrics, initialize_production_system, project_exponential_growth, EtdPredictor,
+    LinearEtdPredictor, ProductionRevenueEngine, UnavailableMlPredictor,
 };
 pub use quantum_etd::{
     calculate_quantum_multiplier, get_consciousness_factor, initialize_quantum_processor,

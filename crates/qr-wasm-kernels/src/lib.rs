@@ -103,7 +103,10 @@ pub fn benchmark_wasm_functions(iterations: usize) -> BTreeMap<String, f64> {
     for i in 0..iterations {
         std::hint::black_box(consciousness_multiplier(((i % 5) + 1) as i32));
     }
-    map.insert("consciousness_multiplier_ms".into(), t.elapsed().as_secs_f64() * 1000.0);
+    map.insert(
+        "consciousness_multiplier_ms".into(),
+        t.elapsed().as_secs_f64() * 1000.0,
+    );
     let t = Instant::now();
     for _ in 0..iterations {
         std::hint::black_box(fibonacci_iterative(20));
@@ -125,7 +128,10 @@ mod tests {
     #[test]
     fn pattern_kernel_is_rms_and_empty_is_zero() {
         // Source test data [1..5]: sqrt(55/5) = sqrt(11).
-        assert!((pattern_recognition_kernel(&[1.0, 2.0, 3.0, 4.0, 5.0]) - 11.0_f64.sqrt()).abs() < 1e-12);
+        assert!(
+            (pattern_recognition_kernel(&[1.0, 2.0, 3.0, 4.0, 5.0]) - 11.0_f64.sqrt()).abs()
+                < 1e-12
+        );
         assert_eq!(pattern_recognition_kernel(&[]), 0.0);
     }
 

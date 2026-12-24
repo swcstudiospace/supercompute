@@ -30,14 +30,14 @@ pub use demonstration_learning::{
     Demonstration, Issue, IssueTracker, KnowledgeGraph, ToolCall, Trajectory,
 };
 pub use python_bridge::{
-    BridgeCapabilities, BridgeError, PythonBridge, PyTorchBridge, TransformersBridge,
+    BridgeCapabilities, BridgeError, PyTorchBridge, PythonBridge, TransformersBridge,
     UnavailablePythonBridges, Web3PyBridge,
 };
 pub use rainforest_core::{
     connect_to_mycorrhiza, digest_hex, draw_nutrients, exchange_nutrients,
-    extract_demonstration_patterns, germinate_context, grow_to_maturity, is_mature,
-    photosynthesis, promote_to_tree, similarity, ContextSapling, ContextSeed, Graph,
-    MatureContext, MycorrhizalNetwork, RainforestLayer, Rng, UnifiedField,
+    extract_demonstration_patterns, germinate_context, grow_to_maturity, is_mature, photosynthesis,
+    promote_to_tree, similarity, ContextSapling, ContextSeed, Graph, MatureContext,
+    MycorrhizalNetwork, RainforestLayer, Rng, UnifiedField,
 };
 
 /// Initialisation report replacing the Julia root's `__init__` side
@@ -57,7 +57,11 @@ pub fn initialize() -> RainforestInit {
     // the template engine's scoring and the chain clients' presets exist.
     let _ = std::mem::size_of::<qr_template_engine::QuantumScoringContext>();
     let _ = qr_web3_chains::ethereum_mainnet().name;
-    RainforestInit { python_bridge_linked: false, web3_chains_linked: true, template_engine_linked: true }
+    RainforestInit {
+        python_bridge_linked: false,
+        web3_chains_linked: true,
+        template_engine_linked: true,
+    }
 }
 
 #[cfg(test)]

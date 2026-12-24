@@ -58,6 +58,17 @@ pub struct AuditEvent {
     pub metadata: HashMap<String, Value>,
 }
 
+/// Required fields for [`Logger::log_audit_event`].
+#[derive(Debug, Clone, Copy)]
+pub struct AuditRecord<'a> {
+    pub event_type: &'a str,
+    pub user_id: &'a str,
+    pub team_id: &'a str,
+    pub resource: &'a str,
+    pub action: &'a str,
+    pub result: &'a str,
+}
+
 /// Optional fields for [`Logger::log_audit_event`] (Julia: kwargs).
 #[derive(Debug, Clone, Default)]
 pub struct AuditEventOptions {
@@ -115,12 +126,7 @@ impl Logger {
     /// the event id.
     pub fn log_audit_event(
         &mut self,
-        event_type: &str,
-        user_id: &str,
-        team_id: &str,
-        resource: &str,
-        action: &str,
-        result: &str,
+        record: AuditRecord<'_>,
         options: AuditEventOptions,
     ) -> String {
         let event_id = format!("audit_{}", self.rng.rand_string(12));
@@ -133,12 +139,12 @@ impl Logger {
         let event = AuditEvent {
             event_id: event_id.clone(),
             timestamp: now_epoch_secs(),
-            event_type: event_type.to_string(),
-            user_id: user_id.to_string(),
-            team_id: team_id.to_string(),
-            resource: resource.to_string(),
-            action: action.to_string(),
-            result: result.to_string(),
+            event_type: record.event_type.to_string(),
+            user_id: record.user_id.to_string(),
+            team_id: record.team_id.to_string(),
+            resource: record.resource.to_string(),
+            action: record.action.to_string(),
+            result: record.result.to_string(),
             ip_address: options.ip_address.unwrap_or_else(|| "127.0.0.1".into()),
             user_agent: options.user_agent.unwrap_or_else(|| "System".into()),
             session_id: options
@@ -236,11 +242,7 @@ pub fn validate_security_context(
     {
         return false;
     }
-    if !context
-        .permissions
-        .iter()
-        .any(|p| p == required_permission)
-    {
+    if !context.permissions.iter().any(|p| p == required_permission) {
         return false;
     }
     // Source defaults: user level defaults to 0, required to 1.
@@ -252,10 +254,7 @@ pub fn validate_security_context(
         -1 => 1,
         v => v,
     };
-    if user_level < required_level {
-        return false;
-    }
-    true
+    user_level >= required_level
 }
 
 fn remove_all_case_insensitive(haystack: &str, needle: &str) -> String {
@@ -329,7 +328,9 @@ pub fn sanitize_input(input: &str, input_type: &str) -> String {
                 .chars()
                 .filter(|c| !matches!(c, '\'' | '"' | '\\' | ';'))
                 .collect();
-            for kw in ["union", "select", "insert", "update", "delete", "drop", "exec", "script"] {
+            for kw in [
+                "union", "select", "insert", "update", "delete", "drop", "exec", "script",
+            ] {
                 sanitized = remove_all_case_insensitive(&sanitized, kw);
             }
         }
@@ -409,7 +410,14 @@ impl ComplianceValidator {
     ) -> ComplianceCheck {
         let cache_key = format!(
             "{regulation}_{}",
-            sha256_hex(&Value::Object(data.iter().map(|(k, v)| (k.clone(), v.clone())).collect::<serde_json::Map<String, Value>>()).to_string())
+            sha256_hex(
+                &Value::Object(
+                    data.iter()
+                        .map(|(k, v)| (k.clone(), v.clone()))
+                        .collect::<serde_json::Map<String, Value>>()
+                )
+                .to_string()
+            )
         );
         if let Some((cached_result, cached_time)) =
             self.compliance_cache.borrow().get(&cache_key).cloned()
@@ -425,10 +433,9 @@ impl ComplianceValidator {
             "PCI-DSS" => validate_pci_compliance(data, context),
             _ => validate_general_compliance(regulation, data, context),
         };
-        self.compliance_cache.borrow_mut().insert(
-            cache_key,
-            (result.status == "compliant", now_epoch_secs()),
-        );
+        self.compliance_cache
+            .borrow_mut()
+            .insert(cache_key, (result.status == "compliant", now_epoch_secs()));
         result
     }
 }
@@ -494,9 +501,7 @@ pub fn validate_gdpr_compliance(
     } else {
         Vec::new()
     };
-    let due_date = data
-        .get("compliance_deadline")
-        .and_then(|v| v.as_i64());
+    let due_date = data.get("compliance_deadline").and_then(|v| v.as_i64());
     ComplianceCheck {
         regulation: "GDPR".into(),
         requirement: "General Data Protection Regulation".into(),
@@ -520,7 +525,11 @@ pub fn create_cached_compliance_check(
     compliant: bool,
     timestamp: i64,
 ) -> ComplianceCheck {
-    let status = if compliant { "compliant" } else { "non_compliant" };
+    let status = if compliant {
+        "compliant"
+    } else {
+        "non_compliant"
+    };
     ComplianceCheck {
         regulation: regulation.to_string(),
         requirement: "Cached compliance result".into(),
@@ -536,7 +545,10 @@ pub fn create_cached_compliance_check(
 
 /// Julia `validate_sox_compliance` — the source's fixed-result mock,
 /// ported as defined.
-pub fn validate_sox_compliance(_data: &HashMap<String, Value>, _ctx: &SecurityContext) -> ComplianceCheck {
+pub fn validate_sox_compliance(
+    _data: &HashMap<String, Value>,
+    _ctx: &SecurityContext,
+) -> ComplianceCheck {
     ComplianceCheck {
         regulation: "SOX".into(),
         requirement: "Sarbanes-Oxley Act".into(),
@@ -552,7 +564,10 @@ pub fn validate_sox_compliance(_data: &HashMap<String, Value>, _ctx: &SecurityCo
 
 /// Julia `validate_hipaa_compliance` — the source's fixed-result
 /// mock, ported as defined.
-pub fn validate_hipaa_compliance(_data: &HashMap<String, Value>, _ctx: &SecurityContext) -> ComplianceCheck {
+pub fn validate_hipaa_compliance(
+    _data: &HashMap<String, Value>,
+    _ctx: &SecurityContext,
+) -> ComplianceCheck {
     ComplianceCheck {
         regulation: "HIPAA".into(),
         requirement: "Health Insurance Portability and Accountability Act".into(),
@@ -568,7 +583,10 @@ pub fn validate_hipaa_compliance(_data: &HashMap<String, Value>, _ctx: &Security
 
 /// Julia `validate_pci_compliance` — the source's fixed-result mock,
 /// ported as defined.
-pub fn validate_pci_compliance(_data: &HashMap<String, Value>, _ctx: &SecurityContext) -> ComplianceCheck {
+pub fn validate_pci_compliance(
+    _data: &HashMap<String, Value>,
+    _ctx: &SecurityContext,
+) -> ComplianceCheck {
     ComplianceCheck {
         regulation: "PCI-DSS".into(),
         requirement: "Payment Card Industry Data Security Standard".into(),
@@ -713,7 +731,11 @@ impl PerformanceMonitor {
         }
         if !metric.success {
             let error_rate = self.calculate_recent_error_rate(&metric.command_name);
-            let er_threshold = self.sla_thresholds.get("error_rate").copied().unwrap_or(0.01);
+            let er_threshold = self
+                .sla_thresholds
+                .get("error_rate")
+                .copied()
+                .unwrap_or(0.01);
             if error_rate > er_threshold {
                 violations.push(format!(
                     "Error rate SLA violation: {:.2}% > {}%",
@@ -790,10 +812,19 @@ impl PerformanceMonitor {
         response_times.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
         HashMap::from([
             ("avg_response_time".into(), avg),
-            ("p95_response_time".into(), quantile_sorted(&response_times, 0.95)),
-            ("p99_response_time".into(), quantile_sorted(&response_times, 0.99)),
+            (
+                "p95_response_time".into(),
+                quantile_sorted(&response_times, 0.95),
+            ),
+            (
+                "p99_response_time".into(),
+                quantile_sorted(&response_times, 0.99),
+            ),
             ("success_rate".into(), success_count / total_count),
-            ("error_rate".into(), (total_count - success_count) / total_count),
+            (
+                "error_rate".into(),
+                (total_count - success_count) / total_count,
+            ),
             ("availability".into(), success_count / total_count),
             ("throughput".into(), total_count / time_window_hours as f64),
             ("total_requests".into(), total_count),
@@ -902,16 +933,16 @@ mod tests {
 
     #[test]
     fn sanitize_html_command_path() {
-        assert_eq!(
-            sanitize_input("<b onclick=\"x()\">hi</b>", "html"),
-            "hi"
-        );
+        assert_eq!(sanitize_input("<b onclick=\"x()\">hi</b>", "html"), "hi");
         // ';' stripped, then the "rm" keyword removed (case-insensitive).
         assert_eq!(sanitize_input("ls; rm -rf /", "command"), "ls  -rf /");
         let cmd = sanitize_input("echo $(whoami) && ls", "command");
         assert!(!cmd.contains('$') && !cmd.contains('(') && !cmd.contains('&'));
         // ".." sequences and <> stripped from paths.
-        assert_eq!(sanitize_input("..\\..\\etc<passwd>", "path"), "\\\\etcpasswd");
+        assert_eq!(
+            sanitize_input("..\\..\\etc<passwd>", "path"),
+            "\\\\etcpasswd"
+        );
     }
 
     #[test]
@@ -928,8 +959,14 @@ mod tests {
         assert_eq!(calculate_retention_period("internal", &[]), 1095);
         assert_eq!(calculate_retention_period("restricted", &[]), 3650);
         assert_eq!(calculate_retention_period("public", &["SOX".into()]), 2555);
-        assert_eq!(calculate_retention_period("public", &["HIPAA".into()]), 2190);
-        assert_eq!(calculate_retention_period("confidential", &["GDPR".into()]), 2555);
+        assert_eq!(
+            calculate_retention_period("public", &["HIPAA".into()]),
+            2190
+        );
+        assert_eq!(
+            calculate_retention_period("confidential", &["GDPR".into()]),
+            2555
+        );
         assert_eq!(calculate_retention_period("unknown", &[]), 1095);
     }
 
@@ -937,7 +974,7 @@ mod tests {
     fn xor_encryption_roundtrip_shape() {
         let enc = encrypt_sensitive_data("hello", "key");
         assert_eq!(enc.len(), 10); // 5 bytes × 2 hex chars
-        // XOR with the same key restores the bytes.
+                                   // XOR with the same key restores the bytes.
         let bytes: Vec<u8> = (0..enc.len())
             .step_by(2)
             .map(|i| u8::from_str_radix(&enc[i..i + 2], 16).unwrap())
@@ -958,12 +995,14 @@ mod tests {
         logger.batch_size = 2;
         logger.flush_interval_seconds = 3600;
         let id1 = logger.log_audit_event(
-            "command_execution",
-            "u1",
-            "t1",
-            "res",
-            "read",
-            "success",
+            AuditRecord {
+                event_type: "command_execution",
+                user_id: "u1",
+                team_id: "t1",
+                resource: "res",
+                action: "read",
+                result: "success",
+            },
             AuditEventOptions::default(),
         );
         assert!(id1.starts_with("audit_"));
@@ -971,12 +1010,14 @@ mod tests {
         assert_eq!(logger.current_batch[0].retention_period, 1095); // internal default
         assert_eq!(logger.current_batch[0].ip_address, "127.0.0.1");
         logger.log_audit_event(
-            "data_access",
-            "u1",
-            "t1",
-            "res",
-            "read",
-            "success",
+            AuditRecord {
+                event_type: "data_access",
+                user_id: "u1",
+                team_id: "t1",
+                resource: "res",
+                action: "read",
+                result: "success",
+            },
             AuditEventOptions {
                 sensitivity_level: Some("restricted".into()),
                 compliance_tags: vec!["SOX".into()],
@@ -1047,7 +1088,9 @@ mod tests {
         let r2 = mon.monitor_performance("deploy", 5.0, true, HashMap::new());
         assert!(r2.starts_with("alert_"), "got {r2}");
         assert_eq!(mon.alerts.len(), 1);
-        assert!(mon.alerts[0].message.contains("Response time SLA violation"));
+        assert!(mon.alerts[0]
+            .message
+            .contains("Response time SLA violation"));
         let metrics = mon.calculate_sla_metrics(24);
         assert_eq!(metrics["total_requests"], 2.0);
         assert_eq!(metrics["avg_response_time"], 3.0);

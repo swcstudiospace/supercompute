@@ -29,8 +29,10 @@ pub use etd_validator::{
     generate_validation_report, get_validation_statistics, validate_etd_claim, EtdClaim,
     EtdValidationFramework, EtdValidationLevel, ProvenanceLabel, ValidationResult,
 };
-pub use r_integration::{native_statistical_analysis, RBridgeError, RAnalysisResult, RShowcase};
-pub use web_interface::{create_api_documentation, initialize_web_interface, Route, WebInterfaceApp};
+pub use r_integration::{native_statistical_analysis, RAnalysisResult, RBridgeError, RShowcase};
+pub use web_interface::{
+    create_api_documentation, initialize_web_interface, Route, WebInterfaceApp,
+};
 pub use xml_transformer::{
     transform_simple, transform_to_data_science_format, validate_xml_input,
     SimpleXmlTransformationEngine, XmlTransformationEngine,
@@ -41,7 +43,7 @@ use std::collections::BTreeMap;
 /// Julia `SupercomputeRApp`: the three core components the source's app
 /// assembled (validator, simple XML transformer, dimensional monitor),
 /// plus the web route table.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct SupercomputeRApp {
     pub etd_validator: EtdValidationFramework,
     pub xml_transformer: SimpleXmlTransformationEngine,
@@ -49,25 +51,21 @@ pub struct SupercomputeRApp {
     pub web_interface: WebInterfaceApp,
 }
 
-impl Default for SupercomputeRApp {
-    fn default() -> Self {
-        SupercomputeRApp {
-            etd_validator: EtdValidationFramework::default(),
-            xml_transformer: SimpleXmlTransformationEngine::default(),
-            dimensional_monitor: DimensionalMonitorSystem::default(),
-            web_interface: initialize_web_interface(),
-        }
-    }
-}
-
 /// Convenience matching the source's exported `validate_etd_claim`.
-pub fn validate_claim(app: &mut SupercomputeRApp, claim: &EtdClaim, level: EtdValidationLevel) -> ValidationResult {
+pub fn validate_claim(
+    app: &mut SupercomputeRApp,
+    claim: &EtdClaim,
+    level: EtdValidationLevel,
+) -> ValidationResult {
     let mut rng = etd_validator::Rng::new(42);
     validate_etd_claim(&mut app.etd_validator, claim, level, None, &mut rng)
 }
 
 /// Convenience matching the source's exported `transform_xml_data`.
-pub fn transform_xml_data(app: &SupercomputeRApp, xml_content: &str) -> BTreeMap<String, serde_json::Value> {
+pub fn transform_xml_data(
+    app: &SupercomputeRApp,
+    xml_content: &str,
+) -> BTreeMap<String, serde_json::Value> {
     transform_simple(&app.xml_transformer, xml_content)
 }
 
@@ -97,16 +95,25 @@ pub fn demonstrate_capabilities(app: &mut SupercomputeRApp) -> BTreeMap<String, 
     let transformation = transform_xml_data(app, sample_xml);
     let snapshot = get_dimensional_snapshot(&app.dimensional_monitor);
     let mut out = BTreeMap::new();
-    out.insert("etd_validation".into(), serde_json::json!({
-        "is_validated": result.is_validated,
-        "confidence_score": result.confidence_score,
-        "provenance": claim.provenance.as_str(),
-    }));
-    out.insert("xml_transformation_sections".into(), serde_json::json!(transformation.len()));
-    out.insert("dimensional_monitoring".into(), serde_json::json!({
-        "alert_count": snapshot.alert_count,
-        "overall_health_score": snapshot.overall_health_score,
-    }));
+    out.insert(
+        "etd_validation".into(),
+        serde_json::json!({
+            "is_validated": result.is_validated,
+            "confidence_score": result.confidence_score,
+            "provenance": claim.provenance.as_str(),
+        }),
+    );
+    out.insert(
+        "xml_transformation_sections".into(),
+        serde_json::json!(transformation.len()),
+    );
+    out.insert(
+        "dimensional_monitoring".into(),
+        serde_json::json!({
+            "alert_count": snapshot.alert_count,
+            "overall_health_score": snapshot.overall_health_score,
+        }),
+    );
     out
 }
 
@@ -128,7 +135,10 @@ mod tests {
         let mut app = SupercomputeRApp::default();
         let demo = demonstrate_capabilities(&mut app);
         assert!(demo.contains_key("etd_validation"));
-        assert_eq!(demo["etd_validation"]["provenance"], serde_json::json!("hypothetical"));
+        assert_eq!(
+            demo["etd_validation"]["provenance"],
+            serde_json::json!("hypothetical")
+        );
         assert_eq!(app.etd_validator.validation_history.len(), 1);
     }
 }

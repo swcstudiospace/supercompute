@@ -364,9 +364,9 @@ pub fn format_etd_summary(etd: &EtdCalculation) -> String {
 /// Julia `validate_quality_gate` — every threshold must be met by the
 /// gate's actual values (missing criteria count as 0.0).
 pub fn validate_quality_gate(gate: &QualityGate) -> bool {
-    gate.threshold_values
-        .iter()
-        .all(|(criterion, threshold)| gate.actual_values.get(criterion).copied().unwrap_or(0.0) >= *threshold)
+    gate.threshold_values.iter().all(|(criterion, threshold)| {
+        gate.actual_values.get(criterion).copied().unwrap_or(0.0) >= *threshold
+    })
 }
 
 #[cfg(test)]

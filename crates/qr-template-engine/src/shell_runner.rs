@@ -97,8 +97,7 @@ impl ShellRunner {
         if !filepath.ends_with(".json") {
             return Err(RunnerError::UnsupportedFormat(filepath.to_string()));
         }
-        let text = std::fs::read_to_string(filepath)
-            .map_err(|e| RunnerError::Io(e.to_string()))?;
+        let text = std::fs::read_to_string(filepath).map_err(|e| RunnerError::Io(e.to_string()))?;
         let protocol: Value =
             serde_json::from_str(&text).map_err(|e| RunnerError::Parse(e.to_string()))?;
         self.register_protocol(filepath, protocol.clone());
@@ -144,10 +143,7 @@ impl ShellRunner {
             .get(protocol_name)
             .cloned()
             .ok_or_else(|| RunnerError::ProtocolNotFound(protocol_name.to_string()))?;
-        let execution_id = format!(
-            "exec_{}",
-            &sha256_hex(&now_epoch_secs().to_string())[..8]
-        );
+        let execution_id = format!("exec_{}", &sha256_hex(&now_epoch_secs().to_string())[..8]);
         let start = Instant::now();
 
         let commands: Vec<Value> = protocol
@@ -174,10 +170,7 @@ impl ShellRunner {
             }
             ExecutionMode::Sequential => {
                 for (i, cmd) in commands.iter().enumerate() {
-                    results.insert(
-                        format!("command_{}", i + 1),
-                        execute_command(cmd, params),
-                    );
+                    results.insert(format!("command_{}", i + 1), execute_command(cmd, params));
                 }
             }
         }
@@ -259,7 +252,9 @@ mod tests {
             .execute_protocol("greet", ExecutionMode::Sequential, &params)
             .unwrap();
         match &results["command_1"] {
-            CommandResult::Shell { stdout, returncode, .. } => {
+            CommandResult::Shell {
+                stdout, returncode, ..
+            } => {
                 assert_eq!(stdout.trim(), "hello world");
                 assert_eq!(*returncode, 0);
             }

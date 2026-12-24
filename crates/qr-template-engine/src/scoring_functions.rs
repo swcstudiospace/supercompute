@@ -95,8 +95,9 @@ impl QuantumScoringContext {
         let coherence_matrix: Vec<Vec<f64>> = (0..d1)
             .map(|i| (0..d2).map(|j| if i == j { 1.0 } else { 0.0 }).collect())
             .collect();
-        let resonance_patterns: Vec<Vec<f64>> =
-            (0..5).map(|_| (0..d1).map(|_| rng.next_gaussian()).collect()).collect();
+        let resonance_patterns: Vec<Vec<f64>> = (0..5)
+            .map(|_| (0..d1).map(|_| rng.next_gaussian()).collect())
+            .collect();
         QuantumScoringContext {
             field_tensor,
             coherence_matrix,
@@ -151,7 +152,11 @@ pub struct ScoringReport {
 /// Complete quantum scoring with all metrics (Julia `comprehensive_score`).
 /// Sub-scores other than relevance are the source's own placeholder
 /// constants, preserved as-is.
-pub fn comprehensive_score<E: Embedder>(response: &str, query: &str, embedder: &E) -> ScoringReport {
+pub fn comprehensive_score<E: Embedder>(
+    response: &str,
+    query: &str,
+    embedder: &E,
+) -> ScoringReport {
     let context = QuantumScoringContext::default();
     let mut scores = HashMap::new();
     scores.insert(
@@ -186,8 +191,18 @@ mod tests {
     fn identical_texts_score_highest() {
         let embedder = HashEmbedder::default();
         let ctx = QuantumScoringContext::new((4, 4, 4));
-        let same = score_relevance("quantum field resonance", "quantum field resonance", &embedder, &ctx);
-        let different = score_relevance("banana bread recipe", "quantum field resonance", &embedder, &ctx);
+        let same = score_relevance(
+            "quantum field resonance",
+            "quantum field resonance",
+            &embedder,
+            &ctx,
+        );
+        let different = score_relevance(
+            "banana bread recipe",
+            "quantum field resonance",
+            &embedder,
+            &ctx,
+        );
         assert!(same > different);
         // cosine 1.0 for identical → 0.7 + 0.15 = 0.85
         assert!((same - 0.85).abs() < 1e-9);

@@ -33,4 +33,4 @@ pub use claude_adapter::ClaudeCodeAdapter;
 pub use enterprise_utils::{ComplianceValidator, Logger, PerformanceMonitor, SecurityContext};
 pub use sdlc_types::{ProjectMetrics, SdlcPhase, TeamRole};
 pub use team_protocols::{Team, TeamMember, Workflow};
-pub use warp_speed_commands::{WarpSpeedAdapter, initialize_warp_speed_commands};
+pub use warp_speed_commands::{initialize_warp_speed_commands, WarpSpeedAdapter};

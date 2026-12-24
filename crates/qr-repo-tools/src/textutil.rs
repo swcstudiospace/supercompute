@@ -89,7 +89,10 @@ pub fn replace_word_then_literal<F: Fn(&str) -> String>(
                 let (capture, rest) = word.split_at(split);
                 if rest == tail {
                     let after = end;
-                    if !require_boundary_after || after >= chars.len() || !is_word_char(chars[after]) {
+                    if !require_boundary_after
+                        || after >= chars.len()
+                        || !is_word_char(chars[after])
+                    {
                         out.push_str(&replacement(capture));
                         replaced = true;
                     }
@@ -98,9 +101,15 @@ pub fn replace_word_then_literal<F: Fn(&str) -> String>(
             }
             if !replaced {
                 // Also handle tail extending beyond the word run (non-word chars).
-                if matches_at(&chars, end, &tail_chars) && !tail.is_empty() && !is_word_char(tail_chars[0]) {
+                if matches_at(&chars, end, &tail_chars)
+                    && !tail.is_empty()
+                    && !is_word_char(tail_chars[0])
+                {
                     let after = end + tail_chars.len();
-                    if !require_boundary_after || after >= chars.len() || !is_word_char(chars[after]) {
+                    if !require_boundary_after
+                        || after >= chars.len()
+                        || !is_word_char(chars[after])
+                    {
                         out.push_str(&replacement(&word));
                         i = after;
                         continue;
@@ -159,14 +168,22 @@ pub fn replace_whole_word<F: Fn(&str) -> String>(
 /// `update_to_programmer.jl`: all-uppercase → "PROGRAMMER", titlecase →
 /// "Programmer", otherwise "programmer".
 pub fn programmer_case(matched: &str) -> String {
-    if matched.chars().all(|c| !c.is_alphabetic() || c.is_uppercase()) && matched.chars().any(|c| c.is_alphabetic()) {
+    if matched
+        .chars()
+        .all(|c| !c.is_alphabetic() || c.is_uppercase())
+        && matched.chars().any(|c| c.is_alphabetic())
+    {
         "PROGRAMMER".to_string()
     } else if matched
         .chars()
         .next()
         .map(|c| c.is_uppercase())
         .unwrap_or(false)
-        && matched[matched.char_indices().nth(1).map(|(i, _)| i).unwrap_or(matched.len())..]
+        && matched[matched
+            .char_indices()
+            .nth(1)
+            .map(|(i, _)| i)
+            .unwrap_or(matched.len())..]
             .chars()
             .all(|c| !c.is_alphabetic() || c.is_lowercase())
     {
@@ -183,7 +200,11 @@ mod tests {
     #[test]
     fn word_pattern_replacement() {
         assert_eq!(
-            replace_word_pattern("see [`foo.agent.md`]", "[`{}.agent.md`]", "[`{}.programmer.md`]"),
+            replace_word_pattern(
+                "see [`foo.agent.md`]",
+                "[`{}.agent.md`]",
+                "[`{}.programmer.md`]"
+            ),
             "see [`foo.programmer.md`]"
         );
         assert_eq!(
@@ -195,7 +216,12 @@ mod tests {
     #[test]
     fn whole_word_replacement() {
         assert_eq!(
-            replace_whole_word("the agent and Agent AGENT agents", "agent", true, programmer_case),
+            replace_whole_word(
+                "the agent and Agent AGENT agents",
+                "agent",
+                true,
+                programmer_case
+            ),
             "the programmer and Programmer PROGRAMMER agents"
         );
     }
@@ -203,13 +229,18 @@ mod tests {
     #[test]
     fn word_then_literal() {
         assert_eq!(
-            replace_word_then_literal("ResearchAgent and Agent", "Agent", true, |c| format!("{c}Programmer")),
+            replace_word_then_literal("ResearchAgent and Agent", "Agent", true, |c| format!(
+                "{c}Programmer"
+            )),
             "ResearchProgrammer and Agent"
         );
     }
 
     #[test]
     fn line_counting() {
-        assert_eq!(count_lines_containing("Agent one\nno match\nAGENT two", "agent"), 2);
+        assert_eq!(
+            count_lines_containing("Agent one\nno match\nAGENT two", "agent"),
+            2
+        );
     }
 }

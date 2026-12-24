@@ -372,15 +372,25 @@ pub fn generate_etd_report(reports: &[EtdReport]) -> String {
     ));
     report.push_str("FINANCIAL IMPACT\n");
     report.push_str("───────────────────────────────────────────────────────────────────\n");
-    report.push_str(&format!("Immediate Value:         ${:.2}\n", total_immediate));
-    report.push_str(&format!("Compound Value:          ${:.2}\n", total_compound));
+    report.push_str(&format!(
+        "Immediate Value:         ${:.2}\n",
+        total_immediate
+    ));
+    report.push_str(&format!(
+        "Compound Value:          ${:.2}\n",
+        total_compound
+    ));
     report.push_str(&format!("Annual Projection:       ${:.2}\n", total_annual));
     report.push_str(&format!("Average ROI:             {:.1}%\n\n", avg_roi));
     report.push_str("EFFICIENCY METRICS\n");
     report.push_str("───────────────────────────────────────────────────────────────────\n");
 
     let mut sorted = reports.to_vec();
-    sorted.sort_by(|a, b| b.compound_value_usd.partial_cmp(&a.compound_value_usd).unwrap());
+    sorted.sort_by(|a, b| {
+        b.compound_value_usd
+            .partial_cmp(&a.compound_value_usd)
+            .unwrap()
+    });
     report.push_str("\nTOP VALUE GENERATORS:\n");
     for (i, r) in sorted.iter().take(5).enumerate() {
         report.push_str(&format!(

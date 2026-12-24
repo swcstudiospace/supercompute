@@ -102,7 +102,7 @@ fn encode_int_word(v: i128) -> String {
         let low = (v as u128).to_string();
         let _ = low;
         // 2^256 + v rendered in hex: 32 bytes of 0xff-prefixed two's complement.
-        let bytes = (v as i128).to_be_bytes();
+        let bytes = v.to_be_bytes();
         let mut word = [0xffu8; 32];
         word[16..].copy_from_slice(&bytes);
         bytes_to_hex(&word)
@@ -237,7 +237,10 @@ pub fn decode_result(hex_data: &str, output_types: &[String]) -> Result<DecodedV
     let mut results = Vec::new();
     let mut offset = 0usize;
     for ty in output_types {
-        if matches!(ty.as_str(), "uint256" | "int256" | "uint80" | "address" | "bool") {
+        if matches!(
+            ty.as_str(),
+            "uint256" | "int256" | "uint80" | "address" | "bool"
+        ) {
             if offset + 64 > data.len() {
                 return Err(AbiError::MalformedData(hex_data.to_string()));
             }
@@ -297,7 +300,10 @@ mod tests {
             AbiMethod::new("latestAnswer()", &[], &["int256"]),
         )]);
         let call = encode_function_call("latestAnswer", &[], &abi).unwrap();
-        let expected = format!("0x{}", crate::sha256::bytes_to_hex(&sha256(b"latestAnswer()")[..4]));
+        let expected = format!(
+            "0x{}",
+            crate::sha256::bytes_to_hex(&sha256(b"latestAnswer()")[..4])
+        );
         assert_eq!(call, expected);
     }
 

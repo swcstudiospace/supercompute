@@ -29,9 +29,7 @@ use serde_json::{json, Value};
 
 use crate::command_interface::{ParsedCommand, ProtocolError};
 use crate::identity_protocol::strip_i_am_prefix;
-use crate::unified_slash_command::{
-    parse_slash_syntax, ConsciousnessLevel,
-};
+use crate::unified_slash_command::{parse_slash_syntax, ConsciousnessLevel};
 use ConsciousnessLevel::*;
 
 /// Julia `IdentityContext` — agent identity and alignment state for
@@ -147,12 +145,16 @@ impl AlignmentRouter {
             consciousness_requirement: required_consciousness,
             alignment_score: score,
             confidence: calculate_confidence(score, &alignment_scores),
-            alternative_routes: alignment_scores.iter().map(|(k, v)| (k.clone(), *v)).collect(),
+            alternative_routes: alignment_scores
+                .iter()
+                .map(|(k, v)| (k.clone(), *v))
+                .collect(),
             reasoning: generate_routing_reasoning(&parsed, context, &selected_handler),
             etd_projection: project_etd_value(&parsed, context, &selected_handler),
         };
 
-        let result = self.execute_through_handler(&selected_handler, &parsed, context, &decision)?;
+        let result =
+            self.execute_through_handler(&selected_handler, &parsed, context, &decision)?;
         self.update_routing_metrics(context, &decision, Some(&result));
         Ok((result, decision))
     }
@@ -183,9 +185,10 @@ impl AlignmentRouter {
         context: &IdentityContext,
         decision: &RoutingDecision,
     ) -> Result<Value, ProtocolError> {
-        let handler_func = self.handlers.get(handler).ok_or_else(|| {
-            ProtocolError::Rejected(format!("Handler not found: {handler}"))
-        })?;
+        let handler_func = self
+            .handlers
+            .get(handler)
+            .ok_or_else(|| ProtocolError::Rejected(format!("Handler not found: {handler}")))?;
         let exec_context = ExecutionContext {
             parsed: parsed.clone(),
             identity: context.clone(),
@@ -244,17 +247,28 @@ pub fn create_alignment_router() -> AlignmentRouter {
     let mut register = |name: &str, status: &'static str, result: &'static str| {
         handlers.insert(
             name.to_string(),
-            Box::new(move |_ctx: &ExecutionContext| {
-                json!({"status": status, "result": result})
-            }) as HandlerFn,
+            Box::new(move |_ctx: &ExecutionContext| json!({"status": status, "result": result}))
+                as HandlerFn,
         );
     };
     register("alignment_handler", "aligned", "Alignment command executed");
-    register("blockchain_handler", "success", "Blockchain command executed");
+    register(
+        "blockchain_handler",
+        "success",
+        "Blockchain command executed",
+    );
     register("defi_handler", "success", "DeFi command executed");
     register("nft_handler", "success", "NFT command executed");
-    register("quantum_handler", "superposition", "Quantum command executed");
-    register("consciousness_handler", "elevated", "Consciousness command executed");
+    register(
+        "quantum_handler",
+        "superposition",
+        "Quantum command executed",
+    );
+    register(
+        "consciousness_handler",
+        "elevated",
+        "Consciousness command executed",
+    );
     register("omega_handler", "transcendent", "Omega command executed");
     register("default_handler", "handled", "Default handler executed");
     register("fallback_handler", "fallback", "Fallback handler executed");
@@ -385,10 +399,17 @@ pub fn calculate_identity_alignment(identity: &str, handler: &str) -> f64 {
         return 1.0;
     }
     let alignments: [(&str, &[(&str, f64)]); 7] = [
-        ("alignment", &[("alignment_handler", 1.0), ("safety_handler", 0.8)]),
+        (
+            "alignment",
+            &[("alignment_handler", 1.0), ("safety_handler", 0.8)],
+        ),
         (
             "blockchain",
-            &[("blockchain_handler", 1.0), ("defi_handler", 0.9), ("nft_handler", 0.85)],
+            &[
+                ("blockchain_handler", 1.0),
+                ("defi_handler", 0.9),
+                ("nft_handler", 0.85),
+            ],
         ),
         (
             "quantum",
@@ -521,8 +542,7 @@ pub fn elevate_consciousness(context: &mut IdentityContext, target: Consciousnes
     context.elevation_history.push(context.consciousness_level);
     context.consciousness_level = target;
     let level_factor = target.as_int() as f64 / 5.0;
-    context.quantum_coherence =
-        (context.quantum_coherence * (1.0 + level_factor)).min(1.0);
+    context.quantum_coherence = (context.quantum_coherence * (1.0 + level_factor)).min(1.0);
     context.superposition_states = target.as_int() as i64 * 2;
     context.consciousness_score = level_factor;
 }
@@ -565,12 +585,14 @@ pub fn generate_routing_reasoning(
 
 /// Julia `project_etd_value` — base ETD by consciousness level ×
 /// specialization and coherence multipliers.
-pub fn project_etd_value(
-    _parsed: &ParsedCommand,
-    context: &IdentityContext,
-    handler: &str,
-) -> f64 {
-    let base_etd = [45_000.0, 125_000.0, 2_000_000.0, 10_000_000.0, 100_000_000.0];
+pub fn project_etd_value(_parsed: &ParsedCommand, context: &IdentityContext, handler: &str) -> f64 {
+    let base_etd = [
+        45_000.0,
+        125_000.0,
+        2_000_000.0,
+        10_000_000.0,
+        100_000_000.0,
+    ];
     let level_etd = base_etd[(context.consciousness_level.as_int() - 1) as usize];
     let specialization_mult = if context.specialization.iter().any(|s| s == handler) {
         1.5
@@ -669,7 +691,10 @@ mod tests {
     #[test]
     fn identity_declaration_parsing() {
         assert_eq!(parse_identity_declaration("I am this"), "contextual_entity");
-        assert_eq!(parse_identity_declaration("I am that"), "transcendent_entity");
+        assert_eq!(
+            parse_identity_declaration("I am that"),
+            "transcendent_entity"
+        );
         assert_eq!(
             parse_identity_declaration("I am a quantum architect"),
             "a quantum architect"
@@ -691,10 +716,22 @@ mod tests {
 
     #[test]
     fn identity_alignment_mapping() {
-        assert_eq!(calculate_identity_alignment("blockchain", "blockchain_handler"), 1.0);
-        assert_eq!(calculate_identity_alignment("blockchain expert", "defi_handler"), 0.9);
-        assert_eq!(calculate_identity_alignment("quantum", "omega_handler"), 0.5);
-        assert_eq!(calculate_identity_alignment("nothing known", "defi_handler"), 0.5);
+        assert_eq!(
+            calculate_identity_alignment("blockchain", "blockchain_handler"),
+            1.0
+        );
+        assert_eq!(
+            calculate_identity_alignment("blockchain expert", "defi_handler"),
+            0.9
+        );
+        assert_eq!(
+            calculate_identity_alignment("quantum", "omega_handler"),
+            0.5
+        );
+        assert_eq!(
+            calculate_identity_alignment("nothing known", "defi_handler"),
+            0.5
+        );
         assert_eq!(
             calculate_identity_alignment("transcendent_entity", "omega_handler"),
             0.95
@@ -703,10 +740,22 @@ mod tests {
 
     #[test]
     fn consciousness_alignment_scoring() {
-        assert_eq!(calculate_consciousness_alignment(Gamma, "blockchain_handler"), 1.0);
-        assert_eq!(calculate_consciousness_alignment(Omega, "blockchain_handler"), 0.8);
-        assert_eq!(calculate_consciousness_alignment(Alpha, "quantum_handler"), 0.125);
-        assert_eq!(calculate_consciousness_alignment(Alpha, "default_handler"), 1.0);
+        assert_eq!(
+            calculate_consciousness_alignment(Gamma, "blockchain_handler"),
+            1.0
+        );
+        assert_eq!(
+            calculate_consciousness_alignment(Omega, "blockchain_handler"),
+            0.8
+        );
+        assert_eq!(
+            calculate_consciousness_alignment(Alpha, "quantum_handler"),
+            0.125
+        );
+        assert_eq!(
+            calculate_consciousness_alignment(Alpha, "default_handler"),
+            1.0
+        );
     }
 
     #[test]
@@ -739,14 +788,20 @@ mod tests {
     fn select_handler_thresholds() {
         let ctx = create_identity_context("a", "claude");
         let empty: HashMap<String, f64> = HashMap::new();
-        assert_eq!(select_optimal_handler(&empty, &ctx), ("default_handler".into(), 0.0));
+        assert_eq!(
+            select_optimal_handler(&empty, &ctx),
+            ("default_handler".into(), 0.0)
+        );
         let low = HashMap::from([("x_handler".to_string(), 0.2)]);
         assert_eq!(select_optimal_handler(&low, &ctx).0, "fallback_handler");
         let high = HashMap::from([
             ("a_handler".to_string(), 0.4),
             ("b_handler".to_string(), 0.9),
         ]);
-        assert_eq!(select_optimal_handler(&high, &ctx), ("b_handler".into(), 0.9));
+        assert_eq!(
+            select_optimal_handler(&high, &ctx),
+            ("b_handler".into(), 0.9)
+        );
     }
 
     #[test]
@@ -770,7 +825,10 @@ mod tests {
         assert_eq!(ctx.consciousness_score, 0.8);
         let parsed = parse_universal_syntax("/quantum").unwrap();
         // Delta base 10M × 1.0 (no spec) × (1 + 0.9×0.5) = 14.5M
-        assert_eq!(project_etd_value(&parsed, &ctx, "quantum_handler"), 14_500_000.0);
+        assert_eq!(
+            project_etd_value(&parsed, &ctx, "quantum_handler"),
+            14_500_000.0
+        );
     }
 
     #[test]
@@ -825,7 +883,7 @@ mod tests {
     fn router_missing_handler_errors() {
         let mut router = create_alignment_router();
         router.handlers.clear();
-        let mut ctx = create_identity_context("a", "claude");
+        let ctx = create_identity_context("a", "claude");
         let parsed = parse_universal_syntax("/x").unwrap();
         let decision = RoutingDecision {
             command: "x".into(),

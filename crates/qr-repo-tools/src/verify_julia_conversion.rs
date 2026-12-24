@@ -89,8 +89,7 @@ pub fn verify_conversion(dir: &Path) -> ConversionReport {
     if prompts_dir.is_dir() {
         for file in list_files_with_suffix(&prompts_dir, ".md") {
             prompt_files_checked += 1;
-            let content =
-                std::fs::read_to_string(prompts_dir.join(&file)).unwrap_or_default();
+            let content = std::fs::read_to_string(prompts_dir.join(&file)).unwrap_or_default();
             prompt_issues.extend(check_prompt_content(&file, &content));
         }
     }
@@ -99,9 +98,7 @@ pub fn verify_conversion(dir: &Path) -> ConversionReport {
         match std::fs::read_to_string(dir.join("README.md")) {
             Ok(content) => (
                 Some(content.contains("supercomputeprogramming.org")),
-                Some(
-                    content.contains("Quantum Forest") || content.contains("Rainforest"),
-                ),
+                Some(content.contains("Quantum Forest") || content.contains("Rainforest")),
             ),
             Err(_) => (None, None),
         };
@@ -139,10 +136,8 @@ mod tests {
 
     #[test]
     fn verify_conversion_end_to_end() {
-        let dir = std::env::temp_dir().join(format!(
-            "qr-repo-tools-conversion-{}",
-            std::process::id()
-        ));
+        let dir =
+            std::env::temp_dir().join(format!("qr-repo-tools-conversion-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("PROMPTS")).unwrap();
         std::fs::write(dir.join("engine.jl"), "module X end").unwrap();
         std::fs::write(dir.join("leftover.py"), "print(1)").unwrap();

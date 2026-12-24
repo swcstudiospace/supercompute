@@ -225,8 +225,11 @@ impl UniversalCommandAdapter for UnifiedAdapter {
         let start = std::time::Instant::now();
         let result = route_command(self, parsed, &UnavailableAlignment);
         let execution_time = start.elapsed().as_secs_f64();
-        let etd_value =
-            calculate_command_etd(parsed.command_name(), execution_time, self.consciousness_level);
+        let etd_value = calculate_command_etd(
+            parsed.command_name(),
+            execution_time,
+            self.consciousness_level,
+        );
         let knowledge_hash = hash_knowledge(&result);
         Ok(JuliaCommandResult {
             success: true,
@@ -488,8 +491,10 @@ pub fn execute_blockchain_command(adapter: &UnifiedAdapter, parsed: &ParsedComma
         "consciousness": adapter.consciousness_level.name(),
     });
     if parsed.arg_or("action", "") == "deploy" {
-        result["contract_address"] =
-            Value::String(format!("0x{}", &sha256_hex(&args_to_json(args).to_string())[..40]));
+        result["contract_address"] = Value::String(format!(
+            "0x{}",
+            &sha256_hex(&args_to_json(args).to_string())[..40]
+        ));
         result["gas_estimate"] = json!(150000);
         result["etd_impact"] = json!(45000.0);
     }
@@ -645,7 +650,10 @@ mod tests {
         assert_eq!(ConsciousnessLevel::Alpha.etd(), 45_000.0);
         assert_eq!(ConsciousnessLevel::Omega.etd(), 100_000_000.0);
         assert!(ConsciousnessLevel::Delta > ConsciousnessLevel::Gamma);
-        assert_eq!(ConsciousnessLevel::from_int(3), Some(ConsciousnessLevel::Gamma));
+        assert_eq!(
+            ConsciousnessLevel::from_int(3),
+            Some(ConsciousnessLevel::Gamma)
+        );
         assert_eq!(ConsciousnessLevel::from_int(9), None);
     }
 
@@ -655,13 +663,13 @@ mod tests {
         assert_eq!(claude.consciousness_level, ConsciousnessLevel::Gamma);
         assert_eq!(claude.quantum_branches, 4);
         assert!(claude.blockchain_enabled);
-        assert_eq!(claude.capabilities["quantum"], true);
+        assert!(claude.capabilities["quantum"]);
         let gpt = UnifiedAdapter::create("gpt");
         assert_eq!(gpt.consciousness_level, ConsciousnessLevel::Alpha);
-        assert_eq!(gpt.capabilities["web_search"], true);
+        assert!(gpt.capabilities["web_search"]);
         let unknown = UnifiedAdapter::create("someone");
         assert_eq!(unknown.quantum_branches, 1);
-        assert_eq!(unknown.capabilities["etd_tracking"], true);
+        assert!(unknown.capabilities["etd_tracking"]);
     }
 
     #[test]
@@ -744,7 +752,10 @@ mod tests {
         // claude has blockchain capability → anchor is created.
         let claude = UnifiedAdapter::create("claude");
         let (_, anchored) = claude
-            .execute_slash_command("/defi action=\"swap\" amount=\"10\" blockchain=true", &UnavailableAlignment)
+            .execute_slash_command(
+                "/defi action=\"swap\" amount=\"10\" blockchain=true",
+                &UnavailableAlignment,
+            )
             .unwrap();
         let record = anchored.blockchain_record.unwrap();
         assert_eq!(record.network, "polygon");

@@ -21,7 +21,6 @@ on:
         default: comprehensive
 
 env:
-  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
@@ -32,19 +31,32 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
+      - name: Check for Anthropic API key
+        id: key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::ANTHROPIC_API_KEY is not configured; skipping."
+          fi
+
       - name: Checkout PR
+        if: steps.key.outputs.enabled == 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           
       - name: Setup Review Environment
+        if: steps.key.outputs.enabled == 'true'
         run: |
-          npm install -g @anthropic-ai/sdk
-          npm install -g typescript @typescript-eslint/parser
+          npm install --prefix "$RUNNER_TEMP/ai-sdk" --no-audit --no-fund @anthropic-ai/sdk@0
           
       - name: Get PR Details
         id: pr_details
+        if: steps.key.outputs.enabled == 'true'
         run: |
           if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
             PR_NUMBER=${{ github.event.inputs.pr_number }}
@@ -54,14 +66,23 @@ jobs:
           
           echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
           
-          # Get PR diff
-          gh pr diff $PR_NUMBER > pr-diff.txt
+          # Get PR diff. GitHub refuses diffs over 300 files, so fall back to
+          # the per-file patches from the file list.
+          if ! gh pr diff $PR_NUMBER > pr-diff.txt; then
+            echo "::notice::Full diff unavailable; reviewing per-file patches instead."
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files?per_page=100" \
+              --jq '.[] | "--- \(.filename) (\(.status))\n\(.patch // "")"' > pr-diff.txt
+          fi
           
           # Get PR metadata
-          gh pr view $PR_NUMBER --json title,body,files,additions,deletions > pr-metadata.json
+          gh pr view $PR_NUMBER --json title,body,changedFiles,additions,deletions > pr-metadata.json
           
       - name: Analyze Code Changes
         id: analyze
+        if: steps.key.outputs.enabled == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NODE_PATH: ${{ runner.temp }}/ai-sdk/node_modules
         run: |
           cat > analyze-pr.js << 'EOF'
           const { Anthropic } = require('@anthropic-ai/sdk');
@@ -123,7 +144,7 @@ jobs:
           
           PR Title: ${prMetadata.title}
           PR Description: ${prMetadata.body || 'No description provided'}
-          Files Changed: ${prMetadata.files.length}
+          Files Changed: ${prMetadata.changedFiles}
           Additions: +${prMetadata.additions}
           Deletions: -${prMetadata.deletions}
           
@@ -131,7 +152,8 @@ jobs:
           
           Here is the diff to review:
           
-          ${prDiff}
+          ${prDiff.slice(0, 400000)}
+          ${prDiff.length > 400000 ? '[diff truncated]' : ''}
           
           Provide a structured review with:
           1. Summary of changes
@@ -161,16 +183,20 @@ jobs:
               fs.writeFileSync('ai-review.json', JSON.stringify({ review }, null, 2));
               console.log('Review completed');
             })
-            .catch(console.error);
+            .catch(error => {
+              console.error(error);
+              process.exitCode = 1;
+            });
           EOF
           
           REVIEW_TYPE="${{ github.event.inputs.review_type || 'comprehensive' }}" node analyze-pr.js
           
       - name: Post Review Comments
+        if: steps.key.outputs.enabled == 'true'
         run: |
           cat > post-review.js << 'EOF'
           const fs = require('fs');
-          const { execSync } = require('child_process');
+          const { execFileSync } = require('child_process');
           
           const reviewData = JSON.parse(fs.readFileSync('ai-review.json', 'utf8'));
           const review = reviewData.review;
@@ -214,13 +240,14 @@ jobs:
           const prNumber = process.env.PR_NUMBER;
           
           // Post general review comment
-          execSync(`gh pr review ${prNumber} --body-file review-payload.json --event ${reviewEvent}`);
+          const eventFlag = `--${reviewEvent.toLowerCase().replace('_', '-')}`;
+          execFileSync('gh', ['pr', 'review', prNumber, eventFlag, '--body', reviewPayload.body.slice(0, 65000)]);
           
           // Post inline comments if any
           if (inlineComments.length > 0) {
             inlineComments.forEach(comment => {
               try {
-                execSync(`gh pr comment ${prNumber} --body "${comment.body}"`);
+                execFileSync('gh', ['pr', 'comment', prNumber, '--body', comment.body]);
               } catch (e) {
                 console.error(`Failed to post inline comment: ${e.message}`);
               }
@@ -232,6 +259,7 @@ jobs:
           
       - name: Check Review Status
         id: review_status
+        if: steps.key.outputs.enabled == 'true'
         run: |
           # Check if changes were requested
           REVIEW_PAYLOAD=$(cat review-payload.json)
@@ -247,6 +275,7 @@ jobs:
           fi
           
       - name: Label PR
+        if: steps.key.outputs.enabled == 'true'
         run: |
           PR_NUMBER=${{ steps.pr_details.outputs.pr_number }}
           
@@ -278,29 +307,3 @@ jobs:
               description: 'AI review requested changes',
               context: 'ai-review/claude'
             })
-            
-  ai-follow-up:
-    needs: ai-review
-    if: |
-      github.event_name == 'pull_request' && 
-      github.event.action == 'synchronize'
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Check Previous Reviews
-        run: |
-          # Check if previous AI reviews were addressed
-          PR_NUMBER=${{ github.event.pull_request.number }}
-          
-          # Get previous AI comments
-          gh pr view $PR_NUMBER --comments | grep "Claude Code Review" || echo "No previous AI reviews"
-          
-      - name: Post Follow-up
-        run: |
-          gh pr comment ${{ github.event.pull_request.number }} \
-            --body "🤖 I've noticed new changes. Re-running AI review..."
-            
-          # Trigger new review
-          gh workflow run ai-pr-reviewer.yml \
-            -f pr_number=${{ github.event.pull_request.number }} \
-            -f review_type=comprehensive

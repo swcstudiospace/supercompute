@@ -128,7 +128,11 @@ pub trait WarpTerminalBackend {
     ) -> Result<CollaborationSessionInfo, WarpError>;
     /// Julia `get_optimal_terminal_routing` — returns the selected
     /// terminal number (1 or 2).
-    fn get_optimal_terminal_routing(&self, command: &str, user_identity: &str) -> Result<i64, WarpError>;
+    fn get_optimal_terminal_routing(
+        &self,
+        command: &str,
+        user_identity: &str,
+    ) -> Result<i64, WarpError>;
     /// The manager's load-balancing strategy string.
     fn load_balancing_strategy(&self) -> &str;
 }
@@ -175,7 +179,9 @@ pub struct UnavailableWarpBackends;
 
 impl WarpTerminalBackend for UnavailableWarpBackends {
     fn track_dual_performance(&self) -> Result<DualPerformance, WarpError> {
-        Err(WarpError::Unavailable("qr-warp-terminal not yet available (W3 part C)".into()))
+        Err(WarpError::Unavailable(
+            "qr-warp-terminal not yet available (W3 part C)".into(),
+        ))
     }
     fn terminal(&self, _slot: TerminalSlot) -> Option<TerminalStatus> {
         None
@@ -194,10 +200,14 @@ impl WarpTerminalBackend for UnavailableWarpBackends {
         _participants: &[String],
         _config: &Value,
     ) -> Result<CollaborationSessionInfo, WarpError> {
-        Err(WarpError::Unavailable("qr-warp-terminal not yet available (W3 part C)".into()))
+        Err(WarpError::Unavailable(
+            "qr-warp-terminal not yet available (W3 part C)".into(),
+        ))
     }
     fn get_optimal_terminal_routing(&self, _command: &str, _user: &str) -> Result<i64, WarpError> {
-        Err(WarpError::Unavailable("qr-warp-terminal not yet available (W3 part C)".into()))
+        Err(WarpError::Unavailable(
+            "qr-warp-terminal not yet available (W3 part C)".into(),
+        ))
     }
     fn load_balancing_strategy(&self) -> &str {
         "intelligent"
@@ -205,24 +215,33 @@ impl WarpTerminalBackend for UnavailableWarpBackends {
 }
 
 impl WarpRevenueBackend for UnavailableWarpBackends {
-    fn project_annual_revenue(&self, _slot: TerminalSlot, _scenario: &str) -> Result<f64, WarpError> {
-        Err(WarpError::Unavailable("qr-warp-revenue not yet available (W3 part C)".into()))
+    fn project_annual_revenue(
+        &self,
+        _slot: TerminalSlot,
+        _scenario: &str,
+    ) -> Result<f64, WarpError> {
+        Err(WarpError::Unavailable(
+            "qr-warp-revenue not yet available (W3 part C)".into(),
+        ))
     }
     fn optimize_terminal_performance(&mut self, _slot: TerminalSlot) -> Result<(), WarpError> {
-        Err(WarpError::Unavailable("qr-warp-revenue not yet available (W3 part C)".into()))
+        Err(WarpError::Unavailable(
+            "qr-warp-revenue not yet available (W3 part C)".into(),
+        ))
     }
 }
 
 impl RevenueScientistBackend for UnavailableWarpBackends {
     fn conduct_revenue_experiment(&self, _design: &Value) -> Result<ExperimentInfo, WarpError> {
-        Err(WarpError::Unavailable("qr-warp-revenue not yet available (W3 part C)".into()))
+        Err(WarpError::Unavailable(
+            "qr-warp-revenue not yet available (W3 part C)".into(),
+        ))
     }
 }
 
 /// A Warp-Speed command handler (Julia: the `command_handlers` Dict
 /// values).
-pub type WarpHandlerFn =
-    fn(&mut WarpSpeedAdapter, &ParsedCommand) -> JuliaCommandResult;
+pub type WarpHandlerFn = fn(&mut WarpSpeedAdapter, &ParsedCommand) -> JuliaCommandResult;
 
 /// Julia `WarpSpeedAdapter <: UniversalCommandAdapter`.
 pub struct WarpSpeedAdapter {
@@ -269,12 +288,33 @@ pub fn initialize_warp_speed_commands(_user1_id: &str, _user2_id: &str) -> WarpS
 /// The source's `command_capabilities` table, verbatim.
 pub fn warp_command_capabilities() -> HashMap<String, Vec<String>> {
     let entries: [(&str, &[&str]); 6] = [
-        ("revenue", &["track", "optimize", "project", "analyze", "report"]),
-        ("terminal", &["switch", "status", "configure", "sync", "balance"]),
+        (
+            "revenue",
+            &["track", "optimize", "project", "analyze", "report"],
+        ),
+        (
+            "terminal",
+            &["switch", "status", "configure", "sync", "balance"],
+        ),
         ("collaborate", &["start", "join", "sync", "share", "end"]),
-        ("monetize", &["activate", "configure", "optimize", "report", "forecast"]),
-        ("optimize", &["performance", "efficiency", "routing", "collaboration", "auto"]),
-        ("scientist", &["experiment", "analyze", "model", "validate", "publish"]),
+        (
+            "monetize",
+            &["activate", "configure", "optimize", "report", "forecast"],
+        ),
+        (
+            "optimize",
+            &[
+                "performance",
+                "efficiency",
+                "routing",
+                "collaboration",
+                "auto",
+            ],
+        ),
+        (
+            "scientist",
+            &["experiment", "analyze", "model", "validate", "publish"],
+        ),
     ];
     entries
         .iter()
@@ -285,12 +325,30 @@ pub fn warp_command_capabilities() -> HashMap<String, Vec<String>> {
 /// Julia `create_warp_speed_handlers` — the handler registry.
 pub fn create_warp_speed_handlers() -> HashMap<String, WarpHandlerFn> {
     HashMap::from([
-        ("revenue".to_string(), handle_revenue_command as WarpHandlerFn),
-        ("terminal".to_string(), handle_terminal_command as WarpHandlerFn),
-        ("collaborate".to_string(), handle_collaborate_command as WarpHandlerFn),
-        ("monetize".to_string(), handle_monetize_command as WarpHandlerFn),
-        ("optimize".to_string(), handle_optimize_command as WarpHandlerFn),
-        ("scientist".to_string(), handle_scientist_command as WarpHandlerFn),
+        (
+            "revenue".to_string(),
+            handle_revenue_command as WarpHandlerFn,
+        ),
+        (
+            "terminal".to_string(),
+            handle_terminal_command as WarpHandlerFn,
+        ),
+        (
+            "collaborate".to_string(),
+            handle_collaborate_command as WarpHandlerFn,
+        ),
+        (
+            "monetize".to_string(),
+            handle_monetize_command as WarpHandlerFn,
+        ),
+        (
+            "optimize".to_string(),
+            handle_optimize_command as WarpHandlerFn,
+        ),
+        (
+            "scientist".to_string(),
+            handle_scientist_command as WarpHandlerFn,
+        ),
     ])
 }
 
@@ -404,7 +462,10 @@ impl UniversalCommandAdapter for WarpSpeedAdapter {
     /// Julia `execute_command` (WarpSpeedAdapter method) — dispatch
     /// through the handler registry with the source's metric updates
     /// and every-10th-command auto-optimisation.
-    fn execute_command(&self, _parsed: &ParsedCommand) -> Result<JuliaCommandResult, ProtocolError> {
+    fn execute_command(
+        &self,
+        _parsed: &ParsedCommand,
+    ) -> Result<JuliaCommandResult, ProtocolError> {
         // The source's method mutates the adapter (it is a
         // `mutable struct`); the trait's &self signature cannot. The
         // mutable entry point is [`WarpSpeedAdapter::execute`]; this
@@ -471,7 +532,10 @@ fn undefined_sub_handler(name: &str) -> JuliaCommandResult {
 }
 
 /// Julia `handle_revenue_command`.
-pub fn handle_revenue_command(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_revenue_command(
+    adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     match action_of(parsed) {
         "track" => handle_revenue_track(adapter, parsed),
         "optimize" => undefined_sub_handler("handle_revenue_optimize"),
@@ -483,7 +547,10 @@ pub fn handle_revenue_command(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCom
 }
 
 /// Julia `handle_terminal_command`.
-pub fn handle_terminal_command(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_terminal_command(
+    adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     let _ = adapter;
     match action_of(parsed) {
         "switch" => undefined_sub_handler("handle_terminal_switch"),
@@ -495,7 +562,10 @@ pub fn handle_terminal_command(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCo
 }
 
 /// Julia `handle_collaborate_command`.
-pub fn handle_collaborate_command(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_collaborate_command(
+    adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     match action_of(parsed) {
         "start" => handle_collaboration_start(adapter, parsed),
         "join" => undefined_sub_handler("handle_collaboration_join"),
@@ -508,7 +578,10 @@ pub fn handle_collaborate_command(adapter: &mut WarpSpeedAdapter, parsed: &Parse
 
 /// Julia `handle_monetize_command` — none of its sub-handlers are
 /// defined in the source.
-pub fn handle_monetize_command(_adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_monetize_command(
+    _adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     match action_of(parsed) {
         "activate" => undefined_sub_handler("handle_monetization_activate"),
         "configure" => undefined_sub_handler("handle_monetization_configure"),
@@ -520,7 +593,10 @@ pub fn handle_monetize_command(_adapter: &mut WarpSpeedAdapter, parsed: &ParsedC
 
 /// Julia `handle_optimize_command` — dispatches on `target`; none of
 /// its sub-handlers are defined in the source.
-pub fn handle_optimize_command(_adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_optimize_command(
+    _adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     match parsed.arg_or("target", "all") {
         "performance" => undefined_sub_handler("handle_performance_optimization"),
         "efficiency" => undefined_sub_handler("handle_efficiency_optimization"),
@@ -531,7 +607,10 @@ pub fn handle_optimize_command(_adapter: &mut WarpSpeedAdapter, parsed: &ParsedC
 }
 
 /// Julia `handle_scientist_command`.
-pub fn handle_scientist_command(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_scientist_command(
+    adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     match action_of(parsed) {
         "experiment" => handle_scientific_experiment(adapter, parsed),
         "analyze" => undefined_sub_handler("handle_scientific_analysis"),
@@ -548,7 +627,10 @@ pub fn handle_scientist_command(adapter: &mut WarpSpeedAdapter, parsed: &ParsedC
 
 /// Julia `handle_revenue_status` — the comprehensive revenue status
 /// report from dual-terminal performance.
-pub fn handle_revenue_status(adapter: &mut WarpSpeedAdapter, _parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_revenue_status(
+    adapter: &mut WarpSpeedAdapter,
+    _parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     let Ok(terminal) = adapter.terminal_backend() else {
         return create_error_result("Terminal manager not initialized");
     };
@@ -556,7 +638,10 @@ pub fn handle_revenue_status(adapter: &mut WarpSpeedAdapter, _parsed: &ParsedCom
         Ok(p) => p,
         Err(e) => return create_error_result(&format!("track_dual_performance failed: {e}")),
     };
-    let annual = match (adapter.revenue_backend.as_deref(), terminal.terminal(TerminalSlot::One)) {
+    let annual = match (
+        adapter.revenue_backend.as_deref(),
+        terminal.terminal(TerminalSlot::One),
+    ) {
         (Some(revenue), Some(_)) => revenue
             .project_annual_revenue(TerminalSlot::One, "base")
             .unwrap_or(0.0),
@@ -590,7 +675,10 @@ pub fn handle_revenue_status(adapter: &mut WarpSpeedAdapter, _parsed: &ParsedCom
 
 /// Julia `handle_revenue_track` — apply tracking configuration to
 /// both terminals.
-pub fn handle_revenue_track(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_revenue_track(
+    adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     let user_id = parsed
         .extras
         .get("user_identity")
@@ -605,7 +693,9 @@ pub fn handle_revenue_track(adapter: &mut WarpSpeedAdapter, parsed: &ParsedComma
         "blockchain_anchor": parsed.arg_or("blockchain", "false") == "true",
     });
     let alerts = tracking_config["alerts"].as_bool().unwrap_or(false);
-    let anchor = tracking_config["blockchain_anchor"].as_bool().unwrap_or(false);
+    let anchor = tracking_config["blockchain_anchor"]
+        .as_bool()
+        .unwrap_or(false);
     let mut active_terminals = 0;
     if let Some(terminal) = adapter.terminal_backend.as_deref_mut() {
         for slot in [TerminalSlot::One, TerminalSlot::Two] {
@@ -643,7 +733,10 @@ pub fn handle_revenue_track(adapter: &mut WarpSpeedAdapter, parsed: &ParsedComma
 
 /// Julia `handle_collaboration_start` — open a collaboration session
 /// between the terminals.
-pub fn handle_collaboration_start(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_collaboration_start(
+    adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     let Some(terminal) = adapter.terminal_backend.as_deref_mut() else {
         return create_error_result("Terminal manager not available");
     };
@@ -691,13 +784,15 @@ pub fn handle_collaboration_start(adapter: &mut WarpSpeedAdapter, parsed: &Parse
 
 /// Julia `handle_scientific_experiment` — design and conduct a
 /// revenue experiment through the scientist backend.
-pub fn handle_scientific_experiment(adapter: &mut WarpSpeedAdapter, parsed: &ParsedCommand) -> JuliaCommandResult {
+pub fn handle_scientific_experiment(
+    adapter: &mut WarpSpeedAdapter,
+    parsed: &ParsedCommand,
+) -> JuliaCommandResult {
     let Some(scientist) = adapter.scientist_backend.as_deref() else {
         return create_error_result("Revenue scientist not available");
     };
     let experiment_type = parsed.arg_or("type", "a_b_test");
-    let hypothesis = parsed
-        .arg_or("hypothesis", "Optimization increases ETD generation");
+    let hypothesis = parsed.arg_or("hypothesis", "Optimization increases ETD generation");
     let duration_days: i64 = parsed
         .arg_str("duration")
         .and_then(|s| s.parse().ok())
@@ -875,7 +970,10 @@ mod tests {
     fn capabilities_table_and_registry() {
         let caps = warp_command_capabilities();
         assert_eq!(caps.len(), 6);
-        assert_eq!(caps["revenue"], vec!["track", "optimize", "project", "analyze", "report"]);
+        assert_eq!(
+            caps["revenue"],
+            vec!["track", "optimize", "project", "analyze", "report"]
+        );
         assert_eq!(caps["scientist"][0], "experiment");
         let handlers = create_warp_speed_handlers();
         assert_eq!(handlers.len(), 6);
@@ -925,9 +1023,9 @@ mod tests {
         assert_eq!(parsed.extras["revenue_tracking"], false);
         assert_eq!(parsed.extras["user_identity"], "kev");
         assert_eq!(parsed.extras["target_terminal"], 1); // no backend → default
-        // Unknown commands get no extras.
+                                                         // Unknown commands get no extras.
         let other = adapter.parse_command("/deploy").unwrap();
-        assert!(other.extras.get("warp_speed_command").is_none());
+        assert!(!other.extras.contains_key("warp_speed_command"));
     }
 
     #[test]
@@ -960,14 +1058,18 @@ mod tests {
     #[test]
     fn undefined_sub_handlers_report_source_gap() {
         let mut adapter = initialize_warp_speed_commands("kev", "ryan");
-        let parsed = adapter.parse_command("/revenue action=\"optimize\"").unwrap();
+        let parsed = adapter
+            .parse_command("/revenue action=\"optimize\"")
+            .unwrap();
         let r = adapter.execute(&parsed);
         assert!(!r.success);
         assert!(r.result["message"]
             .as_str()
             .unwrap()
             .contains("not defined in warp_speed_commands.jl"));
-        let parsed2 = adapter.parse_command("/monetize action=\"activate\"").unwrap();
+        let parsed2 = adapter
+            .parse_command("/monetize action=\"activate\"")
+            .unwrap();
         let r2 = adapter.execute(&parsed2);
         assert!(!r2.success);
     }
@@ -1003,7 +1105,10 @@ mod tests {
     impl ScriptedBackends {
         fn new() -> Self {
             ScriptedBackends {
-                terminals: [Some(terminal("kev", 1000.0, 0.5)), Some(terminal("ryan", 2000.0, 0.25))],
+                terminals: [
+                    Some(terminal("kev", 1000.0, 0.5)),
+                    Some(terminal("ryan", 2000.0, 0.25)),
+                ],
             }
         }
         fn slot_idx(slot: TerminalSlot) -> usize {
@@ -1055,7 +1160,11 @@ mod tests {
     }
 
     impl WarpRevenueBackend for ScriptedBackends {
-        fn project_annual_revenue(&self, _slot: TerminalSlot, _scenario: &str) -> Result<f64, WarpError> {
+        fn project_annual_revenue(
+            &self,
+            _slot: TerminalSlot,
+            _scenario: &str,
+        ) -> Result<f64, WarpError> {
             Ok(5_000_000.0)
         }
         fn optimize_terminal_performance(&mut self, _slot: TerminalSlot) -> Result<(), WarpError> {
@@ -1127,7 +1236,9 @@ mod tests {
     #[test]
     fn collaboration_start_with_backends() {
         let mut adapter = scripted_adapter();
-        let parsed = adapter.parse_command("/collaborate action=\"start\"").unwrap();
+        let parsed = adapter
+            .parse_command("/collaborate action=\"start\"")
+            .unwrap();
         let r = adapter.execute(&parsed);
         assert!(r.success);
         assert_eq!(r.result["session_id"], "sess-1");
@@ -1154,7 +1265,9 @@ mod tests {
     fn unavailable_backends_stub() {
         let stub = UnavailableWarpBackends;
         assert!(stub.track_dual_performance().is_err());
-        assert!(stub.project_annual_revenue(TerminalSlot::One, "base").is_err());
+        assert!(stub
+            .project_annual_revenue(TerminalSlot::One, "base")
+            .is_err());
         assert!(stub.conduct_revenue_experiment(&json!({})).is_err());
         assert!(stub.terminal(TerminalSlot::One).is_none());
     }

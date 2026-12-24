@@ -196,10 +196,8 @@ impl FieldProtocolShell for EmergenceShell {
     }
 
     fn execute_shell(&mut self, input_field: &[f64]) -> ShellResult {
-        let n = self.order_parameters.len();
-        for i in 0..input_field.len().min(n) {
-            let x = input_field[i];
-            self.order_parameters[i] = x * x / (1.0 + x * x);
+        for (order, &x) in self.order_parameters.iter_mut().zip(input_field) {
+            *order = x * x / (1.0 + x * x);
         }
         let gradient = diff(&self.order_parameters);
         // Julia's findall returns 1-based positions in the gradient; this

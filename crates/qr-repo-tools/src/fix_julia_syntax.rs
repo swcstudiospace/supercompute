@@ -215,6 +215,9 @@ mod tests {
     fn for_phase_block_gains_end() {
         let input = "for phase in [\"a\"]\n    state[phase] = 1\n\nnext\n";
         let out = fix_julia_syntax(input);
-        assert!(out.contains("state[phase] = 1\n    end\n\nnext"), "got: {out}");
+        assert!(
+            out.contains("state[phase] = 1\n    end\n\nnext"),
+            "got: {out}"
+        );
     }
 }

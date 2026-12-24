@@ -7,9 +7,7 @@
 //! applied to the first `gate_dim` components of the state vector as a
 //! block (the source does not do a tensor-product gate application either).
 
-use crate::num::{
-    hermitian_eigenvalues, normalize_complex, sigmoid, std_dev, C64,
-};
+use crate::num::{hermitian_eigenvalues, normalize_complex, sigmoid, std_dev, C64};
 use crate::rng::Rng;
 use crate::sha256::sha256_hex;
 
@@ -115,12 +113,12 @@ impl QuantumMetrics {
         let gate_dim = gate.len();
         if gate_dim <= dim {
             let affected: Vec<C64> = self.state_vector[..gate_dim].to_vec();
-            for i in 0..gate_dim {
+            for (out, row) in self.state_vector.iter_mut().zip(gate) {
                 let mut sum = C64::ZERO;
-                for j in 0..gate_dim {
-                    sum = sum + gate[i][j] * affected[j];
+                for (&g, &a) in row[..gate_dim].iter().zip(&affected) {
+                    sum = sum + g * a;
                 }
-                self.state_vector[i] = sum;
+                *out = sum;
             }
             self.state_vector = normalize_complex(&self.state_vector);
             self.density_matrix = density_from_state(&self.state_vector);
@@ -177,10 +175,10 @@ pub fn calculate_coherence(density_matrix: &[Vec<C64>]) -> f64 {
         return 0.0;
     }
     let mut off_diagonal_sum = 0.0;
-    for i in 0..n {
-        for j in 0..n {
+    for (i, row) in density_matrix.iter().enumerate() {
+        for (j, v) in row.iter().enumerate() {
             if i != j {
-                off_diagonal_sum += density_matrix[i][j].abs();
+                off_diagonal_sum += v.abs();
             }
         }
     }
@@ -209,7 +207,7 @@ mod tests {
         let mut m = QuantumMetrics::with_seed(8, 5);
         let score = m.measure_quantum_context(&[0.5, 0.25, 0.75]);
         assert_eq!(m.fidelity_history.len(), 1);
-        assert!(score >= 0.0 && score <= 1.0);
+        assert!((0.0..=1.0).contains(&score));
     }
 
     #[test]
