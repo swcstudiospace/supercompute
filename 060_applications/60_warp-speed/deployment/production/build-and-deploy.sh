@@ -261,6 +261,10 @@ fi
 # Step 9: Generate email templates
 print_status "Generating founder email templates..."
 
+# The HTML embeds the live password: keep it readable by the operator only.
+umask 077
+rm -f founder_email_ove.html founder_email_ryan.html
+
 # Ove's email
 cat > founder_email_ove.html << EOF
 <!DOCTYPE html>

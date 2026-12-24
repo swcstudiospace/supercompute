@@ -361,6 +361,12 @@ generate_founder_urls() {
 create_email_templates() {
     log "Creating email templates for founder access..."
     
+    # The HTML embeds the live password: keep it readable by the operator only.
+    local previous_umask
+    previous_umask=$(umask)
+    umask 077
+    rm -f founder_email_ove.html founder_email_ryan.html
+
     # Create email for Ove
     cat > founder_email_ove.html << EOF
 <!DOCTYPE html>
@@ -521,6 +527,7 @@ EOF
 </html>
 EOF
 
+    umask "$previous_umask"
     success "Email templates created: founder_email_ove.html, founder_email_ryan.html"
 }
 

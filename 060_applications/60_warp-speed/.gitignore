@@ -1,0 +1,4 @@
+# Generated founder emails embed the live FOUNDERS_PASSWORD.
+founder_email_*.html
+*_terminal_access.html
+*_terminal_access.html.eml

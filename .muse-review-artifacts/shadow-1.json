@@ -1,16 +1,16 @@
 {
-  "briefHash": "086cb701a04a7f86717c74f97dc49e0ccc426ee4b905403138e59f59dcadfd66",
+  "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
   "verdict": {
-    "briefHash": "086cb701a04a7f86717c74f97dc49e0ccc426ee4b905403138e59f59dcadfd66",
+    "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
     "repo": "swcstudiospace/supercompute",
-    "pr": 43,
-    "headSha": "6e768b6415a6335dc483201a1b654833c7977106",
+    "pr": 38,
+    "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
     "round": 1,
     "score": {
-      "score": 4,
+      "score": 1,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 0,
+      "openMajors": 3,
       "openMinors": 2,
       "openNits": 0,
       "minorDeduction": 1,
@@ -24,19 +24,13 @@
       {
         "id": "F-1",
         "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "6e768b6415a6335dc483201a1b654833c7977106",
-        "kind": "security",
-        "severity": "minor",
-        "provenance": "panel:security",
-        "location": {
-          "path": "060_applications/60_warp-speed/deploy-integrated-platform.sh",
-          "lineStart": 312,
-          "side": "RIGHT"
-        },
-        "title": "PR converts hardcoded MongoDB root password to the real operator-supplied MONGODB_PASSWORD but keeps it in mongosh argv. Any unprivileged local user can poll the process list during the health check a",
-        "body": "PR converts hardcoded MongoDB root password to the real operator-supplied MONGODB_PASSWORD but keeps it in mongosh argv. Any unprivileged local user can poll the process list during the health check and harvest the live root credential.\n\nChain: 1. Operator runs deploy-integrated-platform.sh with a real MONGODB_PASSWORD. 2. Unprivileged local user polls ps//proc for the mongosh health-check process. 3. argv contains mongodb://admin:<real root password>@localhost:27017/... world-readable to local users. 4. Attacker extracts root DB credential and connects to MongoDB admin API as admin, bypassing all application auth.",
-        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second signal: the adjacent psql check passes its secret via PGPASSWORD env var, and the sibling build-rust-server.sh fix in this same PR switches curl from -u argv to -K stdin to keep passwords out of the process list.\" is not driver-verifiable and does not lift the ceiling",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), ",
+        "body": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), so x=[[1.0,2.0],[1.0]] panics instead of returning Err",
         "disposition": {
           "status": "open",
           "round": 1
@@ -47,19 +41,72 @@
       {
         "id": "F-2",
         "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "6e768b6415a6335dc483201a1b654833c7977106",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores no",
+        "body": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores non-measured claims as Measured; make_validation_decision ignores provenance, so a hypothetical/speculative-fiction claim can be marked is_validated and counted in get_validation_statistics",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enfo",
+        "body": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enforced by validate_xml_input and transform_to_data_science_format",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-4",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "security",
         "severity": "minor",
         "provenance": "panel:security",
         "location": {
-          "path": "060_applications/60_warp-speed/deployment/production/verified-deploy.sh",
-          "lineStart": 240,
-          "side": "RIGHT"
+          "path": "crates/qr-warp-terminal/src/dual_terminal_identity.rs"
         },
-        "title": "PR converts the dummy hardcoded founder password to the real FOUNDERS_PASSWORD but the Option-1 health check still passes it via curl -u in argv, exposing the live founder Basic-auth credential to loc",
-        "body": "PR converts the dummy hardcoded founder password to the real FOUNDERS_PASSWORD but the Option-1 health check still passes it via curl -u in argv, exposing the live founder Basic-auth credential to local users via the process list. The PR's own build-rust-server.sh change shows the author knew this pattern and fixed it there with -K but missed this instance.\n\nChain: 1. Operator runs verified-deploy.sh Option 1 with real FOUNDERS_PASSWORD exported. 2. Unprivileged local user polls ps//proc during the startup curl test. 3. argv contains founders:<real password>, readable by any local account. 4. Attacker replays the Basic credentials against warp-server (no IP whitelist) to access founder dashboards/APIs as founders.",
-        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second signal: build-rust-server.sh in this PR replaces curl -u founders:... with printf user=... | curl -K - and the comment '-K keeps the password out of the process list', proving the intended mitigation was not applied here.\" is not driver-verifiable and does not lift the ceiling",
+        "title": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_",
+        "body": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_validated.\n\nChain: 1. Attacker claims user_id exact omega/oveshen/kev (initialize_dual_terminals -> create_user_profile/get_user_defaults returns Omega profile, 25000 daily goal, quantum_consciousness expertise, collaboration_mode=true; get_user_revenue_multiplier omega->2.0, determine_user_specializations omega->quantum_consciousness). No authentication links the string to a person. 2. Attacker issues command containing omega/quantum/consciousness keywords: calculate_base_etd, classify_command_etd_value, find_best_pattern_match all take top omega/quantum tier via substring matches on attacker text; calculate_speed_bonus_potential adds quantum bonus. 3. execute_revenue_command / calculate_production_etd multiply base x complexity x speed x collaboration x revenue_multiplier x quantum variant x consciousness amplifier x symbolic multiplier, accruing total_etd and crossing nft_creation_threshold (100000) and projected_annual in one command. 4. Attacker submits amount as EtdClaim with provenance SpeculativeFiction/AspirationalUnbased. validate_etd_claim falls back to synthetic benchmark data when historical is None, runs sanity/statistical/multidimensional/Monte-Carlo phases that never read claim.provenance, make_validation_decision sets is_validated from confidence/risk/significance only. 5. generate_validation_report/get_validation_statistics emit validated financial figure eligible for downstream trust/mint/credit decisions. No single component alone yields mint eligibility plus validated fictional record; chaining does.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: command-text substring classification in qr-warp-revenue (calculate_base_etd/classify_command_etd_value) is independent of identity check in qr-warp-terminal, and etd_validator make_validation_decision emits is_validated separately from ProvenanceLabel::Measured\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-5",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-supercompute-r/src/xml_transformer.rs"
+        },
+        "title": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is t",
+        "body": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is transformed as different attacker-controlled data and oversized input reaches O(n) scan.\n\nChain: 1. Attacker reaches POST /api/xml/transform (route table in web_interface.rs) -> SupercomputeRApp::transform_xml_data -> transform_simple. 2. validate_xml_input enforces max_file_size_mb via parse_xml, but transform_simple does not call validate_xml_input and does not reject oversized input, only reports within_size_limit; transform_to_data_science_format checks size but transform_simple does not. 3. transform_simple/extract_tag_text ignores parsed tree and textually scans whole input for <etd-metrics>...</etd-metrics> etc., including fragments the tree parser would interpret differently than the scanner, including attribute-bearing open tags handled by '\" + tag + unknown quote handling. 4. Attacker crafts document that validates benign on tree path while scanner extracts attacker-chosen numbers from elsewhere in string. 5. Impact is validation bypass/sanitization bypass (attacker numbers in etd_data/performance_data despite clean validation) plus size-policy bypass feeding arbitrarily large input into parse/scan work for DoS.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: validate_xml_input enforces max_file_size_mb while transform_simple only reports within_size_limit, and parse_xml/validate path vs extract_tag_text string scan operate on different representations observed in two separate engines\" is not driver-verifiable and does not lift the ceiling",
         "disposition": {
           "status": "open",
           "round": 1
@@ -72,12 +119,12 @@
       {
         "stage": "kb-context",
         "status": "ran",
-        "detail": "3 parts across 28 files"
+        "detail": "7 parts across 29 files"
       },
       {
         "stage": "ember",
-        "status": "failed",
-        "detail": "ember review transport failed: muse completion failed (muse: workspace root: /home/runner/work/supercompute/supercompute (cwd default)\nmuse: warning: rules file at /home/runner/work/supercompute/supercompute/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project rules\nmuse: Age)"
+        "status": "ran",
+        "detail": "score 2 confidence 0.88"
       },
       {
         "stage": "claude",
@@ -97,7 +144,7 @@
       {
         "stage": "opengrep",
         "status": "ran",
-        "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine cache)"
+        "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine cache)"
       },
       {
         "stage": "ai-security",
@@ -206,14 +253,14 @@
         }
       ]
     },
-    "synthesisAt": 1798107213874,
-    "signature": "59378055c13e016b38c82b024d8a4a610708883e5915b0f33881d41eb4c5f352"
+    "synthesisAt": 1798064508903,
+    "signature": "97f7c2f6aff071f9776eb725eba6b58eb6a2118ea7b70d92737b7dd15ffa547a"
   },
   "panelScore": {
-    "score": 4,
+    "score": 1,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 0,
+    "openMajors": 3,
     "openMinors": 2,
     "openNits": 0,
     "minorDeduction": 1,
@@ -224,13 +271,13 @@
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 3.5,
+    "score": 0,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 0,
-    "openMinors": 3,
+    "openMajors": 3,
+    "openMinors": 4,
     "openNits": 0,
-    "minorDeduction": 1.5,
+    "minorDeduction": 2,
     "caps": [],
     "missingStages": [],
     "stagesComplete": true
@@ -248,24 +295,31 @@
     {
       "stage": "opengrep",
       "status": "ran",
-      "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine pinned-download)"
+      "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine pinned-download)"
     },
     {
       "stage": "ai-security",
       "status": "ran",
-      "detail": "1 AI finding(s) after ceiling enforcement"
+      "detail": "2 AI finding(s) after ceiling enforcement"
     }
   ],
   "diff": {
     "agreed": [],
     "panelOnly": [
-      "060_applications/60_warp-speed/deploy-integrated-platform.sh|security|PR converts hardcoded MongoDB root password to the real operator-supplied MONGODB_PASSWORD but keeps it in mongosh argv.",
-      "060_applications/60_warp-speed/deployment/production/verified-deploy.sh|security|PR converts the dummy hardcoded founder password to the real FOUNDERS_PASSWORD but the Option-1 health check still passe"
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree",
+      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command ",
+      "|correctness|crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_clai",
+      "|correctness|crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized",
+      "|correctness|crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but "
     ],
     "incumbentOnly": [
-      "060_applications/60_warp-speed/deploy-integrated-platform.sh|security|MongoDB password is embedded in the mongosh connection URL in argv, exposing it via ps. Pass credentials via environment",
-      "060_applications/60_warp-speed/deployment/production/verified-deploy.sh|security|PR replaces hard-coded passwords with strong random values from the environment, but the new values are still passed on ",
-      "060_applications/60_warp-speed/deployment/production/verified-deploy.sh|security|curl -u places FOUNDERS_PASSWORD in the process list, exposing it to other local users via ps. Use curl -K with stdin li"
+      "crates/qr-rainforest-core/src/demonstration_learning.rs|security|create_demonstration sets proof_hash from crate::rainforest_core::digest_hex, a documented non-cryptographic FNV-style d",
+      "crates/qr-supercompute-r/src/etd_validator.rs|correctness|validate_etd_claim builds ValidationResult::new(&claim.claim_id) which defaults provenance to Measured and never copies ",
+      "crates/qr-supercompute-r/src/etd_validator.rs|security|Provenance-blind ETD validation launders an inflated, unauthenticated revenue figure into a validated record. No single ",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Simple XML transform path skips validation and size enforcement entirely, so content the validating engine rejects is st",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|transform_simple never enforces max_file_size_mb: it only reports the within_size_limit boolean while still scanning the",
+      "crates/qr-warp-revenue/src/revenue_science.rs|runtime|normalize_features now returns Err on ragged rows, but handle_missing_values and calculate_correlation_matrix still do l",
+      "crates/qr-warp-revenue/src/value_maximizer.rs|correctness|pattern_hash returns a 64-bit FNV hash as f64 and find_similar_commands compares (*v as i64) == (pattern_hash(&target) a"
     ]
   },
   "perLens": [
@@ -278,9 +332,9 @@
     },
     {
       "lens": "ember",
-      "raised": 0,
+      "raised": 3,
       "matched": 0,
-      "precision": 1,
+      "precision": 0,
       "recall": 0
     },
     {
@@ -306,7 +360,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-43-6e768b6415a6",
+    "runId": "ci-swcstudiospace/supercompute-38-91cfb32f315d",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }

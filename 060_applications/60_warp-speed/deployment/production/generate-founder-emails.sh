@@ -51,8 +51,11 @@ RYAN_IP="15.204.28.65"
 TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
 
 # Create email directory
+# The HTML embeds the live password: keep it readable by the operator only.
+umask 077
 mkdir -p emails
 cd emails
+rm -f ove_terminal_access.html ryan_terminal_access.html
 
 # Generate Ove's personalized email
 cat > ove_terminal_access.html << EOF
