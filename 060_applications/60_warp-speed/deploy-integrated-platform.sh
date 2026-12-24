@@ -309,7 +309,7 @@ fi
 # Check MongoDB collections
 if command -v mongosh &> /dev/null; then
     echo "Checking MongoDB collections..."
-    mongosh --quiet --eval "db.getCollectionNames()" "mongodb://admin:${MONGODB_PASSWORD}@localhost:27017/warpspeed?authSource=admin" 2>/dev/null | grep -q "consciousness_sessions" && \
+    MONGODB_PASSWORD="$MONGODB_PASSWORD" mongosh --quiet --eval 'const m = new Mongo("mongodb://admin:" + process.env.MONGODB_PASSWORD + "@localhost:27017/warpspeed?authSource=admin"); print(m.getDB("warpspeed").getCollectionNames().join(","))' 2>/dev/null | grep -q "consciousness_sessions" && \
         echo -e "${GREEN}✓ MongoDB collections initialized${NC}" || \
         echo -e "${YELLOW}⚠ MongoDB collections check failed${NC}"
 else

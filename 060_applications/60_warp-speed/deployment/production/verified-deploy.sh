@@ -237,7 +237,9 @@ PYTHON
         sleep 2
         
         # Test the server
-        if curl -s -u "founders:$FOUNDERS_PASSWORD" http://localhost:8080 > /dev/null; then
+        # -K keeps the password out of the process list.
+        if printf 'user = "%s:%s"\n' "founders" "$FOUNDERS_PASSWORD" \
+            | curl -s -K - http://localhost:8080 > /dev/null; then
             print_success "Server running successfully!"
             echo
             echo -e "${GREEN}Access URLs:${NC}"
