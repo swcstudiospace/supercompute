@@ -1,19 +1,19 @@
 {
-  "briefHash": "a2c137c88c23f8122da340f6eb010a7a83932aa1fa05f364efe2e59693f1e028",
+  "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
   "verdict": {
-    "briefHash": "a2c137c88c23f8122da340f6eb010a7a83932aa1fa05f364efe2e59693f1e028",
+    "briefHash": "4b1f0bc1dac234b5f70e4ad10aa5326e45d71182a2e668bff28595f97044c960",
     "repo": "swcstudiospace/supercompute",
-    "pr": 43,
-    "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
+    "pr": 38,
+    "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
     "round": 1,
     "score": {
-      "score": 0,
+      "score": 1,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 7,
-      "openMinors": 0,
+      "openMajors": 3,
+      "openMinors": 2,
       "openNits": 0,
-      "minorDeduction": 0,
+      "minorDeduction": 1,
       "caps": [],
       "missingStages": [
         "incumbent"
@@ -24,13 +24,13 @@
       {
         "id": "F-1",
         "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "warp-server/src/main.rs generate_dashboard_html: format args changed from terminal_html, annual_combined/1e9, bonus_text to only annual_combined/1e9 with no template change in the diff, causing format",
-        "body": "warp-server/src/main.rs generate_dashboard_html: format args changed from terminal_html, annual_combined/1e9, bonus_text to only annual_combined/1e9 with no template change in the diff, causing format! arity mismatch (compile error) and loss of per-terminal list and collaboration bonus rendering.",
+        "title": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), ",
+        "body": "crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but index r[c]/r[i] without ragged-row validation (normalize_features guards this), so x=[[1.0,2.0],[1.0]] panics instead of returning Err",
         "disposition": {
           "status": "open",
           "round": 1
@@ -41,13 +41,13 @@
       {
         "id": "F-2",
         "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "build-rust-server.sh and verified-deploy.sh: printf writing user = \"%s:%s\" piped to curl -K - interpolates username/password into curl config without escaping double-quote/backslash/newline, so passwo",
-        "body": "build-rust-server.sh and verified-deploy.sh: printf writing user = \"%s:%s\" piped to curl -K - interpolates username/password into curl config without escaping double-quote/backslash/newline, so passwords containing those characters break the health check or inject additional curl directives; verified-deploy.sh uses curl -s without -f so HTTP 401 still exits 0 and reports success.",
+        "title": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores no",
+        "body": "crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_claim never copies claim.provenance into the result, so validation_history stores non-measured claims as Measured; make_validation_decision ignores provenance, so a hypothetical/speculative-fiction claim can be marked is_validated and counted in get_validation_statistics",
         "disposition": {
           "status": "open",
           "round": 1
@@ -58,13 +58,13 @@
       {
         "id": "F-3",
         "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "setup-warp-speed-1.sh/setup-warp-speed-2.sh embed raw POSTGRES_PASSWORD/WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@ UR",
-        "body": "setup-warp-speed-1.sh/setup-warp-speed-2.sh embed raw POSTGRES_PASSWORD/WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@ URLs with only a non-empty check, so passwords containing @ : / # ? % break URL parsing; deploy-integrated-platform.sh restricts to URL-safe charset but setup scripts do not.",
+        "title": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enfo",
+        "body": "crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized input, only reports within_size_limit, bypassing the max_file_size_mb gate enforced by validate_xml_input and transform_to_data_science_format",
         "disposition": {
           "status": "open",
           "round": 1
@@ -75,13 +75,17 @@
       {
         "id": "F-4",
         "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "deploy-founders.sh uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp or umask 077 and never removes the file, leaving a predictable shared-tmp symlink race and a world-readable bcrypt has",
-        "body": "deploy-founders.sh uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp or umask 077 and never removes the file, leaving a predictable shared-tmp symlink race and a world-readable bcrypt hash after deployment.",
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-warp-terminal/src/dual_terminal_identity.rs"
+        },
+        "title": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_",
+        "body": "Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command text compound to cross mint threshold, then provenance-blind validator emits is_validated.\n\nChain: 1. Attacker claims user_id exact omega/oveshen/kev (initialize_dual_terminals -> create_user_profile/get_user_defaults returns Omega profile, 25000 daily goal, quantum_consciousness expertise, collaboration_mode=true; get_user_revenue_multiplier omega->2.0, determine_user_specializations omega->quantum_consciousness). No authentication links the string to a person. 2. Attacker issues command containing omega/quantum/consciousness keywords: calculate_base_etd, classify_command_etd_value, find_best_pattern_match all take top omega/quantum tier via substring matches on attacker text; calculate_speed_bonus_potential adds quantum bonus. 3. execute_revenue_command / calculate_production_etd multiply base x complexity x speed x collaboration x revenue_multiplier x quantum variant x consciousness amplifier x symbolic multiplier, accruing total_etd and crossing nft_creation_threshold (100000) and projected_annual in one command. 4. Attacker submits amount as EtdClaim with provenance SpeculativeFiction/AspirationalUnbased. validate_etd_claim falls back to synthetic benchmark data when historical is None, runs sanity/statistical/multidimensional/Monte-Carlo phases that never read claim.provenance, make_validation_decision sets is_validated from confidence/risk/significance only. 5. generate_validation_report/get_validation_statistics emit validated financial figure eligible for downstream trust/mint/credit decisions. No single component alone yields mint eligibility plus validated fictional record; chaining does.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: command-text substring classification in qr-warp-revenue (calculate_base_etd/classify_command_etd_value) is independent of identity check in qr-warp-terminal, and etd_validator make_validation_decision emits is_validated separately from ProvenanceLabel::Measured\" is not driver-verifiable and does not lift the ceiling",
         "disposition": {
           "status": "open",
           "round": 1
@@ -92,47 +96,17 @@
       {
         "id": "F-5",
         "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "deploy-integrated-platform.sh validates SECRET_NAMES URL-safe charset only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-breaking passwo",
-        "body": "deploy-integrated-platform.sh validates SECRET_NAMES URL-safe charset only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-breaking passwords already on disk persist and break downstream PGPASSWORD/mongosh/docker-compose URLs.",
-        "disposition": {
-          "status": "open",
-          "round": 1
+        "pr": 38,
+        "headSha": "91cfb32f315d48f08f2548502ea6e4dbc6b2d5ef",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "crates/qr-supercompute-r/src/xml_transformer.rs"
         },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-6",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "build-and-deploy.sh/deploy-founders.sh/generate-founder-emails.sh embed FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWORD}</code> in HTML emails without HTML escaping (unlike new OAuth escape_html), ",
-        "body": "build-and-deploy.sh/deploy-founders.sh/generate-founder-emails.sh embed FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWORD}</code> in HTML emails without HTML escaping (unlike new OAuth escape_html), so passwords containing <>& break markup and can inject HTML.",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-7",
-        "repo": "swcstudiospace/supercompute",
-        "pr": 43,
-        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the public TaskScheduler/DagScheduler/Task/Priority API and leaves only unused ComputeBackend/SchedulingPolicy imports plus a dangling ADAPTIVE SCHE",
-        "body": "110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the public TaskScheduler/DagScheduler/Task/Priority API and leaves only unused ComputeBackend/SchedulingPolicy imports plus a dangling ADAPTIVE SCHEDULER header with no engine caller updates in the diff, breaking downstream users of crate::scheduler.",
+        "title": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is t",
+        "body": "Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree, and simple path enforces no size rejection, so content passing validation is transformed as different attacker-controlled data and oversized input reaches O(n) scan.\n\nChain: 1. Attacker reaches POST /api/xml/transform (route table in web_interface.rs) -> SupercomputeRApp::transform_xml_data -> transform_simple. 2. validate_xml_input enforces max_file_size_mb via parse_xml, but transform_simple does not call validate_xml_input and does not reject oversized input, only reports within_size_limit; transform_to_data_science_format checks size but transform_simple does not. 3. transform_simple/extract_tag_text ignores parsed tree and textually scans whole input for <etd-metrics>...</etd-metrics> etc., including fragments the tree parser would interpret differently than the scanner, including attribute-bearing open tags handled by '\" + tag + unknown quote handling. 4. Attacker crafts document that validates benign on tree path while scanner extracts attacker-chosen numbers from elsewhere in string. 5. Impact is validation bypass/sanitization bypass (attacker numbers in etd_data/performance_data despite clean validation) plus size-policy bypass feeding arbitrarily large input into parse/scan work for DoS.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: validate_xml_input enforces max_file_size_mb while transform_simple only reports within_size_limit, and parse_xml/validate path vs extract_tag_text string scan operate on different representations observed in two separate engines\" is not driver-verifiable and does not lift the ceiling",
         "disposition": {
           "status": "open",
           "round": 1
@@ -145,12 +119,12 @@
       {
         "stage": "kb-context",
         "status": "ran",
-        "detail": "3 parts across 29 files"
+        "detail": "7 parts across 29 files"
       },
       {
         "stage": "ember",
         "status": "ran",
-        "detail": "score 2 confidence 0.75"
+        "detail": "score 2 confidence 0.88"
       },
       {
         "stage": "claude",
@@ -160,7 +134,7 @@
       {
         "stage": "security",
         "status": "ran",
-        "detail": "0 trio findings"
+        "detail": "2 trio findings"
       },
       {
         "stage": "sca",
@@ -170,12 +144,12 @@
       {
         "stage": "opengrep",
         "status": "ran",
-        "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine cache)"
+        "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine cache)"
       },
       {
         "stage": "ai-security",
         "status": "ran",
-        "detail": "0 AI finding(s) after ceiling enforcement"
+        "detail": "2 AI finding(s) after ceiling enforcement"
       },
       {
         "stage": "adversary",
@@ -279,17 +253,17 @@
         }
       ]
     },
-    "synthesisAt": 1798143906607,
-    "signature": "826eba3a2d9d11dfe8bad09dfe6e0b40b02df0a946c06a4e3542a3d336e48a89"
+    "synthesisAt": 1798064508903,
+    "signature": "97f7c2f6aff071f9776eb725eba6b58eb6a2118ea7b70d92737b7dd15ffa547a"
   },
   "panelScore": {
-    "score": 0,
+    "score": 1,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 7,
-    "openMinors": 0,
+    "openMajors": 3,
+    "openMinors": 2,
     "openNits": 0,
-    "minorDeduction": 0,
+    "minorDeduction": 1,
     "caps": [],
     "missingStages": [
       "incumbent"
@@ -297,13 +271,13 @@
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 1,
+    "score": 0,
     "rubricVersion": "v2",
-    "openBlockers": 1,
+    "openBlockers": 0,
     "openMajors": 3,
-    "openMinors": 2,
+    "openMinors": 4,
     "openNits": 0,
-    "minorDeduction": 1,
+    "minorDeduction": 2,
     "caps": [],
     "missingStages": [],
     "stagesComplete": true
@@ -321,7 +295,7 @@
     {
       "stage": "opengrep",
       "status": "ran",
-      "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine pinned-download)"
+      "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine pinned-download)"
     },
     {
       "stage": "ai-security",
@@ -332,21 +306,20 @@
   "diff": {
     "agreed": [],
     "panelOnly": [
-      "|correctness|110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the public TaskScheduler/DagScheduler/Task/Priority API and leaves o",
-      "|correctness|build-and-deploy.sh/deploy-founders.sh/generate-founder-emails.sh embed FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWO",
-      "|correctness|build-rust-server.sh and verified-deploy.sh: printf writing user = \"%s:%s\" piped to curl -K - interpolates username/pass",
-      "|correctness|deploy-founders.sh uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp or umask 077 and never removes the fil",
-      "|correctness|deploy-integrated-platform.sh validates SECRET_NAMES URL-safe charset only when creating .env.production; the existing-f",
-      "|correctness|setup-warp-speed-1.sh/setup-warp-speed-2.sh embed raw POSTGRES_PASSWORD/WARPSPEED_APP_PASSWORD into postgresql://quantum",
-      "|correctness|warp-server/src/main.rs generate_dashboard_html: format args changed from terminal_html, annual_combined/1e9, bonus_text"
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Validation/transform parser differential plus size-gate bypass: validating parser and simple string-scan engine disagree",
+      "crates/qr-warp-terminal/src/dual_terminal_identity.rs|security|Substring-trusted ETD inflation laundered into validated claim: self-asserted identity plus attacker-controlled command ",
+      "|correctness|crates/qr-supercompute-r/src/etd_validator.rs: ValidationResult::new hardcodes provenance=Measured and validate_etd_clai",
+      "|correctness|crates/qr-supercompute-r/src/xml_transformer.rs: transform_simple (used by transform_xml_data) does not reject oversized",
+      "|correctness|crates/qr-warp-revenue/src/revenue_science.rs: handle_missing_values and calculate_correlation_matrix return Result but "
     ],
     "incumbentOnly": [
-      "060_applications/60_warp-speed/.gitignore|security|The new .gitignore covers generated HTML/.eml files but deploy-integrated-platform.sh now writes real secrets to .env.pr",
-      "060_applications/60_warp-speed/.gitignore|security|deploy-integrated-platform.sh now requires real, randomly generated database and application passwords and writes them, ",
-      "060_applications/60_warp-speed/deployment/production/build-rust-server.sh|correctness|The login check interpolates the raw username/password into a curl -K config line with \"%s:%s\" quoting. A password conta",
-      "060_applications/60_warp-speed/deployment/production/emails/ove_terminal_access.html|security|Deleting hardcoded credentials and the founder email files removes them from HEAD only. The same credentials (omega2024,",
-      "060_applications/60_warp-speed/deployment/production/verified-deploy.sh|correctness|Same unescaped interpolation into \"user = \\\"%s:%s\\\"\\n\" for curl -K. A FOUNDERS_PASSWORD containing a quote/backslash/new",
-      "060_applications/60_warp-speed/deployment/production/warp-server/src/main.rs|correctness|generate_dashboard_html now calls format! with one argument but the format string is unchanged and previously consumed t"
+      "crates/qr-rainforest-core/src/demonstration_learning.rs|security|create_demonstration sets proof_hash from crate::rainforest_core::digest_hex, a documented non-cryptographic FNV-style d",
+      "crates/qr-supercompute-r/src/etd_validator.rs|correctness|validate_etd_claim builds ValidationResult::new(&claim.claim_id) which defaults provenance to Measured and never copies ",
+      "crates/qr-supercompute-r/src/etd_validator.rs|security|Provenance-blind ETD validation launders an inflated, unauthenticated revenue figure into a validated record. No single ",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|Simple XML transform path skips validation and size enforcement entirely, so content the validating engine rejects is st",
+      "crates/qr-supercompute-r/src/xml_transformer.rs|security|transform_simple never enforces max_file_size_mb: it only reports the within_size_limit boolean while still scanning the",
+      "crates/qr-warp-revenue/src/revenue_science.rs|runtime|normalize_features now returns Err on ragged rows, but handle_missing_values and calculate_correlation_matrix still do l",
+      "crates/qr-warp-revenue/src/value_maximizer.rs|correctness|pattern_hash returns a 64-bit FNV hash as f64 and find_similar_commands compares (*v as i64) == (pattern_hash(&target) a"
     ]
   },
   "perLens": [
@@ -359,7 +332,7 @@
     },
     {
       "lens": "ember",
-      "raised": 7,
+      "raised": 3,
       "matched": 0,
       "precision": 0,
       "recall": 0
@@ -373,9 +346,9 @@
     },
     {
       "lens": "security",
-      "raised": 0,
+      "raised": 2,
       "matched": 0,
-      "precision": 1,
+      "precision": 0,
       "recall": 0
     },
     {
@@ -387,7 +360,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-43-bd4d18adac82",
+    "runId": "ci-swcstudiospace/supercompute-38-91cfb32f315d",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }

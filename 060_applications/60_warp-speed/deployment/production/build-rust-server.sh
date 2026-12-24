@@ -75,15 +75,6 @@ sleep 2
 
 # Test the server
 print_status "Testing server..."
-# curl -K "user = ..." embeds the credentials, so reject anything that is not
-# URL-safe (letters, digits, . _ ~ -), the same charset check as
-# deploy-integrated-platform.sh. Otherwise a quote, backslash, or newline
-# would break the config and fail the check even when the server is correct.
-if [[ ! "$WARP_AUTH_USERNAME" =~ ^[A-Za-z0-9._~-]+$ ]] || [[ ! "$WARP_AUTH_PASSWORD" =~ ^[A-Za-z0-9._~-]+$ ]]; then
-    print_error "WARP_AUTH_USERNAME/WARP_AUTH_PASSWORD must be letters, digits, . _ ~ -"
-    kill $SERVER_PID 2>/dev/null || true
-    exit 1
-fi
 # -K keeps the password out of the process list; -f fails on a rejected login.
 if printf 'user = "%s:%s"\n' "$WARP_AUTH_USERNAME" "$WARP_AUTH_PASSWORD" \
     | curl -sf -K - http://localhost:8080 > /dev/null; then

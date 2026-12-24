@@ -2,7 +2,3 @@
 founder_email_*.html
 *_terminal_access.html
 *_terminal_access.html.eml
-
-# Live deployment secrets (deploy-integrated-platform.sh writes .env.production with umask 077).
-.env
-.env.production
