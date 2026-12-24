@@ -13,7 +13,7 @@ use std::collections::HashMap;
 
 use serde_json::{json, Value};
 
-use crate::gateway::{now_epoch_secs, ChainGateway, DefiError};
+use crate::gateway::{now_epoch_secs, AmmSwap, ChainGateway, DefiError, UniswapV3Swap};
 
 /// Julia `abstract type DeFiProtocol end` — the shared surface of the
 /// three protocol structs.
@@ -179,11 +179,26 @@ pub fn aave_v3_polygon() -> LendingProtocol {
         name: "Aave V3".into(),
         comptroller_address: "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb".into(),
         ctoken_addresses: HashMap::from([
-            ("USDC".into(), "0x625E7708f30cA75bfd92586e17077590C60eb4cD".into()),
-            ("USDT".into(), "0x6ab707Aca953eDAeFBc4fD23bA73294241490620".into()),
-            ("DAI".into(), "0x82E64f49Ed5EC1bC6e43DAD4FC8Af9bb3A2312EE".into()),
-            ("WMATIC".into(), "0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97".into()),
-            ("WETH".into(), "0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8".into()),
+            (
+                "USDC".into(),
+                "0x625E7708f30cA75bfd92586e17077590C60eb4cD".into(),
+            ),
+            (
+                "USDT".into(),
+                "0x6ab707Aca953eDAeFBc4fD23bA73294241490620".into(),
+            ),
+            (
+                "DAI".into(),
+                "0x82E64f49Ed5EC1bC6e43DAD4FC8Af9bb3A2312EE".into(),
+            ),
+            (
+                "WMATIC".into(),
+                "0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97".into(),
+            ),
+            (
+                "WETH".into(),
+                "0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8".into(),
+            ),
         ]),
         network: "polygon".into(),
         liquidation_threshold: 0.825,
@@ -209,7 +224,12 @@ pub fn curve_ethereum() -> YieldFarm {
 
 /// Julia `get_optimal_path` — the source's simplified path finding
 /// returns the direct pair.
-pub fn get_optimal_path(_protocol: &Dex, from_token: &str, to_token: &str, _amount: u128) -> Vec<String> {
+pub fn get_optimal_path(
+    _protocol: &Dex,
+    from_token: &str,
+    to_token: &str,
+    _amount: u128,
+) -> Vec<String> {
     vec![from_token.to_string(), to_token.to_string()]
 }
 
@@ -232,22 +252,26 @@ pub fn swap_tokens(
         gateway.swap_uniswap_v3(
             &protocol.network,
             &protocol.router_address,
-            from_token,
-            to_token,
-            amount,
-            min_output,
-            recipient,
-            3000,
+            UniswapV3Swap {
+                from_token,
+                to_token,
+                amount,
+                min_output,
+                recipient,
+                fee_tier: 3000,
+            },
         )?
     } else {
         gateway.swap_amm(
             &protocol.network,
             &protocol.router_address,
-            &path,
-            amount,
-            min_output,
-            recipient,
-            deadline,
+            AmmSwap {
+                path: &path,
+                amount_in: amount,
+                min_output,
+                recipient,
+                deadline,
+            },
         )?
     };
     Ok(json!({
@@ -317,9 +341,14 @@ pub fn add_liquidity(
     amount_b: u128,
     recipient: &str,
 ) -> Result<Value, DefiError> {
-    let (reserve_a, reserve_b) =
-        gateway.pool_reserves(&protocol.network, &protocol.router_address, token_a, token_b)?;
-    let optimal = calculate_optimal_liquidity_amounts(amount_a, amount_b, reserve_a, reserve_b, 0.01);
+    let (reserve_a, reserve_b) = gateway.pool_reserves(
+        &protocol.network,
+        &protocol.router_address,
+        token_a,
+        token_b,
+    )?;
+    let optimal =
+        calculate_optimal_liquidity_amounts(amount_a, amount_b, reserve_a, reserve_b, 0.01);
     let deadline = now_epoch_secs() + 1200;
     let receipt = gateway.send_contract_call(
         &protocol.network,
@@ -359,8 +388,12 @@ pub fn get_pool_info(
     token_b: &str,
     fee_tier: u32,
 ) -> Result<LiquidityPool, DefiError> {
-    let (reserve_a, reserve_b) =
-        gateway.pool_reserves(&protocol.network, &protocol.router_address, token_a, token_b)?;
+    let (reserve_a, reserve_b) = gateway.pool_reserves(
+        &protocol.network,
+        &protocol.router_address,
+        token_a,
+        token_b,
+    )?;
     Ok(LiquidityPool {
         protocol: protocol.name.clone(),
         token_a: token_a.to_string(),
@@ -405,7 +438,12 @@ pub fn supply_lending(
         &protocol.comptroller_address,
         0,
         "supply",
-        vec![json!(asset_address), json!(amount), json!(supplier), json!(0)],
+        vec![
+            json!(asset_address),
+            json!(amount),
+            json!(supplier),
+            json!(0),
+        ],
     )?;
     let supply_apy = gateway.supply_apy(&protocol.name, asset)?;
     Ok(json!({
@@ -427,7 +465,8 @@ pub fn borrow_asset(
     amount: u128,
     borrower: &str,
 ) -> Result<Value, DefiError> {
-    let account = gateway.account_data(&protocol.network, &protocol.comptroller_address, borrower)?;
+    let account =
+        gateway.account_data(&protocol.network, &protocol.comptroller_address, borrower)?;
     if amount > account.available_borrow_capacity {
         return Err(DefiError::Rejected(
             "Insufficient collateral for borrow amount".into(),
@@ -711,40 +750,110 @@ mod tests {
     }
 
     impl ChainGateway for Scripted {
-        fn swap_amm(&self, _n: &str, _r: &str, _p: &[String], _a: u128, _m: u128, _rc: &str, _d: i64) -> Result<GatewayReceipt, DefiError> {
-            Ok(GatewayReceipt { transaction_hash: "0xamm".into(), gas_used: 150_000, contract_address: None })
+        fn swap_amm(
+            &self,
+            _n: &str,
+            _r: &str,
+            _swap: AmmSwap<'_>,
+        ) -> Result<GatewayReceipt, DefiError> {
+            Ok(GatewayReceipt {
+                transaction_hash: "0xamm".into(),
+                gas_used: 150_000,
+                contract_address: None,
+            })
         }
-        fn swap_uniswap_v3(&self, _n: &str, _r: &str, _f: &str, _t: &str, _a: u128, _m: u128, _rc: &str, _fee: u32) -> Result<GatewayReceipt, DefiError> {
-            Ok(GatewayReceipt { transaction_hash: "0xv3".into(), gas_used: 160_000, contract_address: None })
+        fn swap_uniswap_v3(
+            &self,
+            _n: &str,
+            _r: &str,
+            _swap: UniswapV3Swap<'_>,
+        ) -> Result<GatewayReceipt, DefiError> {
+            Ok(GatewayReceipt {
+                transaction_hash: "0xv3".into(),
+                gas_used: 160_000,
+                contract_address: None,
+            })
         }
-        fn send_contract_call(&self, _n: &str, _f: &str, _t: &str, _v: u128, _m: &str, _p: Vec<Value>) -> Result<GatewayReceipt, DefiError> {
-            Ok(GatewayReceipt { transaction_hash: "0xcall".into(), gas_used: 100_000, contract_address: None })
+        fn send_contract_call(
+            &self,
+            _n: &str,
+            _f: &str,
+            _t: &str,
+            _v: u128,
+            _m: &str,
+            _p: Vec<Value>,
+        ) -> Result<GatewayReceipt, DefiError> {
+            Ok(GatewayReceipt {
+                transaction_hash: "0xcall".into(),
+                gas_used: 100_000,
+                contract_address: None,
+            })
         }
-        fn call_contract(&self, _n: &str, _t: &str, _m: &str, _p: Vec<Value>) -> Result<Value, DefiError> {
+        fn call_contract(
+            &self,
+            _n: &str,
+            _t: &str,
+            _m: &str,
+            _p: Vec<Value>,
+        ) -> Result<Value, DefiError> {
             Err(DefiError::Unavailable("call".into()))
         }
-        fn deploy_contract(&self, _n: &str, _b: &str, _p: Vec<Value>, _s: &str) -> Result<GatewayReceipt, DefiError> {
+        fn deploy_contract(
+            &self,
+            _n: &str,
+            _b: &str,
+            _p: Vec<Value>,
+            _s: &str,
+        ) -> Result<GatewayReceipt, DefiError> {
             Err(DefiError::Unavailable("deploy".into()))
         }
-        fn pool_reserves(&self, n: &str, r: &str, a: &str, b: &str) -> Result<(u128, u128), DefiError> {
+        fn pool_reserves(
+            &self,
+            n: &str,
+            r: &str,
+            a: &str,
+            b: &str,
+        ) -> Result<(u128, u128), DefiError> {
             StubGateway.pool_reserves(n, r, a, b)
         }
-        fn estimate_gas(&self, _n: &str, _f: &str, _t: &str, _m: &str, _p: Vec<Value>) -> Result<u64, DefiError> {
+        fn estimate_gas(
+            &self,
+            _n: &str,
+            _f: &str,
+            _t: &str,
+            _m: &str,
+            _p: Vec<Value>,
+        ) -> Result<u64, DefiError> {
             Ok(100_000)
         }
         fn account_data(&self, _n: &str, _c: &str, _u: &str) -> Result<AccountData, DefiError> {
-            Ok(AccountData { available_borrow_capacity: self.capacity })
+            Ok(AccountData {
+                available_borrow_capacity: self.capacity,
+            })
         }
-        fn supply_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> { Ok(3.65) }
-        fn borrow_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> { Ok(7.3) }
-        fn health_factor(&self, _p: &str, _u: &str) -> Result<f64, DefiError> { Ok(1.8) }
-        fn farm_base_apy(&self, _p: &str) -> Result<f64, DefiError> { Ok(20.0) }
-        fn pending_rewards(&self, _f: &str, _s: &str) -> Result<u128, DefiError> { Ok(self.pending) }
+        fn supply_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> {
+            Ok(3.65)
+        }
+        fn borrow_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> {
+            Ok(7.3)
+        }
+        fn health_factor(&self, _p: &str, _u: &str) -> Result<f64, DefiError> {
+            Ok(1.8)
+        }
+        fn farm_base_apy(&self, _p: &str) -> Result<f64, DefiError> {
+            Ok(20.0)
+        }
+        fn pending_rewards(&self, _f: &str, _s: &str) -> Result<u128, DefiError> {
+            Ok(self.pending)
+        }
     }
 
     #[test]
     fn swap_routes_uniswap_v3_vs_amm() {
-        let g = Scripted { capacity: 0, pending: 0 };
+        let g = Scripted {
+            capacity: 0,
+            pending: 0,
+        };
         let r = swap_tokens(&g, &uniswap_v3(), "WETH", "USDC", 100, 90, "0xme").unwrap();
         assert_eq!(r["transaction_hash"], "0xv3");
         let r2 = swap_tokens(&g, &quickswap(), "WMATIC", "USDC", 100, 90, "0xme").unwrap();
@@ -754,7 +863,10 @@ mod tests {
 
     #[test]
     fn add_liquidity_uses_stub_reserves() {
-        let g = Scripted { capacity: 0, pending: 0 };
+        let g = Scripted {
+            capacity: 0,
+            pending: 0,
+        };
         // Stub reserves 1e6 / 2e6 (ratio 2): amount_a 1000 → amount_b 2000.
         let r = add_liquidity(&g, &quickswap(), "A", "B", 1000, 5000, "0xme").unwrap();
         assert_eq!(r["amount_a_used"], 1000);
@@ -763,7 +875,10 @@ mod tests {
 
     #[test]
     fn supply_and_borrow_flow() {
-        let g = Scripted { capacity: 500, pending: 0 };
+        let g = Scripted {
+            capacity: 500,
+            pending: 0,
+        };
         let aave = aave_v3_polygon();
         let s = supply_lending(&g, &aave, "USDC", 36500, "0xme").unwrap();
         assert_eq!(s["supply_apy"], 3.65);
@@ -773,12 +888,18 @@ mod tests {
         let b = borrow_asset(&g, &aave, "DAI", 500, "0xme").unwrap();
         assert_eq!(b["health_factor"], 1.8);
         let err = borrow_asset(&g, &aave, "DAI", 501, "0xme").unwrap_err();
-        assert_eq!(err, DefiError::Rejected("Insufficient collateral for borrow amount".into()));
+        assert_eq!(
+            err,
+            DefiError::Rejected("Insufficient collateral for borrow amount".into())
+        );
     }
 
     #[test]
     fn stake_and_claim_flow() {
-        let g = Scripted { capacity: 0, pending: 0 };
+        let g = Scripted {
+            capacity: 0,
+            pending: 0,
+        };
         let curve = curve_ethereum();
         let s = stake_yield_farm(&g, &curve, 1000, 604800, "0xme").unwrap();
         assert_eq!(s["boost_multiplier"], 2.0);
@@ -789,7 +910,10 @@ mod tests {
         // No pending rewards → source's no_rewards short-circuit.
         let c = claim_rewards(&g, &curve, "0xme").unwrap();
         assert_eq!(c["status"], "no_rewards");
-        let g2 = Scripted { capacity: 0, pending: 42 };
+        let g2 = Scripted {
+            capacity: 0,
+            pending: 42,
+        };
         let c2 = claim_rewards(&g2, &curve, "0xme").unwrap();
         assert_eq!(c2["rewards_claimed"], 42);
         assert_eq!(c2["reward_token"], "CRV");

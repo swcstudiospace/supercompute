@@ -61,34 +61,25 @@ jobs:
               per_page: 100
             });
             
-            // Get diff
-            const { data: diff } = await github.rest.pulls.get({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: prNumber,
-              mediaType: {
-                format: 'diff'
-              }
-            });
-            
             core.setOutput('pr_number', prNumber);
             core.setOutput('pr_title', pr.title);
             core.setOutput('pr_body', pr.body);
-            core.setOutput('files', JSON.stringify(files));
-            core.setOutput('diff', diff);
+            // The file list can exceed the size limit of an env var.
+            require('fs').writeFileSync(`${process.env.RUNNER_TEMP}/pr-files.json`, JSON.stringify(files));
 
       - name: Perform AI review
         id: review
         uses: actions/github-script@v7
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PR_TITLE: ${{ steps.pr.outputs.pr_title }}
+          PR_BODY: ${{ steps.pr.outputs.pr_body }}
         with:
           script: |
             const OpenAI = require('openai');
             const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
             
-            const files = JSON.parse('${{ steps.pr.outputs.files }}');
-            const diff = `${{ steps.pr.outputs.diff }}`;
+            const files = JSON.parse(require('fs').readFileSync(`${process.env.RUNNER_TEMP}/pr-files.json`, 'utf8'));
             const reviewDepth = '${{ github.event.inputs.review_depth || 'standard' }}';
             
             const reviewPrompts = {
@@ -110,8 +101,8 @@ jobs:
                 role: "user",
                 content: `Review this pull request:
                 
-                Title: ${{ steps.pr.outputs.pr_title }}
-                Description: ${{ steps.pr.outputs.pr_body }}
+                Title: ${process.env.PR_TITLE}
+                Description: ${process.env.PR_BODY}
                 Files changed: ${files.length}
                 
                 Key areas to review:

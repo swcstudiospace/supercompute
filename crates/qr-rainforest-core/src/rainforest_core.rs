@@ -20,7 +20,9 @@ pub type AnyMap = BTreeMap<String, serde_json::Value>;
 #[derive(Debug, Clone)]
 pub struct Rng(pub u64);
 impl Rng {
-    pub fn new(seed: u64) -> Self { Rng(seed ^ 0x9E37_79B9_7F4A_7C15) }
+    pub fn new(seed: u64) -> Self {
+        Rng(seed ^ 0x9E37_79B9_7F4A_7C15)
+    }
     pub fn next_u64(&mut self) -> u64 {
         self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
         let mut z = self.0;
@@ -29,7 +31,9 @@ impl Rng {
         z ^ (z >> 31)
     }
     /// Uniform in [0, 1).
-    pub fn next_f64(&mut self) -> f64 { (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64 }
+    pub fn next_f64(&mut self) -> f64 {
+        (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64
+    }
 }
 
 /// Simple hex digest used for the source's anchor/wallet strings.
@@ -54,10 +58,20 @@ pub struct Graph {
 }
 impl Graph {
     pub fn with_capacity(capacity: usize, root_hash: &str) -> Self {
-        Graph { node_count: capacity, edges: Vec::new(), root_hash: root_hash.into(), connection_strength: 1.0 }
+        Graph {
+            node_count: capacity,
+            edges: Vec::new(),
+            root_hash: root_hash.into(),
+            connection_strength: 1.0,
+        }
     }
-    pub fn add_vertex(&mut self) -> usize { self.node_count += 1; self.node_count }
-    pub fn add_edge(&mut self, a: usize, b: usize) { self.edges.push((a, b)); }
+    pub fn add_vertex(&mut self) -> usize {
+        self.node_count += 1;
+        self.node_count
+    }
+    pub fn add_edge(&mut self, a: usize, b: usize) {
+        self.edges.push((a, b));
+    }
 }
 
 /// Julia `ContextSeed`.
@@ -115,10 +129,29 @@ pub struct UnifiedField {
 /// Julia's `RainforestLayer` hierarchy, as a tagged enum.
 #[derive(Debug, Clone, PartialEq)]
 pub enum RainforestLayer {
-    ForestFloor { seeds: Vec<ContextSeed>, nutrients: StrMap, decomposition_rate: f64, nutrient_generation_rate: f64 },
-    Understory { saplings: Vec<ContextSapling>, shade_tolerance: f64, propagation_rate: f64, competition_matrix: Vec<Vec<f64>> },
-    Canopy { emergent_trees: Vec<MatureContext>, light_capture: f64, collaboration_network: Graph },
-    EmergentLayer { apex_intelligence: Box<UnifiedField>, weather_patterns: Vec<Vec<Vec<f64>>>, evolutionary_pressure: f64, innovation_rate: f64 },
+    ForestFloor {
+        seeds: Vec<ContextSeed>,
+        nutrients: StrMap,
+        decomposition_rate: f64,
+        nutrient_generation_rate: f64,
+    },
+    Understory {
+        saplings: Vec<ContextSapling>,
+        shade_tolerance: f64,
+        propagation_rate: f64,
+        competition_matrix: Vec<Vec<f64>>,
+    },
+    Canopy {
+        emergent_trees: Vec<MatureContext>,
+        light_capture: f64,
+        collaboration_network: Graph,
+    },
+    EmergentLayer {
+        apex_intelligence: Box<UnifiedField>,
+        weather_patterns: Vec<Vec<Vec<f64>>>,
+        evolutionary_pressure: f64,
+        innovation_rate: f64,
+    },
 }
 
 /// Julia `MycorrhizalNetwork`. Router functions become router names.
@@ -146,7 +179,11 @@ pub fn connect_to_mycorrhiza(root_hash: &str) -> MycorrhizalNetwork {
 /// Julia `draw_nutrients`: drawn = min(needed, available) per nutrient,
 /// decrementing `available`. The network argument is unused in the source
 /// too (kept for signature fidelity).
-pub fn draw_nutrients(_network: &MycorrhizalNetwork, available: &mut StrMap, requirements: &StrMap) -> StrMap {
+pub fn draw_nutrients(
+    _network: &MycorrhizalNetwork,
+    available: &mut StrMap,
+    requirements: &StrMap,
+) -> StrMap {
     let mut drawn = StrMap::new();
     for (nutrient, needed) in requirements {
         let avail = available.get(nutrient).copied().unwrap_or(0.0);
@@ -191,7 +228,9 @@ pub fn photosynthesis(phase_magnitudes: &[f64], available_light: f64) -> StrMap 
 }
 
 /// Julia `is_mature`.
-pub fn is_mature(sapling: &ContextSapling) -> bool { sapling.maturity_progress >= 1.0 }
+pub fn is_mature(sapling: &ContextSapling) -> bool {
+    sapling.maturity_progress >= 1.0
+}
 
 /// Julia `promote_to_tree`: canopy size is the canopy sum, seed production
 /// rate is the photosynthesis rate, wallet is `0x` + first 20 digest bytes
@@ -218,7 +257,11 @@ pub fn promote_to_tree(sapling: &ContextSapling) -> MatureContext {
 /// an edge back) per iteration. Returns the promoted tree on maturity, or
 /// `Err(sapling)` still-growing — the source returned either type; the
 /// `Result` makes that union explicit.
-pub fn grow_to_maturity(mut sapling: ContextSapling, max_iterations: usize, rng: &mut Rng) -> Result<MatureContext, ContextSapling> {
+pub fn grow_to_maturity(
+    mut sapling: ContextSapling,
+    max_iterations: usize,
+    rng: &mut Rng,
+) -> Result<MatureContext, Box<ContextSapling>> {
     let mut iteration = 0usize;
     while !is_mature(&sapling) && iteration < max_iterations {
         let light = 1.0 - (-(iteration as f64) / 100.0).exp();
@@ -229,14 +272,20 @@ pub fn grow_to_maturity(mut sapling: ContextSapling, max_iterations: usize, rng:
             let target = 1 + (rng.next_u64() as usize % (v - 1));
             sapling.roots.add_edge(v, target);
         }
-        for c in sapling.canopy.iter_mut() { *c += rng.next_f64() * 0.01; }
+        for c in sapling.canopy.iter_mut() {
+            *c += rng.next_f64() * 0.01;
+        }
         sapling.photosynthesis_rate *= 1.01;
         sapling.water_uptake *= 1.01;
         sapling.maturity_progress += 0.01;
         sapling.growth_trajectory.push(knowledge);
         iteration += 1;
     }
-    if is_mature(&sapling) { Ok(promote_to_tree(&sapling)) } else { Err(sapling) }
+    if is_mature(&sapling) {
+        Ok(promote_to_tree(&sapling))
+    } else {
+        Err(Box::new(sapling))
+    }
 }
 
 /// Julia `similarity(a, b)`: mean over common numeric keys of
@@ -248,7 +297,11 @@ pub fn similarity(a: &StrMap, b: &StrMap) -> f64 {
             sims.push(1.0 - (av - bv).abs() / (av.abs() + bv.abs() + 1e-10));
         }
     }
-    if sims.is_empty() { 0.0 } else { sims.iter().sum::<f64>() / sims.len() as f64 }
+    if sims.is_empty() {
+        0.0
+    } else {
+        sims.iter().sum::<f64>() / sims.len() as f64
+    }
 }
 
 /// Julia `extract_demonstration_patterns`: pairs (i, j), i<j, whose
@@ -276,14 +329,20 @@ pub fn extract_demonstration_patterns(trajectory: &[StrMap]) -> Vec<StrMap> {
 /// Julia `exchange_nutrients`: transfer = min(source ETD × 10%, half the
 /// target's total nutrient requirement); records the transaction on the
 /// network queue and anchors it for the target.
-pub fn exchange_nutrients(network: &mut MycorrhizalNetwork, source: &MatureContext, target: &ContextSapling) -> AnyMap {
+pub fn exchange_nutrients(
+    network: &mut MycorrhizalNetwork,
+    source: &MatureContext,
+    target: &ContextSapling,
+) -> AnyMap {
     let need: f64 = target.seed.nutrient_requirements.values().sum();
     let amount = (source.etd_accumulated * 0.1).min(need * 0.5);
     let mut tx = AnyMap::new();
     tx.insert("from".into(), serde_json::json!(source.id));
     tx.insert("to".into(), serde_json::json!(target.seed.id));
     tx.insert("amount".into(), serde_json::json!(amount));
-    network.blockchain_anchors.insert(target.seed.id, format!("{tx:?}"));
+    network
+        .blockchain_anchors
+        .insert(target.seed.id, format!("{tx:?}"));
     network.message_queue.push(tx.clone());
     tx
 }
@@ -296,7 +355,15 @@ mod tests {
         let mut req = StrMap::new();
         req.insert("memory".into(), 50.0);
         req.insert("compute".into(), 30.0);
-        ContextSeed { id: 7, genetics: AnyMap::new(), potential_states: vec!["a".into(), "b".into()], parent_tree: None, creation_time: 1.0, nutrient_requirements: req, proof_of_viability: None }
+        ContextSeed {
+            id: 7,
+            genetics: AnyMap::new(),
+            potential_states: vec!["a".into(), "b".into()],
+            parent_tree: None,
+            creation_time: 1.0,
+            nutrient_requirements: req,
+            proof_of_viability: None,
+        }
     }
 
     #[test]
@@ -337,7 +404,8 @@ mod tests {
         nutrients.insert("memory".into(), 100.0);
         let s = germinate_context(&seed(), &nutrients);
         let mut rng = Rng::new(42);
-        let tree = grow_to_maturity(s, 1000, &mut rng).expect("matures within 1000 iterations at +0.01/step");
+        let tree = grow_to_maturity(s, 1000, &mut rng)
+            .expect("matures within 1000 iterations at +0.01/step");
         assert_eq!(tree.id, 7);
         assert!(tree.wallet_address.starts_with("0x"));
         assert_eq!(tree.etd_accumulated, 0.0);
@@ -345,7 +413,8 @@ mod tests {
 
     #[test]
     fn similarity_and_patterns() {
-        let mut a = StrMap::new(); a.insert("x".into(), 1.0);
+        let mut a = StrMap::new();
+        a.insert("x".into(), 1.0);
         assert_eq!(similarity(&a, &a), 1.0 - 0.0);
         let pats = extract_demonstration_patterns(&[a.clone(), a]);
         assert_eq!(pats.len(), 1);
@@ -354,7 +423,8 @@ mod tests {
     #[test]
     fn exchange_caps_at_ten_percent_of_source_etd() {
         let mut net = connect_to_mycorrhiza("r");
-        let mut nutrients = StrMap::new(); nutrients.insert("memory".into(), 100.0);
+        let mut nutrients = StrMap::new();
+        nutrients.insert("memory".into(), 100.0);
         let sap = germinate_context(&seed(), &nutrients);
         let mut src = promote_to_tree(&sap);
         src.etd_accumulated = 100.0;

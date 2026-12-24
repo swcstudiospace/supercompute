@@ -221,9 +221,20 @@ impl ParsedCommand {
         let mut m = Map::new();
         m.insert(
             "command".into(),
-            self.command.clone().map(Value::String).unwrap_or(Value::Null),
+            self.command
+                .clone()
+                .map(Value::String)
+                .unwrap_or(Value::Null),
         );
-        m.insert("arguments".into(), Value::Object(self.arguments.iter().map(|(k, v)| (k.clone(), v.clone())).collect()));
+        m.insert(
+            "arguments".into(),
+            Value::Object(
+                self.arguments
+                    .iter()
+                    .map(|(k, v)| (k.clone(), v.clone()))
+                    .collect(),
+            ),
+        );
         m.insert("files".into(), json!(self.files));
         m.insert("commands".into(), json!(self.commands));
         m.insert(
@@ -259,7 +270,10 @@ pub trait UniversalCommandAdapter {
     }
 
     /// Julia `execute_command`.
-    fn execute_command(&self, _parsed: &ParsedCommand) -> Result<JuliaCommandResult, ProtocolError> {
+    fn execute_command(
+        &self,
+        _parsed: &ParsedCommand,
+    ) -> Result<JuliaCommandResult, ProtocolError> {
         Err(ProtocolError::Rejected(format!(
             "execute_command not implemented for {}",
             self.adapter_type_name()
@@ -478,18 +492,10 @@ pub fn execute_shell_commands(
 
 /// Julia `AdapterRegistry` — the adapter registry (the source's global
 /// singleton is an owned value here; construct one per process).
+#[derive(Default)]
 pub struct AdapterRegistry {
     pub adapters: HashMap<String, Box<dyn UniversalCommandAdapter>>,
     pub default_adapter: Option<String>,
-}
-
-impl Default for AdapterRegistry {
-    fn default() -> Self {
-        AdapterRegistry {
-            adapters: HashMap::new(),
-            default_adapter: None,
-        }
-    }
 }
 
 impl AdapterRegistry {
@@ -499,11 +505,7 @@ impl AdapterRegistry {
 
     /// Julia `register_adapter` — the first registered adapter becomes
     /// the default.
-    pub fn register_adapter(
-        &mut self,
-        name: &str,
-        adapter: Box<dyn UniversalCommandAdapter>,
-    ) {
+    pub fn register_adapter(&mut self, name: &str, adapter: Box<dyn UniversalCommandAdapter>) {
         self.adapters.insert(name.to_string(), adapter);
         if self.default_adapter.is_none() {
             self.default_adapter = Some(name.to_string());
@@ -511,10 +513,7 @@ impl AdapterRegistry {
     }
 
     /// Julia `get_adapter`.
-    pub fn get_adapter(
-        &self,
-        name: &str,
-    ) -> Result<&dyn UniversalCommandAdapter, ProtocolError> {
+    pub fn get_adapter(&self, name: &str) -> Result<&dyn UniversalCommandAdapter, ProtocolError> {
         self.adapters
             .get(name)
             .map(|a| a.as_ref())
@@ -643,10 +642,7 @@ mod tests {
             Err(e) => assert_eq!(e, ProtocolError::AdapterNotFound("nope".into())),
             Ok(_) => panic!("expected AdapterNotFound"),
         }
-        assert_eq!(
-            detect_agent_with(|_| None, Some("bare")),
-            "bare"
-        );
+        assert_eq!(detect_agent_with(|_| None, Some("bare")), "bare");
         assert_eq!(detect_agent_with(|_| None, None), "custom");
         assert_eq!(
             detect_agent_with(|k| (k == "GEMINI_CLI").then(|| "1".to_string()), None),

@@ -157,10 +157,7 @@ impl<T: RpcTransport> EthereumClient<T> {
 
     /// Julia `get_balance` — balance in wei.
     pub fn get_balance(&self, address: &str) -> Result<Wei, RpcError> {
-        let response = self.call(
-            "eth_getBalance",
-            serde_json::json!([address, "latest"]),
-        )?;
+        let response = self.call("eth_getBalance", serde_json::json!([address, "latest"]))?;
         let hex = result_field(&response)?
             .as_str()
             .ok_or_else(|| RpcError::MalformedResponse("balance not a string".into()))?;
@@ -181,23 +178,20 @@ impl<T: RpcTransport> EthereumClient<T> {
 
     /// Julia `get_eip1559_gas_prices`: max fee = base fee × 2 + priority fee.
     pub fn get_eip1559_gas_prices(&self) -> Result<GasPrices, RpcError> {
-        let block = self.call(
-            "eth_getBlockByNumber",
-            serde_json::json!(["latest", false]),
-        )?;
+        let block = self.call("eth_getBlockByNumber", serde_json::json!(["latest", false]))?;
         let base_hex = result_field(&block)?
             .get("baseFeePerGas")
             .and_then(|v| v.as_str())
             .ok_or_else(|| RpcError::MalformedResponse("missing baseFeePerGas".into()))?;
-        let base_fee = Wei::from_hex(base_hex)
-            .map_err(|e| RpcError::MalformedResponse(e.to_string()))?;
+        let base_fee =
+            Wei::from_hex(base_hex).map_err(|e| RpcError::MalformedResponse(e.to_string()))?;
 
         let priority = self.call("eth_maxPriorityFeePerGas", serde_json::json!([]))?;
         let priority_hex = result_field(&priority)?
             .as_str()
             .ok_or_else(|| RpcError::MalformedResponse("priority fee not a string".into()))?;
-        let priority_fee = Wei::from_hex(priority_hex)
-            .map_err(|e| RpcError::MalformedResponse(e.to_string()))?;
+        let priority_fee =
+            Wei::from_hex(priority_hex).map_err(|e| RpcError::MalformedResponse(e.to_string()))?;
 
         Ok(GasPrices {
             base_fee_per_gas: base_fee,
@@ -210,10 +204,17 @@ impl<T: RpcTransport> EthereumClient<T> {
     pub fn estimate_gas(&self, tx: &EthTransaction) -> Result<u64, RpcError> {
         let mut obj = Map::new();
         obj.insert("from".into(), Value::String(tx.from.clone()));
-        obj.insert("to".into(), tx.to.clone().map(Value::String).unwrap_or(Value::Null));
+        obj.insert(
+            "to".into(),
+            tx.to.clone().map(Value::String).unwrap_or(Value::Null),
+        );
         obj.insert(
             "value".into(),
-            Value::String(if tx.value.0 > 0 { tx.value.to_hex() } else { "0x0".into() }),
+            Value::String(if tx.value.0 > 0 {
+                tx.value.to_hex()
+            } else {
+                "0x0".into()
+            }),
         );
         obj.insert("data".into(), Value::String(tx.data.clone()));
         if let Some(fee) = tx.max_fee_per_gas {
@@ -233,7 +234,10 @@ impl<T: RpcTransport> EthereumClient<T> {
     pub fn send_transaction(&self, tx: &EthTransaction) -> Result<EthTransactionReceipt, RpcError> {
         let mut obj = Map::new();
         obj.insert("from".into(), Value::String(tx.from.clone()));
-        obj.insert("to".into(), tx.to.clone().map(Value::String).unwrap_or(Value::Null));
+        obj.insert(
+            "to".into(),
+            tx.to.clone().map(Value::String).unwrap_or(Value::Null),
+        );
         obj.insert("value".into(), Value::String(tx.value.to_hex()));
         obj.insert("data".into(), Value::String(tx.data.clone()));
         if let Some(gas) = tx.gas {
@@ -248,7 +252,10 @@ impl<T: RpcTransport> EthereumClient<T> {
         if let Some(nonce) = tx.nonce {
             obj.insert("nonce".into(), Value::String(format!("0x{nonce:x}")));
         }
-        obj.insert("chainId".into(), Value::String(format!("0x{:x}", tx.chain_id)));
+        obj.insert(
+            "chainId".into(),
+            Value::String(format!("0x{:x}", tx.chain_id)),
+        );
         obj.insert("type".into(), Value::String("0x2".into()));
         if let Some(access_list) = &tx.access_list {
             obj.insert("accessList".into(), access_list.clone());
@@ -267,10 +274,7 @@ impl<T: RpcTransport> EthereumClient<T> {
     /// Julia `wait_for_receipt` — up to 120 attempts with backoff.
     pub fn wait_for_receipt(&self, tx_hash: &str) -> Result<EthTransactionReceipt, RpcError> {
         for attempt in 1..=120u32 {
-            let response = self.call(
-                "eth_getTransactionReceipt",
-                serde_json::json!([tx_hash]),
-            )?;
+            let response = self.call("eth_getTransactionReceipt", serde_json::json!([tx_hash]))?;
             if let Some(receipt) = response.get("result").filter(|r| !r.is_null()) {
                 return parse_receipt(tx_hash, receipt);
             }
@@ -286,7 +290,10 @@ impl<T: RpcTransport> EthereumClient<T> {
         let mut obj = Map::new();
         obj.insert("to".into(), Value::String(call.contract_address.clone()));
         obj.insert("data".into(), Value::String(data));
-        obj.insert("from".into(), call.from.clone().map(Value::String).unwrap_or(Value::Null));
+        obj.insert(
+            "from".into(),
+            call.from.clone().map(Value::String).unwrap_or(Value::Null),
+        );
         let response = self.call(
             "eth_call",
             Value::Array(vec![Value::Object(obj), Value::String("latest".into())]),
@@ -485,7 +492,10 @@ mod tests {
             serde_json::json!({"result": "0x7"}),
         ]);
         let client = EthereumClient::new(ethereum_mainnet(), transport);
-        assert_eq!(client.get_balance("0xabc").unwrap(), Wei(1_000_000_000_000_000_000));
+        assert_eq!(
+            client.get_balance("0xabc").unwrap(),
+            Wei(1_000_000_000_000_000_000)
+        );
         assert_eq!(client.get_nonce("0xabc").unwrap(), 7);
     }
 
@@ -493,7 +503,7 @@ mod tests {
     fn eip1559_max_fee_is_double_base_plus_priority() {
         let transport = ScriptedTransport::new(vec![
             serde_json::json!({"result": {"baseFeePerGas": "0x64"}}), // 100
-            serde_json::json!({"result": "0xa"}),                      // 10
+            serde_json::json!({"result": "0xa"}),                     // 10
         ]);
         let client = EthereumClient::new(ethereum_mainnet(), transport);
         let prices = client.get_eip1559_gas_prices().unwrap();

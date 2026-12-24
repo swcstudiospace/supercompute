@@ -13,40 +13,96 @@
 
 /// Julia `@enum ConsciousnessLevel`: ALPHA=1 … OMEGA=5.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum ConsciousnessLevel { Alpha, Beta, Gamma, Delta, Omega }
+pub enum ConsciousnessLevel {
+    Alpha,
+    Beta,
+    Gamma,
+    Delta,
+    Omega,
+}
 impl ConsciousnessLevel {
-    pub fn as_int(&self) -> i32 { match self { Self::Alpha => 1, Self::Beta => 2, Self::Gamma => 3, Self::Delta => 4, Self::Omega => 5 } }
-    pub fn name(&self) -> &'static str { match self { Self::Alpha => "ALPHA", Self::Beta => "BETA", Self::Gamma => "GAMMA", Self::Delta => "DELTA", Self::Omega => "OMEGA" } }
-    pub fn all() -> [Self; 5] { [Self::Alpha, Self::Beta, Self::Gamma, Self::Delta, Self::Omega] }
+    pub fn as_int(&self) -> i32 {
+        match self {
+            Self::Alpha => 1,
+            Self::Beta => 2,
+            Self::Gamma => 3,
+            Self::Delta => 4,
+            Self::Omega => 5,
+        }
+    }
+    pub fn name(&self) -> &'static str {
+        match self {
+            Self::Alpha => "ALPHA",
+            Self::Beta => "BETA",
+            Self::Gamma => "GAMMA",
+            Self::Delta => "DELTA",
+            Self::Omega => "OMEGA",
+        }
+    }
+    pub fn all() -> [Self; 5] {
+        [
+            Self::Alpha,
+            Self::Beta,
+            Self::Gamma,
+            Self::Delta,
+            Self::Omega,
+        ]
+    }
 }
 
 /// Julia `get_consciousness_factor`: ALPHA 0.2, BETA 0.5, GAMMA 1.0,
 /// DELTA 2.0, OMEGA 5.0.
 pub fn get_consciousness_factor(level: ConsciousnessLevel) -> f64 {
-    match level { ConsciousnessLevel::Alpha => 0.2, ConsciousnessLevel::Beta => 0.5, ConsciousnessLevel::Gamma => 1.0, ConsciousnessLevel::Delta => 2.0, ConsciousnessLevel::Omega => 5.0 }
+    match level {
+        ConsciousnessLevel::Alpha => 0.2,
+        ConsciousnessLevel::Beta => 0.5,
+        ConsciousnessLevel::Gamma => 1.0,
+        ConsciousnessLevel::Delta => 2.0,
+        ConsciousnessLevel::Omega => 5.0,
+    }
 }
 
 pub type Cplx = (f64, f64);
 pub type CMatrix = Vec<Vec<Cplx>>;
-fn c_add(a: Cplx, b: Cplx) -> Cplx { (a.0 + b.0, a.1 + b.1) }
-fn c_mul(a: Cplx, b: Cplx) -> Cplx { (a.0 * b.0 - a.1 * b.1, a.0 * b.1 + a.1 * b.0) }
-fn c_conj(a: Cplx) -> Cplx { (a.0, -a.1) }
+fn c_add(a: Cplx, b: Cplx) -> Cplx {
+    (a.0 + b.0, a.1 + b.1)
+}
+fn c_mul(a: Cplx, b: Cplx) -> Cplx {
+    (a.0 * b.0 - a.1 * b.1, a.0 * b.1 + a.1 * b.0)
+}
+fn c_conj(a: Cplx) -> Cplx {
+    (a.0, -a.1)
+}
 
 /// Matrix multiply for the (re, im) matrix form; dimension mismatch or
 /// ragged input yields an empty matrix rather than a panic (the Julia
 /// code indexed defensively in several places; callers here always pass
 /// square matrices).
 pub fn mat_mul(a: &CMatrix, b: &CMatrix) -> CMatrix {
-    if a.is_empty() || b.is_empty() { return Vec::new(); }
+    if a.is_empty() || b.is_empty() {
+        return Vec::new();
+    }
     let (n, k, m) = (a.len(), b.len(), b[0].len());
-    if a.iter().any(|r| r.len() != k) || b.iter().any(|r| r.len() != m) { return Vec::new(); }
+    if a.iter().any(|r| r.len() != k) || b.iter().any(|r| r.len() != m) {
+        return Vec::new();
+    }
     let mut out = vec![vec![(0.0, 0.0); m]; n];
-    for i in 0..n { for j in 0..m { let mut acc = (0.0, 0.0); for t in 0..k { acc = c_add(acc, c_mul(a[i][t], b[t][j])); } out[i][j] = acc; } }
+    for i in 0..n {
+        for j in 0..m {
+            let mut acc = (0.0, 0.0);
+            for t in 0..k {
+                acc = c_add(acc, c_mul(a[i][t], b[t][j]));
+            }
+            out[i][j] = acc;
+        }
+    }
     out
 }
 
 /// Frobenius energy `Re(tr(Aᴴ A))` used by `calculate_field_enhancement`.
-fn energy(a: &CMatrix) -> f64 { a.iter().flatten().map(|c| c.0 * c.0 + c.1 * c.1).sum() }
+fn energy(a: &CMatrix) -> f64 {
+    a.iter().flatten().map(|c| c.0 * c.0 + c.1 * c.1).sum()
+}
 
 /// Julia `QuantumField`. The temporal-evolution `Function` becomes its name.
 #[derive(Debug, Clone, PartialEq)]
@@ -87,18 +143,30 @@ pub struct QuantumETDProcessor {
 /// the source's random unitary construction is replaced by it and labelled.)
 pub fn initialize_quantum_processor(dimension: usize) -> QuantumETDProcessor {
     let mut field_matrix = vec![vec![(0.0, 0.0); dimension]; dimension];
-    for i in 0..dimension { field_matrix[i][i] = (1.0, 0.0); }
+    for (i, row) in field_matrix.iter_mut().enumerate() {
+        row[i] = (1.0, 0.0);
+    }
     let mut operators = std::collections::BTreeMap::new();
     let mut resonators = std::collections::BTreeMap::new();
     for level in ConsciousnessLevel::all() {
         let f = get_consciousness_factor(level);
         let mut op = vec![vec![(0.0, 0.0); dimension]; dimension];
-        for i in 0..dimension { op[i][i] = (f, 0.0); }
+        for (i, row) in op.iter_mut().enumerate() {
+            row[i] = (f, 0.0);
+        }
         operators.insert(level.name().to_string(), op);
         resonators.insert(level.name().to_string(), f);
     }
     QuantumETDProcessor {
-        primary_field: QuantumField { dimension, field_matrix, consciousness_operators: operators, entanglement_states: Vec::new(), coherence_threshold: 0.5, field_strength: 1.0, temporal_evolution: "unitary".into() },
+        primary_field: QuantumField {
+            dimension,
+            field_matrix,
+            consciousness_operators: operators,
+            entanglement_states: Vec::new(),
+            coherence_threshold: 0.5,
+            field_strength: 1.0,
+            temporal_evolution: "unitary".into(),
+        },
         consciousness_resonators: resonators,
         superposition_calculator: "branch_sum".into(),
         entanglement_optimizer: "strength_clamp".into(),
@@ -120,32 +188,50 @@ pub fn initialize_quantum_processor(dimension: usize) -> QuantumETDProcessor {
 pub fn calculate_quantum_interference(amplitudes: &[Cplx], field: &QuantumField) -> f64 {
     let dim = amplitudes.len().min(field.dimension);
     let mut projection = 0.0;
-    for i in 0..dim { for j in 0..dim {
-        let term = c_mul(c_mul(c_conj(amplitudes[i]), field.field_matrix[i][j]), amplitudes[j]);
-        projection += term.0;
-    } }
+    for i in 0..dim {
+        for j in 0..dim {
+            let term = c_mul(
+                c_mul(c_conj(amplitudes[i]), field.field_matrix[i][j]),
+                amplitudes[j],
+            );
+            projection += term.0;
+        }
+    }
     1.0 + 0.3 * projection.tanh()
 }
 
 /// Julia `calculate_field_enhancement`: energy ratio of operator×field to
 /// field, modulated by `1 + (coherence − 0.5) * 0.4`.
-pub fn calculate_field_enhancement(operator: &CMatrix, field_matrix: &CMatrix, coherence: f64) -> f64 {
+pub fn calculate_field_enhancement(
+    operator: &CMatrix,
+    field_matrix: &CMatrix,
+    coherence: f64,
+) -> f64 {
     let enhanced = mat_mul(operator, field_matrix);
     let original = energy(field_matrix);
-    let ratio = if original > 0.0 { energy(&enhanced) / original } else { 1.0 };
+    let ratio = if original > 0.0 {
+        energy(&enhanced) / original
+    } else {
+        1.0
+    };
     ratio * (1.0 + (coherence - 0.5) * 0.4)
 }
 
 /// Julia `calculate_interference_multiplier`: pairwise pattern terms,
 /// `1 + strength*0.2` clamped to [0.8, 2.5]; 1.0 without a pattern.
-pub fn calculate_interference_multiplier(processor: &QuantumETDProcessor, level: ConsciousnessLevel) -> f64 {
+pub fn calculate_interference_multiplier(
+    processor: &QuantumETDProcessor,
+    level: ConsciousnessLevel,
+) -> f64 {
     match processor.interference_patterns.get(level.name()) {
         None => 1.0,
         Some(pattern) => {
             let mut strength = 0.0;
-            for i in 0..pattern.len() { for j in (i + 1)..pattern.len() {
-                strength += c_mul(c_conj(pattern[i]), pattern[j]).0.abs();
-            } }
+            for i in 0..pattern.len() {
+                for j in (i + 1)..pattern.len() {
+                    strength += c_mul(c_conj(pattern[i]), pattern[j]).0.abs();
+                }
+            }
             (1.0 + strength * 0.2).clamp(0.8, 2.5)
         }
     }
@@ -156,7 +242,9 @@ pub fn calculate_interference_multiplier(processor: &QuantumETDProcessor, level:
 /// this port's documented form: `(1 + 0.01*field_strength)^cycles` capped
 /// at 2.0, 1.0 for non-positive cycles.
 pub fn calculate_temporal_effects(field: &QuantumField, cycles: i64) -> f64 {
-    if cycles <= 0 { return 1.0; }
+    if cycles <= 0 {
+        return 1.0;
+    }
     ((1.0 + 0.01 * field.field_strength).powi(cycles as i32)).min(2.0)
 }
 
@@ -175,19 +263,48 @@ pub fn gpu_quantum_acceleration(processor: &QuantumETDProcessor) -> f64 {
 /// divided its branch sum by base_etd); gate enhancement is 1.0 when no
 /// gates are registered, else the mean gate energy ratio clamped to
 /// [0.8, 2.0]. Updates processor history/cycles like the source.
-pub fn calculate_quantum_multiplier(processor: &mut QuantumETDProcessor, level: ConsciousnessLevel, base_etd: f64) -> f64 {
-    let resonance = processor.consciousness_resonators.get(level.name()).copied().unwrap_or(1.0);
-    let operator = processor.primary_field.consciousness_operators.get(level.name()).cloned().unwrap_or_default();
-    let field_enhancement = calculate_field_enhancement(&operator, &processor.primary_field.field_matrix, processor.coherence);
+pub fn calculate_quantum_multiplier(
+    processor: &mut QuantumETDProcessor,
+    level: ConsciousnessLevel,
+    base_etd: f64,
+) -> f64 {
+    let resonance = processor
+        .consciousness_resonators
+        .get(level.name())
+        .copied()
+        .unwrap_or(1.0);
+    let operator = processor
+        .primary_field
+        .consciousness_operators
+        .get(level.name())
+        .cloned()
+        .unwrap_or_default();
+    let field_enhancement = calculate_field_enhancement(
+        &operator,
+        &processor.primary_field.field_matrix,
+        processor.coherence,
+    );
     let superposition_enhancement = 1.0 + (resonance - 1.0) * 0.1;
     let interference = calculate_interference_multiplier(processor, level);
-    let gate_enhancement = if processor.quantum_gates.is_empty() { 1.0 } else {
-        let ratios: Vec<f64> = processor.quantum_gates.values().map(|g| energy(g)).collect();
+    let gate_enhancement = if processor.quantum_gates.is_empty() {
+        1.0
+    } else {
+        let ratios: Vec<f64> = processor.quantum_gates.values().map(energy).collect();
         (ratios.iter().sum::<f64>() / ratios.len() as f64).clamp(0.8, 2.0)
     };
-    let temporal = calculate_temporal_effects(&processor.primary_field.clone(), processor.optimization_cycles);
-    let mut total = resonance * field_enhancement * superposition_enhancement * interference * gate_enhancement * temporal;
-    if processor.cuda_enabled && processor.gpu_field_present { total *= gpu_quantum_acceleration(processor); }
+    let temporal = calculate_temporal_effects(
+        &processor.primary_field.clone(),
+        processor.optimization_cycles,
+    );
+    let mut total = resonance
+        * field_enhancement
+        * superposition_enhancement
+        * interference
+        * gate_enhancement
+        * temporal;
+    if processor.cuda_enabled && processor.gpu_field_present {
+        total *= gpu_quantum_acceleration(processor);
+    }
     processor.optimization_cycles += 1;
     processor.total_etd_enhanced += base_etd * total;
     let mut rec = std::collections::BTreeMap::new();
@@ -208,14 +325,18 @@ pub fn boost_quantum_power(processor: &mut QuantumETDProcessor, boost_factor: f6
 /// it to the threshold (the source's stronger intervention).
 pub fn maintain_quantum_coherence(processor: &mut QuantumETDProcessor) {
     let t = processor.primary_field.coherence_threshold;
-    if processor.coherence < t { processor.coherence = (processor.coherence + 0.05).min(t); }
+    if processor.coherence < t {
+        processor.coherence = (processor.coherence + 0.05).min(t);
+    }
 }
 pub fn restore_quantum_coherence(processor: &mut QuantumETDProcessor) {
     processor.coherence = processor.primary_field.coherence_threshold.max(0.9);
 }
 
 /// Julia `normalize_quantum_power!`: efficiency back to 1.0.
-pub fn normalize_quantum_power(processor: &mut QuantumETDProcessor) { processor.quantum_efficiency = 1.0; }
+pub fn normalize_quantum_power(processor: &mut QuantumETDProcessor) {
+    processor.quantum_efficiency = 1.0;
+}
 
 /// Entanglement entropy, documented simplification: for the source's
 /// reduced-density construction the eigenvalues reduce to the normalised
@@ -227,7 +348,9 @@ pub fn calculate_entanglement_entropy(state1: &[Cplx], state2: &[Cplx]) -> f64 {
     let mut entropy = 0.0;
     for c in state1 {
         let lambda = (c.0 * c.0 + c.1 * c.1) * weight;
-        if lambda > 1e-12 { entropy -= lambda * lambda.ln(); }
+        if lambda > 1e-12 {
+            entropy -= lambda * lambda.ln();
+        }
     }
     entropy
 }
@@ -284,6 +407,9 @@ mod tests {
 
     #[test]
     fn entropy_of_certain_state_is_zero() {
-        assert_eq!(calculate_entanglement_entropy(&[(1.0, 0.0)], &[(1.0, 0.0)]), 0.0);
+        assert_eq!(
+            calculate_entanglement_entropy(&[(1.0, 0.0)], &[(1.0, 0.0)]),
+            0.0
+        );
     }
 }

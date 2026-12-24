@@ -14,7 +14,7 @@
 use serde::Serialize;
 use serde_json::{json, Map, Value};
 
-use crate::gateway::{explorer_url, now_epoch_secs, ChainGateway, DefiError};
+use crate::gateway::{explorer_url, now_epoch_secs, ChainGateway, ContractCall, DefiError};
 
 /// Julia `NFTMetadata`. Attributes are raw JSON objects (Julia:
 /// `Vector{Dict{String,Any}}`).
@@ -48,11 +48,7 @@ impl NftMetadata {
         let attributes = v
             .get("attributes")
             .and_then(|a| a.as_array())
-            .map(|arr| {
-                arr.iter()
-                    .filter_map(|a| a.as_object().cloned())
-                    .collect()
-            })
+            .map(|arr| arr.iter().filter_map(|a| a.as_object().cloned()).collect())
             .unwrap_or_default();
         NftMetadata {
             name: get_str("name").unwrap_or_default(),
@@ -328,11 +324,13 @@ pub fn batch_mint_nft(
     let gas_limit = (base_gas as f64 * 1.5) as u64;
     let receipt = gateway.send_contract_call_with_gas(
         &collection.network,
-        minter,
-        &collection.contract_address,
-        0,
-        "batchMint",
-        params,
+        ContractCall {
+            from: minter,
+            to: &collection.contract_address,
+            value: 0,
+            method: "batchMint",
+            params,
+        },
         Some(gas_limit),
     )?;
     // Gas savings vs individual mints, per the source's estimate of
@@ -374,7 +372,11 @@ pub fn list_nft_for_sale(
     duration: i64,
     seller: &str,
 ) -> Result<Value, DefiError> {
-    if !marketplace.supported_currencies.iter().any(|c| c == currency) {
+    if !marketplace
+        .supported_currencies
+        .iter()
+        .any(|c| c == currency)
+    {
         return Err(DefiError::Rejected(format!(
             "Currency {currency} not supported by {}",
             marketplace.name
@@ -476,7 +478,10 @@ pub fn buy_nft(
 
 /// Julia `upload_to_ipfs` — serialise the metadata and upload it,
 /// returning the URI.
-pub fn upload_to_ipfs(uploader: &dyn IpfsUploader, metadata: &NftMetadata) -> Result<String, DefiError> {
+pub fn upload_to_ipfs(
+    uploader: &dyn IpfsUploader,
+    metadata: &NftMetadata,
+) -> Result<String, DefiError> {
     uploader.upload_json(&metadata.to_json())
 }
 
@@ -489,7 +494,12 @@ pub fn get_nft_metadata(
     token_id: u64,
     network: &str,
 ) -> Result<NftMetadata, DefiError> {
-    let uri_value = gateway.call_contract(network, collection_address, "tokenURI", vec![json!(token_id)])?;
+    let uri_value = gateway.call_contract(
+        network,
+        collection_address,
+        "tokenURI",
+        vec![json!(token_id)],
+    )?;
     let uri = uri_value.as_str().unwrap_or_default().to_string();
     let metadata_json = fetcher.fetch_metadata(&uri)?;
     Ok(NftMetadata::from_json(&metadata_json))
@@ -521,7 +531,11 @@ pub fn get_collection_stats(_collection_address: &str, _network: &str) -> Value 
 
 /// Julia `calculate_trait_rarity` — the source's mock returns 100.0
 /// for every trait; ported as defined.
-pub fn calculate_trait_rarity(_trait_type: &str, _trait_value: &str, _collection_stats: &Value) -> f64 {
+pub fn calculate_trait_rarity(
+    _trait_type: &str,
+    _trait_value: &str,
+    _collection_stats: &Value,
+) -> f64 {
     100.0
 }
 
@@ -533,7 +547,10 @@ pub fn calculate_rarity_score(metadata: &NftMetadata, collection_stats: &Value) 
     }
     let mut total = 0.0;
     for attribute in &metadata.attributes {
-        let trait_type = attribute.get("trait_type").and_then(|v| v.as_str()).unwrap_or("");
+        let trait_type = attribute
+            .get("trait_type")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
         let trait_value = match attribute.get("value") {
             Some(Value::String(s)) => s.clone(),
             Some(other) => other.to_string(),
@@ -575,7 +592,7 @@ pub fn get_currency_address(symbol: &str, network: &str) -> Result<String, DefiE
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::gateway::{AccountData, GatewayReceipt};
+    use crate::gateway::{AccountData, AmmSwap, GatewayReceipt, UniswapV3Swap};
 
     fn sample_metadata() -> NftMetadata {
         let mut attr = Map::new();
@@ -634,7 +651,10 @@ mod tests {
         assert_eq!(stats["price_change_24h"], -5.2);
         // Source mock trait rarity is 100.0 → mean is 100.0.
         assert_eq!(calculate_rarity_score(&md, &stats), 100.0);
-        let empty = NftMetadata { attributes: vec![], ..sample_metadata() };
+        let empty = NftMetadata {
+            attributes: vec![],
+            ..sample_metadata()
+        };
         assert_eq!(calculate_rarity_score(&empty, &stats), 0.0);
     }
 
@@ -656,42 +676,111 @@ mod tests {
     }
 
     impl ChainGateway for NftGateway {
-        fn swap_amm(&self, _n: &str, _r: &str, _p: &[String], _a: u128, _m: u128, _rc: &str, _d: i64) -> Result<GatewayReceipt, DefiError> {
+        fn swap_amm(
+            &self,
+            _n: &str,
+            _r: &str,
+            _swap: AmmSwap<'_>,
+        ) -> Result<GatewayReceipt, DefiError> {
             Err(DefiError::Unavailable("swap".into()))
         }
-        fn swap_uniswap_v3(&self, _n: &str, _r: &str, _f: &str, _t: &str, _a: u128, _m: u128, _rc: &str, _fee: u32) -> Result<GatewayReceipt, DefiError> {
+        fn swap_uniswap_v3(
+            &self,
+            _n: &str,
+            _r: &str,
+            _swap: UniswapV3Swap<'_>,
+        ) -> Result<GatewayReceipt, DefiError> {
             Err(DefiError::Unavailable("swap".into()))
         }
-        fn send_contract_call(&self, n: &str, f: &str, t: &str, v: u128, m: &str, p: Vec<Value>) -> Result<GatewayReceipt, DefiError> {
-            self.send_contract_call_with_gas(n, f, t, v, m, p, None)
+        fn send_contract_call(
+            &self,
+            n: &str,
+            f: &str,
+            t: &str,
+            v: u128,
+            m: &str,
+            p: Vec<Value>,
+        ) -> Result<GatewayReceipt, DefiError> {
+            let call = ContractCall {
+                from: f,
+                to: t,
+                value: v,
+                method: m,
+                params: p,
+            };
+            self.send_contract_call_with_gas(n, call, None)
         }
-        fn send_contract_call_with_gas(&self, _n: &str, _f: &str, _t: &str, _v: u128, _m: &str, _p: Vec<Value>, _g: Option<u64>) -> Result<GatewayReceipt, DefiError> {
-            Ok(GatewayReceipt { transaction_hash: "0xnft".into(), gas_used: self.gas_used, contract_address: None })
+        fn send_contract_call_with_gas(
+            &self,
+            _n: &str,
+            _call: ContractCall<'_>,
+            _g: Option<u64>,
+        ) -> Result<GatewayReceipt, DefiError> {
+            Ok(GatewayReceipt {
+                transaction_hash: "0xnft".into(),
+                gas_used: self.gas_used,
+                contract_address: None,
+            })
         }
-        fn call_contract(&self, _n: &str, _t: &str, _m: &str, _p: Vec<Value>) -> Result<Value, DefiError> {
+        fn call_contract(
+            &self,
+            _n: &str,
+            _t: &str,
+            _m: &str,
+            _p: Vec<Value>,
+        ) -> Result<Value, DefiError> {
             Ok(json!("ipfs://token-uri"))
         }
-        fn deploy_contract(&self, _n: &str, _b: &str, _p: Vec<Value>, _s: &str) -> Result<GatewayReceipt, DefiError> {
+        fn deploy_contract(
+            &self,
+            _n: &str,
+            _b: &str,
+            _p: Vec<Value>,
+            _s: &str,
+        ) -> Result<GatewayReceipt, DefiError> {
             Ok(GatewayReceipt {
                 transaction_hash: "0xdeploy".into(),
                 gas_used: 900_000,
                 contract_address: Some("0xcollection".into()),
             })
         }
-        fn pool_reserves(&self, _n: &str, _r: &str, _a: &str, _b: &str) -> Result<(u128, u128), DefiError> {
+        fn pool_reserves(
+            &self,
+            _n: &str,
+            _r: &str,
+            _a: &str,
+            _b: &str,
+        ) -> Result<(u128, u128), DefiError> {
             Err(DefiError::Unavailable("reserves".into()))
         }
-        fn estimate_gas(&self, _n: &str, _f: &str, _t: &str, _m: &str, _p: Vec<Value>) -> Result<u64, DefiError> {
+        fn estimate_gas(
+            &self,
+            _n: &str,
+            _f: &str,
+            _t: &str,
+            _m: &str,
+            _p: Vec<Value>,
+        ) -> Result<u64, DefiError> {
             Ok(80_000)
         }
         fn account_data(&self, _n: &str, _c: &str, _u: &str) -> Result<AccountData, DefiError> {
             Err(DefiError::Unavailable("account".into()))
         }
-        fn supply_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> { Err(DefiError::Unavailable("apy".into())) }
-        fn borrow_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> { Err(DefiError::Unavailable("apy".into())) }
-        fn health_factor(&self, _p: &str, _u: &str) -> Result<f64, DefiError> { Err(DefiError::Unavailable("hf".into())) }
-        fn farm_base_apy(&self, _p: &str) -> Result<f64, DefiError> { Err(DefiError::Unavailable("apy".into())) }
-        fn pending_rewards(&self, _f: &str, _s: &str) -> Result<u128, DefiError> { Err(DefiError::Unavailable("pending".into())) }
+        fn supply_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> {
+            Err(DefiError::Unavailable("apy".into()))
+        }
+        fn borrow_apy(&self, _p: &str, _a: &str) -> Result<f64, DefiError> {
+            Err(DefiError::Unavailable("apy".into()))
+        }
+        fn health_factor(&self, _p: &str, _u: &str) -> Result<f64, DefiError> {
+            Err(DefiError::Unavailable("hf".into()))
+        }
+        fn farm_base_apy(&self, _p: &str) -> Result<f64, DefiError> {
+            Err(DefiError::Unavailable("apy".into()))
+        }
+        fn pending_rewards(&self, _f: &str, _s: &str) -> Result<u128, DefiError> {
+            Err(DefiError::Unavailable("pending".into()))
+        }
     }
 
     fn collection() -> NftCollection {
@@ -713,7 +802,16 @@ mod tests {
     #[test]
     fn create_collection_and_mint() {
         let g = NftGateway { gas_used: 50_000 };
-        let r = create_collection(&g, "polygon", "Cool", "COOL", 100, "ipfs://base/", "0xowner").unwrap();
+        let r = create_collection(
+            &g,
+            "polygon",
+            "Cool",
+            "COOL",
+            100,
+            "ipfs://base/",
+            "0xowner",
+        )
+        .unwrap();
         assert_eq!(r["contract_address"], "0xcollection");
         assert_eq!(r["deployment_cost"], 900_000);
         assert_eq!(
@@ -728,7 +826,15 @@ mod tests {
     #[test]
     fn batch_mint_validates_lengths_and_reports_savings() {
         let g = NftGateway { gas_used: 150_000 };
-        let err = batch_mint_nft(&g, &collection(), &["a".into()], &[1, 2], &["u".into()], "0xm").unwrap_err();
+        let err = batch_mint_nft(
+            &g,
+            &collection(),
+            &["a".into()],
+            &[1, 2],
+            &["u".into()],
+            "0xm",
+        )
+        .unwrap_err();
         assert!(matches!(err, DefiError::Rejected(_)));
         let r = batch_mint_nft(
             &g,

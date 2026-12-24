@@ -26,9 +26,9 @@ pub mod terminal_mesh;
 pub mod warp_speed_terminal;
 
 pub use dual_terminal_identity::{
-    calculate_combined_etd, create_collaboration_session, create_user_profile, get_user_defaults,
-    get_optimal_terminal_routing, initialize_dual_terminals, track_dual_performance,
-    CollaborationSession, DualTerminalManager, UserProfile,
+    calculate_combined_etd, create_collaboration_session, create_user_profile,
+    get_optimal_terminal_routing, get_user_defaults, initialize_dual_terminals,
+    track_dual_performance, CollaborationSession, DualTerminalManager, UserProfile,
 };
 pub use pareto_lang_parser::{
     parse_natural_to_pareto, parse_pareto_command, translate_to_json, validate_pareto_syntax,
@@ -46,7 +46,9 @@ pub use warp_speed_terminal::{
 /// Bridge to `qr-protocol`: parse a universal-syntax command string with
 /// the protocol crate's parser, so terminal callers can hand protocol
 /// commands and Pareto commands through one entry point.
-pub fn parse_protocol_command(input: &str) -> Result<qr_protocol::ParsedCommand, qr_protocol::ProtocolError> {
+pub fn parse_protocol_command(
+    input: &str,
+) -> Result<qr_protocol::ParsedCommand, qr_protocol::ProtocolError> {
     qr_protocol::command_interface::parse_universal_syntax(input)
 }
 

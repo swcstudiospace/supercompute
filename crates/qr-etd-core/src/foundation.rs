@@ -327,10 +327,7 @@ pub fn generate_blockchain_proof_with_rng(
     let block_hash = sha256_hex(&format!("block_{now}_{tx_id}"));
     let block_height = rng.next_range_i64(1_000_000, 2_000_000);
     let gas_used = final_hours * 0.1;
-    let audit_hash = sha256_hex(&format!(
-        "audit_{}_{now}",
-        etd_calc.blockchain_proof_id
-    ));
+    let audit_hash = sha256_hex(&format!("audit_{}_{now}", etd_calc.blockchain_proof_id));
 
     BlockchainProof {
         proof_id: etd_calc.blockchain_proof_id.clone(),
@@ -369,10 +366,7 @@ pub fn create_expchain_transaction_with_rng(
     let final_hours = get_final_etd_hours(etd_calc);
     let now = now_epoch_secs();
 
-    let etd_encrypted = sha256_hex(&format!(
-        "encrypted_{final_hours}_{}",
-        rng.rand_string(16)
-    ));
+    let etd_encrypted = sha256_hex(&format!("encrypted_{final_hours}_{}", rng.rand_string(16)));
     let category = if etd_calc.base_human_hours > 100.0 {
         "large_system"
     } else if etd_calc.base_human_hours > 50.0 {
@@ -426,7 +420,7 @@ pub fn create_expchain_transaction_with_rng(
         regulatory_hash,
         national_infrastructure_tag: national_tag.to_string(),
         broadcast_time: now,
-        confirmation_time: now + 120,  // Julia: now() + Minute(2)
+        confirmation_time: now + 120,   // Julia: now() + Minute(2)
         finality_time: Some(now + 600), // Julia: now() + Minute(10)
     }
 }
@@ -462,7 +456,9 @@ pub fn create_quantum_etd_state_with_rng(
     let mut total_prob = 0.0;
     for state in &superposition_states {
         let prob = (-((state - base_hours).powi(2)) / (2.0 * variance * variance)).exp();
-        *measurement_probability.entry(format!("{state}")).or_insert(0.0) += prob;
+        *measurement_probability
+            .entry(format!("{state}"))
+            .or_insert(0.0) += prob;
         total_prob += prob;
     }
     if total_prob > 0.0 {
@@ -667,8 +663,9 @@ pub fn generate_etd_hours_report(calculations: &[EtdHourCalculation]) -> Option<
     );
     let mut scope_breakdown: HashMap<String, f64> = HashMap::new();
     for calc in calculations {
-        *scope_breakdown.entry(calc.problem_scope.clone()).or_insert(0.0) +=
-            get_final_etd_hours(calc);
+        *scope_breakdown
+            .entry(calc.problem_scope.clone())
+            .or_insert(0.0) += get_final_etd_hours(calc);
     }
     let national: Vec<&EtdHourCalculation> = calculations
         .iter()

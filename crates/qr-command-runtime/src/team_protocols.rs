@@ -409,9 +409,27 @@ pub fn schedule_review(
 ) -> ReviewProcess {
     let review_id = rand_id("review_", 8);
     let criteria_list: &[&str] = match review_type {
-        "code_review" => &["Code quality", "Test coverage", "Security", "Performance", "Documentation"],
-        "design_review" => &["Architecture", "Scalability", "Security", "User experience", "Technical feasibility"],
-        "security_review" => &["Vulnerability assessment", "Access control", "Data protection", "Compliance", "Threat modeling"],
+        "code_review" => &[
+            "Code quality",
+            "Test coverage",
+            "Security",
+            "Performance",
+            "Documentation",
+        ],
+        "design_review" => &[
+            "Architecture",
+            "Scalability",
+            "Security",
+            "User experience",
+            "Technical feasibility",
+        ],
+        "security_review" => &[
+            "Vulnerability assessment",
+            "Access control",
+            "Data protection",
+            "Compliance",
+            "Threat modeling",
+        ],
         _ => &["Quality", "Completeness", "Compliance"],
     };
     let criteria: Vec<String> = criteria_list.iter().map(|s| s.to_string()).collect();
@@ -598,12 +616,10 @@ pub fn generate_team_recommendations(team: &Team) -> Vec<String> {
         *role_counts.entry(member.role).or_insert(0) += 1;
     }
     if !role_counts.contains_key(&TeamRole::ScrumMaster) {
-        recommendations
-            .push("Assign a Scrum Master to improve team process facilitation".into());
+        recommendations.push("Assign a Scrum Master to improve team process facilitation".into());
     }
     if !role_counts.contains_key(&TeamRole::ProductOwner) {
-        recommendations
-            .push("Assign a Product Owner to improve requirements clarity".into());
+        recommendations.push("Assign a Product Owner to improve requirements clarity".into());
     }
     let total_workload: f64 = team.members.iter().map(|m| m.current_workload).sum();
     if team.capacity > 0.0 {
@@ -730,7 +746,10 @@ mod tests {
         assert_eq!(instance.current_step.as_deref(), Some("s1"));
         assert_eq!(instance.status, "running");
         // Estimated completion = start + ceil(5h).
-        assert_eq!(instance.estimated_completion - instance.started_at, 5 * 3600);
+        assert_eq!(
+            instance.estimated_completion - instance.started_at,
+            5 * 3600
+        );
     }
 
     #[test]

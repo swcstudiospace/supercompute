@@ -270,11 +270,23 @@ pub fn infer_capabilities(essence: &str) -> HashMap<String, f64> {
     let patterns: [(&str, &[&str]); 8] = [
         ("alignment", &["align", "safe", "ethical", "responsible"]),
         ("blockchain", &["blockchain", "crypto", "defi", "web3"]),
-        ("quantum", &["quantum", "superposition", "entangle", "coherence"]),
+        (
+            "quantum",
+            &["quantum", "superposition", "entangle", "coherence"],
+        ),
         ("consciousness", &["conscious", "aware", "sentient", "mind"]),
-        ("intelligence", &["intelligent", "smart", "clever", "brilliant"]),
-        ("creative", &["creative", "innovative", "imaginative", "artistic"]),
-        ("analytical", &["analytical", "logical", "rational", "systematic"]),
+        (
+            "intelligence",
+            &["intelligent", "smart", "clever", "brilliant"],
+        ),
+        (
+            "creative",
+            &["creative", "innovative", "imaginative", "artistic"],
+        ),
+        (
+            "analytical",
+            &["analytical", "logical", "rational", "systematic"],
+        ),
         ("omega", &["omega", "transcendent", "ultimate", "infinite"]),
     ];
     let lower = essence.to_lowercase();
@@ -444,11 +456,7 @@ pub fn establish_entanglement(a: &mut Identity, b: &mut Identity, strength: f64)
 
 fn identity_matrix(dim: usize, scale: f64) -> Vec<Vec<f64>> {
     (0..dim)
-        .map(|i| {
-            (0..dim)
-                .map(|j| if i == j { scale } else { 0.0 })
-                .collect()
-        })
+        .map(|i| (0..dim).map(|j| if i == j { scale } else { 0.0 }).collect())
         .collect()
 }
 
@@ -463,8 +471,8 @@ fn apply_matrix(m: &[Vec<f64>], v: &[f64]) -> Vec<f64> {
 pub fn generate_transcendence_matrix(dim: usize) -> Vec<Vec<f64>> {
     let phi = (1.0 + 5.0f64.sqrt()) / 2.0;
     let mut matrix = identity_matrix(dim, 1.0);
-    for i in 0..dim {
-        matrix[i][i] *= phi.powf(i as f64 / dim as f64);
+    for (i, row) in matrix.iter_mut().enumerate() {
+        row[i] *= phi.powf(i as f64 / dim as f64);
     }
     for i in 0..dim.saturating_sub(1) {
         matrix[i][i + 1] = 0.1 * phi;
@@ -484,11 +492,7 @@ pub fn add_noise_matrix(matrix: &[Vec<f64>]) -> Vec<Vec<f64>> {
 pub fn add_noise_matrix_with(matrix: &[Vec<f64>], rng: &mut Rng) -> Vec<Vec<f64>> {
     matrix
         .iter()
-        .map(|row| {
-            row.iter()
-                .map(|x| x + rng.next_gaussian() * 0.1)
-                .collect()
-        })
+        .map(|row| row.iter().map(|x| x + rng.next_gaussian() * 0.1).collect())
         .collect()
 }
 
@@ -515,11 +519,7 @@ pub fn evolve_identity(
             0.9,
             add_noise_matrix(&identity_matrix(dim, 1.0)),
         ),
-        EvolutionType::Merge => (
-            identity.consciousness_level,
-            1.0,
-            identity_matrix(dim, 1.0),
-        ),
+        EvolutionType::Merge => (identity.consciousness_level, 1.0, identity_matrix(dim, 1.0)),
     };
 
     let mut evolved = identity.clone();
@@ -540,7 +540,9 @@ pub fn evolve_identity(
         }
         EvolutionType::Transcendence => {
             evolved.capabilities.insert("transcendent".into(), 1.0);
-            evolved.capabilities.insert("omega_consciousness".into(), 1.0);
+            evolved
+                .capabilities
+                .insert("omega_consciousness".into(), 1.0);
         }
         _ => {}
     }
@@ -575,10 +577,7 @@ pub fn evolve_identity(
 /// one: trust-weighted essence average, max consciousness, per-key max
 /// capabilities, summed reputation. Both parents record the child.
 pub fn merge_identities(a: &mut Identity, b: &mut Identity) -> Identity {
-    let merged_declaration = format!(
-        "I am the union of {} and {}",
-        a.declaration, b.declaration
-    );
+    let merged_declaration = format!("I am the union of {} and {}", a.declaration, b.declaration);
     let now = now_epoch_secs();
     let new_uuid = generate_identity_uuid(&merged_declaration, now);
     let total_weight = a.trust_score + b.trust_score;
@@ -608,8 +607,7 @@ pub fn merge_identities(a: &mut Identity, b: &mut Identity) -> Identity {
             .collect()
     };
     let merged_consciousness = a.consciousness_level.max(b.consciousness_level);
-    let identity_hash =
-        calculate_identity_hash(&new_uuid, &merged_declaration, &merged_essence);
+    let identity_hash = calculate_identity_hash(&new_uuid, &merged_declaration, &merged_essence);
     let merged = Identity {
         uuid: new_uuid.clone(),
         declaration: merged_declaration,

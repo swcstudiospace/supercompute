@@ -184,8 +184,16 @@ fn consciousness_relevance_ordering() {
         "/quantum/test",
         "quantum consciousness field theory omega transcendent",
     );
-    let omega = calculate_consciousness_relevance(&d, ConsciousnessLevel::Omega, "quantum consciousness test");
-    let alpha = calculate_consciousness_relevance(&d, ConsciousnessLevel::Alpha, "quantum consciousness test");
+    let omega = calculate_consciousness_relevance(
+        &d,
+        ConsciousnessLevel::Omega,
+        "quantum consciousness test",
+    );
+    let alpha = calculate_consciousness_relevance(
+        &d,
+        ConsciousnessLevel::Alpha,
+        "quantum consciousness test",
+    );
     assert!(omega >= alpha);
     assert!(omega <= 1.0);
     assert!(alpha >= 0.0);
@@ -268,7 +276,10 @@ fn performance_ten_searches_fast() {
             0.1,
         );
     }
-    assert!(start.elapsed().as_secs() < 30, "Julia bound: 10 searches < 30s");
+    assert!(
+        start.elapsed().as_secs() < 30,
+        "Julia bound: 10 searches < 30s"
+    );
 }
 
 #[test]

@@ -23,8 +23,9 @@ jobs:
     name: Analyze & Decompose Issue
     runs-on: ubuntu-latest
     if: |
-      github.event_name == 'issues' && 
-      (github.event.action == 'opened' || 
+      github.event_name == 'issues' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association) &&
+      (github.event.action == 'opened' ||
        (github.event.action == 'labeled' && contains(github.event.label.name, 'ai-task')))
     steps:
       - uses: actions/checkout@v4
@@ -89,11 +90,17 @@ jobs:
       - name: Create subtask issues
         if: steps.analyze.outputs.complexity > 5
         uses: actions/github-script@v7
+        env:
+          SUBTASKS: ${{ steps.analyze.outputs.subtasks }}
+          DEPENDENCIES: ${{ steps.analyze.outputs.dependencies }}
+          DOMAINS: ${{ steps.analyze.outputs.domains }}
+          COMPLEXITY: ${{ steps.analyze.outputs.complexity }}
+          STORY_POINTS: ${{ steps.analyze.outputs.story_points }}
         with:
           script: |
             const parentIssue = context.payload.issue;
-            const subtasks = JSON.parse('${{ steps.analyze.outputs.subtasks }}');
-            const dependencies = JSON.parse('${{ steps.analyze.outputs.dependencies }}');
+            const subtasks = JSON.parse(process.env.SUBTASKS);
+            const dependencies = JSON.parse(process.env.DEPENDENCIES);
             
             // Create project board for complex issues
             const { data: project } = await github.rest.projects.createForRepo({
@@ -172,7 +179,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: parentIssue.number,
-              body: `${parentIssue.body}\n\n## Subtasks\n${subtaskList}\n\n## Task Decomposition\n- Complexity: ${{ steps.analyze.outputs.complexity }}/10\n- Total Story Points: ${{ steps.analyze.outputs.story_points }}\n- Domains: ${JSON.parse('${{ steps.analyze.outputs.domains }}').join(', ')}`
+              body: `${parentIssue.body}\n\n## Subtasks\n${subtaskList}\n\n## Task Decomposition\n- Complexity: ${process.env.COMPLEXITY}/10\n- Total Story Points: ${process.env.STORY_POINTS}\n- Domains: ${JSON.parse(process.env.DOMAINS).join(', ')}`
             });
 
   smart-assignment:
@@ -288,7 +295,8 @@ jobs:
     name: AI Task Orchestration
     runs-on: ubuntu-latest
     if: |
-      github.event_name == 'issue_comment' && 
+      github.event_name == 'issue_comment' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
       contains(github.event.comment.body, '/ai-execute')
     steps:
       - uses: actions/checkout@v4
@@ -311,32 +319,18 @@ jobs:
             const [, action, params] = commandMatch;
             core.setOutput('action', action);
             core.setOutput('params', params || '');
-            
-            // Validate user permissions
-            const { data: member } = await github.rest.orgs.checkMembershipForUser({
-              org: context.repo.owner,
-              username: context.payload.comment.user.login
-            }).catch(() => ({ data: null }));
-            
-            if (!member) {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issue.number,
-                body: '❌ You must be a member of the organization to execute AI tasks.'
-              });
-              core.setFailed('Unauthorized user');
-            }
 
       - name: Execute AI task
         if: success()
         uses: actions/github-script@v7
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ACTION: ${{ steps.parse.outputs.action }}
+          PARAMS: ${{ steps.parse.outputs.params }}
         with:
           script: |
-            const action = '${{ steps.parse.outputs.action }}';
-            const params = '${{ steps.parse.outputs.params }}';
+            const action = process.env.ACTION;
+            const params = process.env.PARAMS;
             const issue = context.payload.issue;
             
             switch (action) {

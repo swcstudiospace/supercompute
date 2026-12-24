@@ -46,7 +46,9 @@ pub const VERBOSE_ENV: &str = "WARP_VECTOR_VERBOSE";
 pub const VALID_STORE_TYPES: [&str; 3] = ["templates", "foundations", "both"];
 
 fn verbose_logging() -> bool {
-    std::env::var(VERBOSE_ENV).map(|v| v == "true").unwrap_or(false)
+    std::env::var(VERBOSE_ENV)
+        .map(|v| v == "true")
+        .unwrap_or(false)
 }
 
 fn now_epoch_secs() -> i64 {
@@ -142,7 +144,10 @@ impl fmt::Display for StoreError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             StoreError::InvalidStoreType(s) => {
-                write!(f, "BoundsError: store type {s:?} not in {VALID_STORE_TYPES:?}")
+                write!(
+                    f,
+                    "BoundsError: store type {s:?} not in {VALID_STORE_TYPES:?}"
+                )
             }
             StoreError::UnknownStore(s) => write!(f, "KeyError: {s}"),
             StoreError::NotInitialized(s) => write!(f, "store not initialized: {s}"),
@@ -450,7 +455,11 @@ impl VectorStoreManager {
     ) -> Result<VectorStore, StoreError> {
         let data_path = resolve_vector_store_path(data_env, &self.default_data_root, data_parts);
         let index_path = resolve_vector_store_path(index_env, &self.default_data_root, index_parts);
-        let data_label = if name == "templates" { "Template" } else { "Foundations" };
+        let data_label = if name == "templates" {
+            "Template"
+        } else {
+            "Foundations"
+        };
         let index_label = data_label;
         if !data_path.is_file() {
             return Err(StoreError::Initialization(format!(
@@ -478,8 +487,8 @@ impl VectorStoreManager {
         }
         let text = std::fs::read_to_string(&data_path)
             .map_err(|e| StoreError::Initialization(e.to_string()))?;
-        let raw: Vec<RawDocument> = serde_json::from_str(&text)
-            .map_err(|e| StoreError::Initialization(e.to_string()))?;
+        let raw: Vec<RawDocument> =
+            serde_json::from_str(&text).map_err(|e| StoreError::Initialization(e.to_string()))?;
         let documents: Vec<Document> = raw
             .iter()
             .map(|d| {
@@ -619,8 +628,10 @@ impl VectorStoreManager {
         let query_embedding = generate_query_embedding(query);
         let mut results: Vec<SearchResult> = Vec::new();
 
-        if (store_type == "templates" || store_type == "both") && self.template_store.is_some() {
-            let store = self.template_store.as_ref().unwrap();
+        if let (true, Some(store)) = (
+            store_type == "templates" || store_type == "both",
+            &self.template_store,
+        ) {
             results.extend(search_store(
                 store,
                 query,
@@ -630,10 +641,10 @@ impl VectorStoreManager {
                 min_score,
             ));
         }
-        if (store_type == "foundations" || store_type == "both")
-            && self.foundations_store.is_some()
-        {
-            let store = self.foundations_store.as_ref().unwrap();
+        if let (true, Some(store)) = (
+            store_type == "foundations" || store_type == "both",
+            &self.foundations_store,
+        ) {
             results.extend(search_store(
                 store,
                 query,

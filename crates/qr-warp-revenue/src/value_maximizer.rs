@@ -51,7 +51,16 @@ pub fn create_base_symbolic_patterns() -> BTreeMap<String, SymbolicValue> {
         ("optimize", 12.0, 1.1, 1.1),
         ("basic", 1.0, 1.0, 1.0),
     ] {
-        m.insert(symbol.into(), SymbolicValue { symbol: symbol.into(), base_value: base, quantum_weight: weight, consciousness_factor: 1.0, temporal_coefficient: temporal });
+        m.insert(
+            symbol.into(),
+            SymbolicValue {
+                symbol: symbol.into(),
+                base_value: base,
+                quantum_weight: weight,
+                consciousness_factor: 1.0,
+                temporal_coefficient: temporal,
+            },
+        );
     }
     m
 }
@@ -59,9 +68,27 @@ pub fn create_base_symbolic_patterns() -> BTreeMap<String, SymbolicValue> {
 /// Julia `create_value_transformations`.
 pub fn create_value_transformations() -> Vec<ValueTransformation> {
     vec![
-        ValueTransformation { name: "amplify".into(), input_symbol: "basic".into(), output_symbol: "create".into(), multiplier: 2.0, applications: 0 },
-        ValueTransformation { name: "quantize".into(), input_symbol: "create".into(), output_symbol: "quantum".into(), multiplier: 2.5, applications: 0 },
-        ValueTransformation { name: "transcend".into(), input_symbol: "quantum".into(), output_symbol: "omega".into(), multiplier: 4.0, applications: 0 },
+        ValueTransformation {
+            name: "amplify".into(),
+            input_symbol: "basic".into(),
+            output_symbol: "create".into(),
+            multiplier: 2.0,
+            applications: 0,
+        },
+        ValueTransformation {
+            name: "quantize".into(),
+            input_symbol: "create".into(),
+            output_symbol: "quantum".into(),
+            multiplier: 2.5,
+            applications: 0,
+        },
+        ValueTransformation {
+            name: "transcend".into(),
+            input_symbol: "quantum".into(),
+            output_symbol: "omega".into(),
+            multiplier: 4.0,
+            applications: 0,
+        },
     ]
 }
 
@@ -86,11 +113,16 @@ pub fn initialize_value_symbolizer() -> ValueSymbolizer {
 
 /// Julia `find_best_pattern_match`: longest pattern symbol contained in
 /// the command (case-insensitive), falling back to "basic".
-pub fn find_best_pattern_match<'a>(symbolizer: &'a ValueSymbolizer, command: &str) -> &'a SymbolicValue {
+pub fn find_best_pattern_match<'a>(
+    symbolizer: &'a ValueSymbolizer,
+    command: &str,
+) -> &'a SymbolicValue {
     let lower = command.to_lowercase();
     let mut best: Option<&SymbolicValue> = None;
     for (name, value) in &symbolizer.patterns {
-        if lower.contains(name.as_str()) && best.map(|b| name.len() > b.symbol.len()).unwrap_or(true) {
+        if lower.contains(name.as_str())
+            && best.map(|b| name.len() > b.symbol.len()).unwrap_or(true)
+        {
             best = Some(value);
         }
     }
@@ -108,21 +140,38 @@ pub fn calculate_temporal_multiplier(temporal_coefficient: f64) -> f64 {
 /// × adaptive strength, normalised so a basic ALPHA command is ~1.0.
 /// (The source combined the same four factors; the normalisation constant
 /// is this port's documented calibration to the source's output range.)
-pub fn calculate_symbolic_value_multiplier(symbolizer: &ValueSymbolizer, command: &str, level: ConsciousnessLevel) -> f64 {
+pub fn calculate_symbolic_value_multiplier(
+    symbolizer: &ValueSymbolizer,
+    command: &str,
+    level: ConsciousnessLevel,
+) -> f64 {
     let pattern = find_best_pattern_match(symbolizer, command);
-    let adaptive = symbolizer.adaptive_parameters.get("adaptation_strength").copied().unwrap_or(1.0);
-    let raw = pattern.quantum_weight * (0.5 + get_consciousness_factor(level) * 0.1) * calculate_temporal_multiplier(pattern.temporal_coefficient) * adaptive;
+    let adaptive = symbolizer
+        .adaptive_parameters
+        .get("adaptation_strength")
+        .copied()
+        .unwrap_or(1.0);
+    let raw = pattern.quantum_weight
+        * (0.5 + get_consciousness_factor(level) * 0.1)
+        * calculate_temporal_multiplier(pattern.temporal_coefficient)
+        * adaptive;
     // Basic pattern at ALPHA: 1.0 * (0.5+0.02) * 1.0 = 0.52 → scale to ~1.
     raw / 0.52
 }
 
 /// Julia `activate_symbolic_processing!`.
-pub fn activate_symbolic_processing(symbolizer: &mut ValueSymbolizer) { symbolizer.symbolic_processing_active = true; }
+pub fn activate_symbolic_processing(symbolizer: &mut ValueSymbolizer) {
+    symbolizer.symbolic_processing_active = true;
+}
 
 /// Julia `transform_value_representation`: apply the named transformation
 /// chain once — find a transformation whose input matches the command's
 /// best pattern and multiply by its multiplier, counting the application.
-pub fn transform_value_representation(symbolizer: &mut ValueSymbolizer, command: &str, base_value: f64) -> f64 {
+pub fn transform_value_representation(
+    symbolizer: &mut ValueSymbolizer,
+    command: &str,
+    base_value: f64,
+) -> f64 {
     let pattern_symbol = find_best_pattern_match(symbolizer, command).symbol.clone();
     for t in symbolizer.transformations.iter_mut() {
         if t.input_symbol == pattern_symbol {
@@ -138,7 +187,9 @@ pub fn transform_value_representation(symbolizer: &mut ValueSymbolizer, command:
 /// [`update_learning_history`]) exceeds 0.5 — here: indices into history.
 fn pattern_hash(symbol: &str) -> u64 {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-    for b in symbol.bytes() { h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3); }
+    for b in symbol.bytes() {
+        h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3);
+    }
     h
 }
 
@@ -151,10 +202,20 @@ fn pattern_hash_parts(symbol: &str) -> (f64, f64) {
 pub fn find_similar_commands(symbolizer: &ValueSymbolizer, command: &str) -> Vec<usize> {
     let target = find_best_pattern_match(symbolizer, command).symbol.clone();
     let (target_lo, target_hi) = pattern_hash_parts(&target);
-    symbolizer.learning_history.iter().enumerate()
-        .filter(|(_, h)| h.get("pattern_hash_lo").map(|v| *v == target_lo).unwrap_or(false)
-            && h.get("pattern_hash_hi").map(|v| *v == target_hi).unwrap_or(false))
-        .map(|(i, _)| i).collect()
+    symbolizer
+        .learning_history
+        .iter()
+        .enumerate()
+        .filter(|(_, h)| {
+            h.get("pattern_hash_lo")
+                .map(|v| *v == target_lo)
+                .unwrap_or(false)
+                && h.get("pattern_hash_hi")
+                    .map(|v| *v == target_hi)
+                    .unwrap_or(false)
+        })
+        .map(|(i, _)| i)
+        .collect()
 }
 
 /// Julia `update_learning_history!`: records the command's pattern and
@@ -172,7 +233,11 @@ pub fn update_learning_history(symbolizer: &mut ValueSymbolizer, command: &str, 
 
 /// Julia `calculate_extraction_efficiency`: mean of extraction results.
 pub fn calculate_extraction_efficiency(results: &BTreeMap<String, f64>) -> f64 {
-    if results.is_empty() { 0.0 } else { results.values().sum::<f64>() / results.len() as f64 }
+    if results.is_empty() {
+        0.0
+    } else {
+        results.values().sum::<f64>() / results.len() as f64
+    }
 }
 
 /// Julia `find_common_patterns(commands)`: whitespace tokens appearing in
@@ -182,23 +247,47 @@ pub fn find_common_patterns(commands: &[String]) -> Vec<String> {
     for cmd in commands {
         let lowered = cmd.to_lowercase();
         let unique: std::collections::BTreeSet<&str> = lowered.split_whitespace().collect();
-        for token in unique { *counts.entry(token.to_string()).or_insert(0) += 1; }
+        for token in unique {
+            *counts.entry(token.to_string()).or_insert(0) += 1;
+        }
     }
     let threshold = commands.len() / 2;
-    counts.into_iter().filter(|(_, c)| *c > threshold).map(|(t, _)| t).collect()
+    counts
+        .into_iter()
+        .filter(|(_, c)| *c > threshold)
+        .map(|(t, _)| t)
+        .collect()
 }
 
 /// Julia `optimize_value_patterns`: reports pattern count, mean temporal
 /// coefficient and the common-pattern scan over history-free commands —
 /// the source's optimisation summary shape.
-pub fn optimize_value_patterns(symbolizer: &ValueSymbolizer) -> BTreeMap<String, serde_json::Value> {
-    let mean_temporal = if symbolizer.patterns.is_empty() { 0.0 } else {
-        symbolizer.patterns.values().map(|p| p.temporal_coefficient).sum::<f64>() / symbolizer.patterns.len() as f64
+pub fn optimize_value_patterns(
+    symbolizer: &ValueSymbolizer,
+) -> BTreeMap<String, serde_json::Value> {
+    let mean_temporal = if symbolizer.patterns.is_empty() {
+        0.0
+    } else {
+        symbolizer
+            .patterns
+            .values()
+            .map(|p| p.temporal_coefficient)
+            .sum::<f64>()
+            / symbolizer.patterns.len() as f64
     };
     let mut out = BTreeMap::new();
-    out.insert("pattern_count".into(), serde_json::json!(symbolizer.patterns.len()));
-    out.insert("mean_temporal_coefficient".into(), serde_json::json!(mean_temporal));
-    out.insert("history_entries".into(), serde_json::json!(symbolizer.learning_history.len()));
+    out.insert(
+        "pattern_count".into(),
+        serde_json::json!(symbolizer.patterns.len()),
+    );
+    out.insert(
+        "mean_temporal_coefficient".into(),
+        serde_json::json!(mean_temporal),
+    );
+    out.insert(
+        "history_entries".into(),
+        serde_json::json!(symbolizer.learning_history.len()),
+    );
     out
 }
 
@@ -217,9 +306,15 @@ mod tests {
     #[test]
     fn best_match_prefers_longest_symbol() {
         let s = initialize_value_symbolizer();
-        assert_eq!(find_best_pattern_match(&s, "quantum leap now").symbol, "quantum");
+        assert_eq!(
+            find_best_pattern_match(&s, "quantum leap now").symbol,
+            "quantum"
+        );
         // Longest symbol wins when several match: "optimize" (8) beats "quantum" (7).
-        assert_eq!(find_best_pattern_match(&s, "quantum optimize this").symbol, "optimize");
+        assert_eq!(
+            find_best_pattern_match(&s, "quantum optimize this").symbol,
+            "optimize"
+        );
         assert_eq!(find_best_pattern_match(&s, "hello there").symbol, "basic");
     }
 
@@ -228,7 +323,8 @@ mod tests {
         let s = initialize_value_symbolizer();
         let m = calculate_symbolic_value_multiplier(&s, "hello", ConsciousnessLevel::Alpha);
         assert!((m - 1.0).abs() < 1e-9);
-        let omega = calculate_symbolic_value_multiplier(&s, "omega command", ConsciousnessLevel::Omega);
+        let omega =
+            calculate_symbolic_value_multiplier(&s, "omega command", ConsciousnessLevel::Omega);
         assert!(omega > m);
     }
 
@@ -244,9 +340,18 @@ mod tests {
 
     #[test]
     fn common_patterns_and_efficiency() {
-        let cmds = vec!["run fast now".to_string(), "run slow now".to_string(), "run now".to_string()];
-        assert_eq!(find_common_patterns(&cmds), vec!["now".to_string(), "run".to_string()]);
-        let mut r = BTreeMap::new(); r.insert("a".into(), 0.5); r.insert("b".into(), 1.0);
+        let cmds = vec![
+            "run fast now".to_string(),
+            "run slow now".to_string(),
+            "run now".to_string(),
+        ];
+        assert_eq!(
+            find_common_patterns(&cmds),
+            vec!["now".to_string(), "run".to_string()]
+        );
+        let mut r = BTreeMap::new();
+        r.insert("a".into(), 0.5);
+        r.insert("b".into(), 1.0);
         assert_eq!(calculate_extraction_efficiency(&r), 0.75);
     }
 }

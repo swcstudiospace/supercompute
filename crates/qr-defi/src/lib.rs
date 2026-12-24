@@ -42,7 +42,10 @@ pub use defi_protocols::{
     sushiswap_ethereum, sushiswap_polygon, uniswap_v3, Dex, LendingPosition, LendingProtocol,
     LiquidityPool, ProtocolConfig, YieldFarm, YieldFarmPosition,
 };
-pub use gateway::{ChainGateway, DefiError, GatewayReceipt, StubGateway, UnavailableGateway};
+pub use gateway::{
+    AmmSwap, ChainGateway, ContractCall, DefiError, GatewayReceipt, StubGateway,
+    UnavailableGateway, UniswapV3Swap,
+};
 pub use nft_manager::{
     looksrare_ethereum, magic_eden_polygon, opensea_ethereum, opensea_polygon, NftCollection,
     NftMarketplace, NftMetadata, NftPosition,

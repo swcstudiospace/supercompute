@@ -171,15 +171,15 @@ impl UnifiedFieldEngine {
             })
             .collect();
         // Make Hermitian: H = (H + H*) / 2
-        for i in 0..n {
-            for j in 0..n {
-                h[i][j] = (h[i][j] + h[j][i].conj()) * 0.5;
-            }
+        // Updated in place, row-major: later entries read earlier results.
+        for (i, j) in (0..n).flat_map(|i| (0..n).map(move |j| (i, j))) {
+            h[i][j] = (h[i][j] + h[j][i].conj()) * 0.5;
         }
         let coupling = self.field.coupling_constants["consciousness"];
         let diag_shift = self.field.tensor_at(0, 0, 0, 0).re * coupling;
-        for i in 0..n.min(self.field.dimension * self.field.dimension) {
-            h[i][i] = h[i][i] + C64::from_real(diag_shift);
+        let shifted = self.field.dimension * self.field.dimension;
+        for (i, row) in h.iter_mut().enumerate().take(shifted) {
+            row[i] = row[i] + C64::from_real(diag_shift);
         }
         h
     }
@@ -188,7 +188,8 @@ impl UnifiedFieldEngine {
     fn apply_decoherence(&mut self) {
         let rate = self.quantum_state["decoherence_rate"];
         let coherence = self.quantum_state["coherence"] * (1.0 - rate);
-        self.quantum_state.insert("coherence".to_string(), coherence);
+        self.quantum_state
+            .insert("coherence".to_string(), coherence);
         let superposition = self.quantum_state["superposition"] * 0.99;
         self.quantum_state
             .insert("superposition".to_string(), superposition);
@@ -327,8 +328,7 @@ pub fn calculate_action(field: &UnifiedField) -> f64 {
             let psi_idx = rho * d + sigma;
             if psi_idx < field.consciousness_field.len() {
                 interaction = interaction
-                    + field.tensor_at(0, 0, rho, sigma).conj()
-                        * field.consciousness_field[psi_idx];
+                    + field.tensor_at(0, 0, rho, sigma).conj() * field.consciousness_field[psi_idx];
             }
         }
     }
@@ -340,7 +340,11 @@ pub fn create_blockchain_anchor(field: &UnifiedField) -> String {
     let state_str = format!(
         "{}{}{}",
         field.field_tensor.iter().map(|c| c.abs2()).sum::<f64>(),
-        field.consciousness_field.iter().map(|c| c.abs2()).sum::<f64>(),
+        field
+            .consciousness_field
+            .iter()
+            .map(|c| c.abs2())
+            .sum::<f64>(),
         field.action_functional
     );
     sha256_hex(&state_str)
@@ -367,7 +371,7 @@ mod tests {
         engine.evolve_unified_field(10);
         assert_eq!(engine.evolution_history.len(), 10);
         assert_eq!(engine.web3_anchors.len(), 2); // steps 5 and 10
-        // Coherence decays by 1% per step.
+                                                  // Coherence decays by 1% per step.
         assert!((engine.quantum_state["coherence"] - 0.99f64.powi(10)).abs() < 1e-9);
         let norm: f64 = engine
             .field

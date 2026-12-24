@@ -59,10 +59,8 @@ impl EmergenceAnalyzer {
             "lempel_ziv".to_string(),
             lempel_ziv_complexity(system_state),
         );
-        self.complexity_measures.insert(
-            "mutual_info".to_string(),
-            mutual_information(system_state),
-        );
+        self.complexity_measures
+            .insert("mutual_info".to_string(), mutual_information(system_state));
 
         if self.detect_phase_transition() {
             self.phase_transitions.push(self.order_parameters.len());
@@ -94,8 +92,8 @@ impl EmergenceAnalyzer {
         for complexity in self.complexity_measures.values() {
             scores.push(*complexity);
         }
-        let transition_score = self.phase_transitions.len() as f64
-            / (self.order_parameters.len()).max(1) as f64;
+        let transition_score =
+            self.phase_transitions.len() as f64 / (self.order_parameters.len()).max(1) as f64;
         scores.push(transition_score);
         if scores.is_empty() {
             0.0
@@ -149,8 +147,8 @@ pub fn lempel_ziv_complexity(state: &[Vec<f64>]) -> f64 {
     let cols = state[0].len();
     let mut sequence: Vec<bool> = Vec::with_capacity(rows * cols);
     for c in 0..cols {
-        for r in 0..rows {
-            sequence.push(state[r][c] > threshold);
+        for row in state {
+            sequence.push(row[c] > threshold);
         }
     }
     let mut complexity = 1.0;

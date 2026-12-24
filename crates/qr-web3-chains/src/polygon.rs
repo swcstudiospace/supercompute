@@ -146,10 +146,17 @@ impl<T: RpcTransport> PolygonClient<T> {
     pub fn estimate_gas(&self, tx: &PolygonTransaction) -> Result<u64, RpcError> {
         let mut obj = Map::new();
         obj.insert("from".into(), Value::String(tx.from.clone()));
-        obj.insert("to".into(), tx.to.clone().map(Value::String).unwrap_or(Value::Null));
+        obj.insert(
+            "to".into(),
+            tx.to.clone().map(Value::String).unwrap_or(Value::Null),
+        );
         obj.insert(
             "value".into(),
-            Value::String(if tx.value.0 > 0 { tx.value.to_hex() } else { "0x0".into() }),
+            Value::String(if tx.value.0 > 0 {
+                tx.value.to_hex()
+            } else {
+                "0x0".into()
+            }),
         );
         obj.insert("data".into(), Value::String(tx.data.clone()));
         let response = self.call("eth_estimateGas", Value::Array(vec![Value::Object(obj)]))?;
@@ -180,7 +187,10 @@ impl<T: RpcTransport> PolygonClient<T> {
     ) -> Result<PolygonTransactionReceipt, RpcError> {
         let mut obj = Map::new();
         obj.insert("from".into(), Value::String(tx.from.clone()));
-        obj.insert("to".into(), tx.to.clone().map(Value::String).unwrap_or(Value::Null));
+        obj.insert(
+            "to".into(),
+            tx.to.clone().map(Value::String).unwrap_or(Value::Null),
+        );
         obj.insert("value".into(), Value::String(tx.value.to_hex()));
         obj.insert("data".into(), Value::String(tx.data.clone()));
         if let Some(gas) = tx.gas {
@@ -192,7 +202,10 @@ impl<T: RpcTransport> PolygonClient<T> {
         if let Some(nonce) = tx.nonce {
             obj.insert("nonce".into(), Value::String(format!("0x{nonce:x}")));
         }
-        obj.insert("chainId".into(), Value::String(format!("0x{:x}", tx.chain_id)));
+        obj.insert(
+            "chainId".into(),
+            Value::String(format!("0x{:x}", tx.chain_id)),
+        );
         let response = self.call(
             "eth_sendTransaction",
             Value::Array(vec![Value::Object(obj)]),
@@ -205,15 +218,9 @@ impl<T: RpcTransport> PolygonClient<T> {
     }
 
     /// Julia `wait_for_receipt` — 60 attempts, 1 second apart.
-    pub fn wait_for_receipt(
-        &self,
-        tx_hash: &str,
-    ) -> Result<PolygonTransactionReceipt, RpcError> {
+    pub fn wait_for_receipt(&self, tx_hash: &str) -> Result<PolygonTransactionReceipt, RpcError> {
         for _ in 1..=60 {
-            let response = self.call(
-                "eth_getTransactionReceipt",
-                serde_json::json!([tx_hash]),
-            )?;
+            let response = self.call("eth_getTransactionReceipt", serde_json::json!([tx_hash]))?;
             if let Some(receipt) = response.get("result").filter(|r| !r.is_null()) {
                 return parse_receipt(tx_hash, receipt);
             }
@@ -367,10 +374,7 @@ impl<T: RpcTransport> PolygonClient<T> {
 }
 
 /// Parse a receipt JSON object (Julia `wait_for_receipt`'s construction).
-pub fn parse_receipt(
-    tx_hash: &str,
-    data: &Value,
-) -> Result<PolygonTransactionReceipt, RpcError> {
+pub fn parse_receipt(tx_hash: &str, data: &Value) -> Result<PolygonTransactionReceipt, RpcError> {
     let get_str = |key: &str| -> Result<&str, RpcError> {
         data.get(key)
             .and_then(|v| v.as_str())

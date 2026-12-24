@@ -21,7 +21,12 @@ pub struct Route {
 }
 
 fn route(method: &str, path: &str, handler: &str, description: &str) -> Route {
-    Route { method: method.into(), path: path.into(), handler: handler.into(), description: description.into() }
+    Route {
+        method: method.into(),
+        path: path.into(),
+        handler: handler.into(),
+        description: description.into(),
+    }
 }
 
 /// Julia `WebInterfaceApp`: configuration the source's app carried.
@@ -33,7 +38,9 @@ pub struct WebInterfaceApp {
     pub server_running: bool,
 }
 impl Default for WebInterfaceApp {
-    fn default() -> Self { initialize_web_interface() }
+    fn default() -> Self {
+        initialize_web_interface()
+    }
 }
 
 /// Julia `initialize_web_interface` + all `setup_*_routes`: the complete
@@ -41,46 +48,132 @@ impl Default for WebInterfaceApp {
 /// validation, XML transformation, dimensional monitoring, R integration,
 /// documentation, websocket-style streaming endpoints).
 pub fn initialize_web_interface() -> WebInterfaceApp {
-    let mut routes = Vec::new();
-    // Core API routes (setup_core_api_routes).
-    routes.push(route("GET", "/", "home", "Demo dashboard"));
-    routes.push(route("GET", "/api/health", "health_check", "Service health"));
-    routes.push(route("GET", "/api/capabilities", "capabilities", "SupercomputeR capabilities"));
-    // ETD validation routes (setup_etd_validation_routes).
-    routes.push(route("POST", "/api/etd/validate", "handle_etd_validation_request", "Validate an ETD claim"));
-    routes.push(route("GET", "/api/etd/statistics", "etd_statistics", "Validation statistics"));
-    routes.push(route("GET", "/api/etd/report/:claim_id", "etd_report", "Validation report for a claim"));
-    // XML transformation routes (setup_xml_transformation_routes).
-    routes.push(route("POST", "/api/xml/transform", "handle_xml_transform_request", "Transform XML to data-science format"));
-    routes.push(route("POST", "/api/xml/validate", "handle_xml_validate_request", "Validate XML input"));
-    routes.push(route("GET", "/api/xml/statistics", "xml_statistics", "Transformation statistics"));
-    // Dimensional monitoring routes (setup_dimensional_monitoring_routes).
-    routes.push(route("GET", "/api/dimensions/snapshot", "dimensional_snapshot", "Current dimensional snapshot"));
-    routes.push(route("GET", "/api/dimensions/health", "dimensional_health", "Dimensional health metrics"));
-    routes.push(route("GET", "/api/dimensions/stream", "stream_dimensional_metrics", "Streaming dimensional metrics (websocket in the source)"));
-    // R integration routes (setup_r_integration_routes).
-    routes.push(route("GET", "/api/r/capabilities", "showcase_r_capabilities_endpoint", "R integration capabilities"));
-    routes.push(route("POST", "/api/r/analyze", "handle_r_analysis_request", "Run an R analysis (FFI boundary)"));
-    routes.push(route("GET", "/r-demo", "r_integration_demo", "R integration demo page"));
-    // Documentation routes (setup_documentation_routes).
-    routes.push(route("GET", "/api/docs", "create_api_documentation", "API documentation"));
-    WebInterfaceApp { port: 8080, host: "0.0.0.0".into(), routes, server_running: false }
+    let routes = vec![
+        // Core API routes (setup_core_api_routes).
+        route("GET", "/", "home", "Demo dashboard"),
+        route("GET", "/api/health", "health_check", "Service health"),
+        route(
+            "GET",
+            "/api/capabilities",
+            "capabilities",
+            "SupercomputeR capabilities",
+        ),
+        // ETD validation routes (setup_etd_validation_routes).
+        route(
+            "POST",
+            "/api/etd/validate",
+            "handle_etd_validation_request",
+            "Validate an ETD claim",
+        ),
+        route(
+            "GET",
+            "/api/etd/statistics",
+            "etd_statistics",
+            "Validation statistics",
+        ),
+        route(
+            "GET",
+            "/api/etd/report/:claim_id",
+            "etd_report",
+            "Validation report for a claim",
+        ),
+        // XML transformation routes (setup_xml_transformation_routes).
+        route(
+            "POST",
+            "/api/xml/transform",
+            "handle_xml_transform_request",
+            "Transform XML to data-science format",
+        ),
+        route(
+            "POST",
+            "/api/xml/validate",
+            "handle_xml_validate_request",
+            "Validate XML input",
+        ),
+        route(
+            "GET",
+            "/api/xml/statistics",
+            "xml_statistics",
+            "Transformation statistics",
+        ),
+        // Dimensional monitoring routes (setup_dimensional_monitoring_routes).
+        route(
+            "GET",
+            "/api/dimensions/snapshot",
+            "dimensional_snapshot",
+            "Current dimensional snapshot",
+        ),
+        route(
+            "GET",
+            "/api/dimensions/health",
+            "dimensional_health",
+            "Dimensional health metrics",
+        ),
+        route(
+            "GET",
+            "/api/dimensions/stream",
+            "stream_dimensional_metrics",
+            "Streaming dimensional metrics (websocket in the source)",
+        ),
+        // R integration routes (setup_r_integration_routes).
+        route(
+            "GET",
+            "/api/r/capabilities",
+            "showcase_r_capabilities_endpoint",
+            "R integration capabilities",
+        ),
+        route(
+            "POST",
+            "/api/r/analyze",
+            "handle_r_analysis_request",
+            "Run an R analysis (FFI boundary)",
+        ),
+        route(
+            "GET",
+            "/r-demo",
+            "r_integration_demo",
+            "R integration demo page",
+        ),
+        // Documentation routes (setup_documentation_routes).
+        route(
+            "GET",
+            "/api/docs",
+            "create_api_documentation",
+            "API documentation",
+        ),
+    ];
+    WebInterfaceApp {
+        port: 8080,
+        host: "0.0.0.0".into(),
+        routes,
+        server_running: false,
+    }
 }
 
 /// Find a route by method + path (exact match; `:param` segments match
 /// any single segment).
 pub fn match_route<'a>(app: &'a WebInterfaceApp, method: &str, path: &str) -> Option<&'a Route> {
     app.routes.iter().find(|r| {
-        if r.method != method { return false; }
+        if r.method != method {
+            return false;
+        }
         let route_parts: Vec<&str> = r.path.split('/').collect();
         let path_parts: Vec<&str> = path.split('/').collect();
-        route_parts.len() == path_parts.len() && route_parts.iter().zip(path_parts.iter()).all(|(rp, pp)| rp.starts_with(':') || rp == pp)
+        route_parts.len() == path_parts.len()
+            && route_parts
+                .iter()
+                .zip(path_parts.iter())
+                .all(|(rp, pp)| rp.starts_with(':') || rp == pp)
     })
 }
 
 /// Pure dispatch over the table: matched routes report that no server is
 /// running (the honest state); unmatched paths are a 404 record.
-pub fn dispatch(app: &WebInterfaceApp, method: &str, path: &str) -> BTreeMap<String, serde_json::Value> {
+pub fn dispatch(
+    app: &WebInterfaceApp,
+    method: &str,
+    path: &str,
+) -> BTreeMap<String, serde_json::Value> {
     let mut out = BTreeMap::new();
     match match_route(app, method, path) {
         Some(r) => {
@@ -129,7 +222,10 @@ pub fn describe_server_start(app: &WebInterfaceApp) -> BTreeMap<String, serde_js
     out.insert("host".into(), serde_json::json!(app.host));
     out.insert("port".into(), serde_json::json!(app.port));
     out.insert("server_running".into(), serde_json::json!(false));
-    out.insert("detail".into(), serde_json::json!("Genie.jl equivalent is not linked; route table only"));
+    out.insert(
+        "detail".into(),
+        serde_json::json!("Genie.jl equivalent is not linked; route table only"),
+    );
     out
 }
 

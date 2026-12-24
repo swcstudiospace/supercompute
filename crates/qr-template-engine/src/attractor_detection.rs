@@ -74,11 +74,11 @@ impl AttractorDetector {
         let mut basins: Vec<Vec<f64>> = (0..n)
             .map(|_| (0..n).map(|_| self.rng.next_gaussian()).collect())
             .collect();
-        for i in 0..n {
-            for j in 0..n {
+        for (i, row) in basins.iter_mut().enumerate() {
+            for (j, basin) in row.iter_mut().enumerate() {
                 if i < n_clusters && j < n_clusters {
                     let count = labels.iter().filter(|&&l| l == i).count();
-                    basins[i][j] = count as f64 / trajectories.len().max(1) as f64;
+                    *basin = count as f64 / trajectories.len().max(1) as f64;
                 }
             }
         }
@@ -134,7 +134,7 @@ fn kmeans(data: &[Vec<f64>], k: usize) -> (Vec<Vec<f64>>, Vec<usize>) {
                 changed = true;
             }
         }
-        for c in 0..k {
+        for (c, center) in centers.iter_mut().enumerate().take(k) {
             let members: Vec<&Vec<f64>> = data
                 .iter()
                 .zip(&labels)
@@ -142,7 +142,7 @@ fn kmeans(data: &[Vec<f64>], k: usize) -> (Vec<Vec<f64>>, Vec<usize>) {
                 .map(|(p, _)| p)
                 .collect();
             if !members.is_empty() {
-                centers[c] = (0..centers[c].len())
+                *center = (0..center.len())
                     .map(|d| mean(&members.iter().map(|m| m[d]).collect::<Vec<_>>()))
                     .collect();
             }

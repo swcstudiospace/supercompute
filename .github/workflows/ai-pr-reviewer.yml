@@ -170,7 +170,7 @@ jobs:
         run: |
           cat > post-review.js << 'EOF'
           const fs = require('fs');
-          const { execSync } = require('child_process');
+          const { execFileSync } = require('child_process');
           
           const reviewData = JSON.parse(fs.readFileSync('ai-review.json', 'utf8'));
           const review = reviewData.review;
@@ -214,13 +214,13 @@ jobs:
           const prNumber = process.env.PR_NUMBER;
           
           // Post general review comment
-          execSync(`gh pr review ${prNumber} --body-file review-payload.json --event ${reviewEvent}`);
+          execFileSync('gh', ['pr', 'review', prNumber, '--body-file', 'review-payload.json', '--event', reviewEvent]);
           
           // Post inline comments if any
           if (inlineComments.length > 0) {
             inlineComments.forEach(comment => {
               try {
-                execSync(`gh pr comment ${prNumber} --body "${comment.body}"`);
+                execFileSync('gh', ['pr', 'comment', prNumber, '--body', comment.body]);
               } catch (e) {
                 console.error(`Failed to post inline comment: ${e.message}`);
               }
@@ -278,29 +278,3 @@ jobs:
               description: 'AI review requested changes',
               context: 'ai-review/claude'
             })
-            
-  ai-follow-up:
-    needs: ai-review
-    if: |
-      github.event_name == 'pull_request' && 
-      github.event.action == 'synchronize'
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Check Previous Reviews
-        run: |
-          # Check if previous AI reviews were addressed
-          PR_NUMBER=${{ github.event.pull_request.number }}
-          
-          # Get previous AI comments
-          gh pr view $PR_NUMBER --comments | grep "Claude Code Review" || echo "No previous AI reviews"
-          
-      - name: Post Follow-up
-        run: |
-          gh pr comment ${{ github.event.pull_request.number }} \
-            --body "🤖 I've noticed new changes. Re-running AI review..."
-            
-          # Trigger new review
-          gh workflow run ai-pr-reviewer.yml \
-            -f pr_number=${{ github.event.pull_request.number }} \
-            -f review_type=comprehensive
