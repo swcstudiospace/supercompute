@@ -23,7 +23,6 @@ WORKFLOWS=(
     "ai-pr-reviewer.yml"
     "ai-sequential-tasks.yml"
     "ai-issue-decomposer.yml"
-    "ai-test-generator.yml"
 )
 
 BASE_URL="https://raw.githubusercontent.com/yourusername/ai-github-workflows/main/.github/workflows"

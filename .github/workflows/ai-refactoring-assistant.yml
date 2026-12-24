@@ -33,48 +33,85 @@ on:
   issue_comment:
     types: [created]
 
-env:
-  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+# Least privilege: the default token can only read the repo.
+permissions:
+  contents: read
 
 jobs:
   refactor-code:
+    # Comment commands run only for the repo's owners, members and collaborators.
     if: |
-      github.event_name == 'workflow_dispatch' || 
-      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/refactor'))
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issue_comment' &&
+       startsWith(github.event.comment.body, '/refactor') &&
+       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
-    
+    permissions:
+      contents: write
+      pull-requests: write
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          
+
       - name: Parse Refactor Request
         id: parse
+        # User text arrives through env vars only, never pasted into the
+        # script, so the shell treats it as data and cannot run it.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+          INPUT_TYPE: ${{ github.event.inputs.refactor_type }}
+          INPUT_SCOPE: ${{ github.event.inputs.scope }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
         run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            echo "target=${{ github.event.inputs.target }}" >> $GITHUB_OUTPUT
-            echo "type=${{ github.event.inputs.refactor_type }}" >> $GITHUB_OUTPUT
-            echo "scope=${{ github.event.inputs.scope }}" >> $GITHUB_OUTPUT
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TARGET="$INPUT_TARGET"
+            TYPE="$INPUT_TYPE"
+            SCOPE="$INPUT_SCOPE"
           else
-            # Parse from issue comment
-            COMMENT="${{ github.event.comment.body }}"
-            # Extract target from comment like "/refactor src/components performance"
-            TARGET=$(echo "$COMMENT" | sed -n 's/.*\/refactor \([^ ]*\).*/\1/p')
-            TYPE=$(echo "$COMMENT" | sed -n 's/.*\/refactor [^ ]* \([^ ]*\).*/\1/p')
-            
-            echo "target=${TARGET:-src}" >> $GITHUB_OUTPUT
-            echo "type=${TYPE:-readability}" >> $GITHUB_OUTPUT
-            echo "scope=moderate" >> $GITHUB_OUTPUT
+            # Comment like "/refactor src/components performance"
+            FIRST_LINE=$(printf '%s\n' "$COMMENT_BODY" | head -n 1)
+            TARGET=$(printf '%s\n' "$FIRST_LINE" | awk '{print $2}')
+            TYPE=$(printf '%s\n' "$FIRST_LINE" | awk '{print $3}')
+            SCOPE="moderate"
           fi
-          
+          TARGET="${TARGET:-src}"
+          TYPE="${TYPE:-readability}"
+          SCOPE="${SCOPE:-moderate}"
+
+          # Allow-list every value before any later step uses it.
+          if ! printf '%s' "$TARGET" | grep -Eq '^[A-Za-z0-9_][A-Za-z0-9._/-]*$' || printf '%s' "$TARGET" | grep -q '\.\.'; then
+            echo "::error::Invalid refactor target"
+            exit 1
+          fi
+          case "$TYPE" in
+            performance|readability|modularity|patterns|typescript|react-hooks|async-await|functional) ;;
+            *) echo "::error::Invalid refactor type"; exit 1 ;;
+          esac
+          case "$SCOPE" in
+            conservative|moderate|aggressive) ;;
+            *) echo "::error::Invalid refactor scope"; exit 1 ;;
+          esac
+
+          {
+            echo "target=$TARGET"
+            echo "type=$TYPE"
+            echo "scope=$SCOPE"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Setup AI Environment
         run: |
           npm install -g @anthropic-ai/sdk @typescript-eslint/parser
           npm install --save-dev prettier eslint
           
       - name: Analyze Code Quality
+        env:
+          REFACTOR_TARGET: ${{ steps.parse.outputs.target }}
+          REFACTOR_TYPE: ${{ steps.parse.outputs.type }}
+          REFACTOR_SCOPE: ${{ steps.parse.outputs.scope }}
         run: |
           cat > analyze-code-quality.js << 'EOF'
           const fs = require('fs');
@@ -164,9 +201,14 @@ jobs:
           fs.writeFileSync('code-quality-analysis.json', JSON.stringify(analysis, null, 2));
           EOF
           
-          TARGET_PATH="${{ steps.parse.outputs.target }}" node analyze-code-quality.js
+          TARGET_PATH="$REFACTOR_TARGET" node analyze-code-quality.js
           
       - name: AI Refactoring
+        env:
+          REFACTOR_TARGET: ${{ steps.parse.outputs.target }}
+          REFACTOR_TYPE: ${{ steps.parse.outputs.type }}
+          REFACTOR_SCOPE: ${{ steps.parse.outputs.scope }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           cat > refactor-code.js << 'EOF'
           const { Anthropic } = require('@anthropic-ai/sdk');
@@ -283,7 +325,7 @@ jobs:
               `;
               
               const response = await anthropic.messages.create({
-                model: 'claude-3-opus-20240229',
+                model: 'claude-sonnet-5-5',
                 max_tokens: 8000,
                 messages: [{ role: 'user', content: prompt }],
               });
@@ -325,8 +367,6 @@ jobs:
             .catch(console.error);
           EOF
           
-          REFACTOR_TYPE="${{ steps.parse.outputs.type }}" \
-          REFACTOR_SCOPE="${{ steps.parse.outputs.scope }}" \
           node refactor-code.js
           
       - name: Run Tests
@@ -335,10 +375,18 @@ jobs:
           npm test || echo "Tests need attention after refactoring"
           
       - name: Format Code
+        env:
+          REFACTOR_TARGET: ${{ steps.parse.outputs.target }}
+          REFACTOR_TYPE: ${{ steps.parse.outputs.type }}
+          REFACTOR_SCOPE: ${{ steps.parse.outputs.scope }}
         run: |
-          npx prettier --write "${{ steps.parse.outputs.target }}" || echo "Prettier formatting skipped"
+          npx prettier --write "$REFACTOR_TARGET" || echo "Prettier formatting skipped"
           
       - name: Create Refactoring Report
+        env:
+          REFACTOR_TARGET: ${{ steps.parse.outputs.target }}
+          REFACTOR_TYPE: ${{ steps.parse.outputs.type }}
+          REFACTOR_SCOPE: ${{ steps.parse.outputs.scope }}
         run: |
           cat > create-report.js << 'EOF'
           const fs = require('fs');
@@ -394,35 +442,38 @@ jobs:
           fs.writeFileSync('REFACTORING_REPORT.md', report);
           EOF
           
-          REFACTOR_TYPE="${{ steps.parse.outputs.type }}" \
-          REFACTOR_SCOPE="${{ steps.parse.outputs.scope }}" \
           node create-report.js
           
       - name: Create PR
+        env:
+          REFACTOR_TARGET: ${{ steps.parse.outputs.target }}
+          REFACTOR_TYPE: ${{ steps.parse.outputs.type }}
+          REFACTOR_SCOPE: ${{ steps.parse.outputs.scope }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --global user.name "Claude Code[bot]"
           git config --global user.email "claude-code[bot]@users.noreply.github.com"
           
-          BRANCH="refactor/${{ steps.parse.outputs.type }}-$(date +%s)"
-          git checkout -b $BRANCH
+          BRANCH="refactor/${REFACTOR_TYPE}-$(date +%s)"
+          git checkout -b "$BRANCH"
           
           git add -A
-          git commit -m "refactor: AI-powered ${{ steps.parse.outputs.type }} improvements
+          git commit -m "refactor: AI-powered ${REFACTOR_TYPE} improvements
 
-          Target: ${{ steps.parse.outputs.target }}
-          Type: ${{ steps.parse.outputs.type }}
-          Scope: ${{ steps.parse.outputs.scope }}
+          Target: ${REFACTOR_TARGET}
+          Type: ${REFACTOR_TYPE}
+          Scope: ${REFACTOR_SCOPE}
           
           See REFACTORING_REPORT.md for details
           
           Co-authored-by: Claude <claude-code[bot]@users.noreply.github.com>"
           
-          git push origin $BRANCH
+          git push origin "$BRANCH"
           
           gh pr create \
-            --title "refactor: AI-powered ${{ steps.parse.outputs.type }} improvements" \
+            --title "refactor: AI-powered ${REFACTOR_TYPE} improvements" \
             --body-file REFACTORING_REPORT.md \
             --base main \
-            --head $BRANCH \
+            --head "$BRANCH" \
             --label "refactoring" \
             --label "ai-generated"

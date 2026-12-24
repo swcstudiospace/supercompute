@@ -183,7 +183,7 @@ jobs:
               
               try {
                 const response = await anthropic.messages.create({
-                  model: 'claude-3-opus-20240229',
+                  model: 'claude-sonnet-5-5',
                   max_tokens: 4000,
                   messages: [{ role: 'user', content: prompt }],
                 });

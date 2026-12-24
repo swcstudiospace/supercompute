@@ -161,6 +161,8 @@ jobs:
         uses: actions/github-script@v7
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PLAN: ${{ needs.prepare-implementation.outputs.implementation_plan }}
+          TASK: ${{ matrix.task }}
         with:
           script: |
             const OpenAI = require('openai');
@@ -168,8 +170,8 @@ jobs:
             const path = require('path');
             
             const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-            const plan = JSON.parse('${{ needs.prepare-implementation.outputs.implementation_plan }}');
-            const task = '${{ matrix.task }}';
+            const plan = JSON.parse(process.env.PLAN);
+            const task = process.env.TASK;
             
             // Get task-specific items from plan
             let taskItems = [];
@@ -188,6 +190,12 @@ jobs:
             // Implement each item
             for (const item of taskItems) {
               console.log(`Processing: ${item.file_path}`);
+              
+              // Plan paths are model output: stay inside the checkout.
+              const relative = path.relative(process.cwd(), path.resolve(item.file_path));
+              if (relative.startsWith('..') || /^\.(git|github)(\/|$)/.test(relative)) {
+                throw new Error(`Refusing to write ${item.file_path}`);
+              }
               
               // Read existing file if it exists
               let existingContent = '';
@@ -261,11 +269,14 @@ jobs:
 
       - name: Create PR
         uses: actions/github-script@v7
+        env:
+          BRANCH_NAME: ${{ needs.prepare-implementation.outputs.branch_name }}
+          PLAN: ${{ needs.prepare-implementation.outputs.implementation_plan }}
         with:
           script: |
             const issueNumber = ${{ github.event.inputs.issue_number }};
-            const branchName = '${{ needs.prepare-implementation.outputs.branch_name }}';
-            const plan = JSON.parse('${{ needs.prepare-implementation.outputs.implementation_plan }}');
+            const branchName = process.env.BRANCH_NAME;
+            const plan = JSON.parse(process.env.PLAN);
             
             // Get issue details
             const { data: issue } = await github.rest.issues.get({
@@ -355,3 +366,32 @@ jobs:
                 reviewers: plan.suggested_reviewers
               });
             }
+            
+            // A resumed run that lands a PR releases the held marker.
+            await github.rest.issues.removeLabel({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issueNumber,
+              name: 'ai-task-held'
+            }).catch(e => { if (e.status !== 404) throw e; });
+
+  # Failed or cancelled work is recorded on the issue, never dropped. Dispatch
+  # this workflow again for the same issue to resume it.
+  hold:
+    name: Hold Failed Implementation
+    runs-on: ubuntu-latest
+    needs: [prepare-implementation, implement-changes, create-pull-request]
+    if: always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write
+    steps:
+      - name: Mark the issue as held
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create ai-task-held --force
+          gh issue edit "$ISSUE_NUMBER" --add-label ai-task-held
+          gh issue comment "$ISSUE_NUMBER" --body "AI implementation is held: run $RUN_URL did not produce a pull request. Re-run the AI Implementation workflow to resume."
