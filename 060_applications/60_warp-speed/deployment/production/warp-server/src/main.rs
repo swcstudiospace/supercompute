@@ -452,14 +452,14 @@ fn generate_dashboard_html(terminals: &[Terminal], collaboration_active: bool, a
         <h1>Warp-Speed Omega Dashboard</h1>
         
         <div class="terminals">
-            {terminal_html}
+            {}
         </div>
         
         <div class="collaboration">
             <h3>🤝 Omega Studio Founders Collaboration</h3>
-            <div class="revenue">Daily: ${daily_combined:.0}</div>
+            <div class="revenue">Daily: ${:.0}</div>
             <div class="revenue">Annual: ${:.2}B</div>
-            <div class="bonus-status">Collaboration Bonus: {bonus_text}</div>
+            <div class="bonus-status">Collaboration Bonus: {}</div>
         </div>
         
         <div class="footer">
@@ -472,7 +472,7 @@ fn generate_dashboard_html(terminals: &[Terminal], collaboration_active: bool, a
     </div>
 </body>
 </html>
-    "#, annual_combined / 1_000_000_000.0)
+    "#, terminal_html, daily_combined, annual_combined / 1_000_000_000.0, bonus_text)
 }
 
 // Utility functions
