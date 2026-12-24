@@ -658,14 +658,8 @@ spec:
 
 ---
 # Founder Authentication Secret
-apiVersion: v1
-kind: Secret
-metadata:
-  name: founder-auth
-  namespace: warp-speed-founders
-type: Opaque
-data:
-  auth: Zm91bmRlcnM6JGFwcjEkVVRTZXRCayQvSzROQ1VnYWhxeUlQVEs0R2pFQ3A0MQo=  # founders:founders123
+# The founder-auth Secret is not stored in this file. deploy-founders.sh creates it
+# from FOUNDERS_PASSWORD; create it before applying this manifest by hand.
 
 ---
 # Resource Quotas for Founder Terminals

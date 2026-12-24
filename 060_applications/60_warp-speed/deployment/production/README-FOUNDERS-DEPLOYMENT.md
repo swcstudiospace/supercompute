@@ -22,8 +22,12 @@
 
 ## 🚀 **Quick Deployment**
 
+Every option reads the login password from `FOUNDERS_PASSWORD` and stops if it is unset.
+`build-and-deploy.sh` also needs `WARPSPEED_PASSWORD` for the terminal image user.
+
 ### **Option 1: One-Command Deployment**
 ```bash
+export FOUNDERS_PASSWORD=...   # e.g. openssl rand -hex 24
 cd /home/ubuntu/src/repos/supercompute/60_toolkits/60_warp-speed/deployment/production
 ./deploy-founders.sh
 ```
@@ -99,7 +103,7 @@ After deployment, the script generates HTML email templates:
 
 ### **Authentication:**
 - **Username:** `founders`
-- **Password:** `omega2024`
+- **Password:** `[FOUNDERS_PASSWORD]`
 - **IP Whitelist:** Only founder terminal IPs allowed
 - **SSL/TLS:** Automatic certificate generation
 

@@ -34,7 +34,7 @@ Your production Warp-Speed Omega terminal is ready for deployment. You've been a
 ## 🔐 Authentication
 
 - **Username:** `founders`
-- **Password:** `omega2024`
+- **Password:** `[FOUNDERS_PASSWORD]`
 
 ## 💰 Revenue Targets
 

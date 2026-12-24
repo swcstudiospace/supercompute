@@ -5,9 +5,12 @@
 db = db.getSiblingDB('warpspeed');
 
 // Create user for application
+if (!process.env.WARPSPEED_APP_PASSWORD) {
+  throw new Error('WARPSPEED_APP_PASSWORD must be set');
+}
 db.createUser({
   user: 'warpspeed_app',
-  pwd: 'quantum_app_2025',
+  pwd: process.env.WARPSPEED_APP_PASSWORD,
   roles: [
     { role: 'readWrite', db: 'warpspeed' },
     { role: 'dbAdmin', db: 'warpspeed' }

@@ -225,8 +225,8 @@ prepare_node_labels() {
 create_founder_auth() {
     log "Setting up founder authentication..."
     
-    # Create basic auth for founders (founders:omega2024)
-    htpasswd -c -b /tmp/founder-auth founders omega2024
+    # Create basic auth for founders (user founders)
+    printf '%s' "$FOUNDERS_PASSWORD" | htpasswd -c -i /tmp/founder-auth founders
     kubectl create secret generic founder-auth \
         --from-file=auth=/tmp/founder-auth \
         -n "$NAMESPACE" \
@@ -424,7 +424,7 @@ create_email_templates() {
         <h3>🔐 Authentication:</h3>
         <ul>
             <li><strong>Username:</strong> founders</li>
-            <li><strong>Password:</strong> omega2024</li>
+            <li><strong>Password:</strong> ${FOUNDERS_PASSWORD}</li>
             <li><strong>IP Whitelist:</strong> Your terminal IP is pre-authorized</li>
         </ul>
         
@@ -504,7 +504,7 @@ EOF
         <h3>🔐 Authentication:</h3>
         <ul>
             <li><strong>Username:</strong> founders</li>
-            <li><strong>Password:</strong> omega2024</li>
+            <li><strong>Password:</strong> ${FOUNDERS_PASSWORD}</li>
             <li><strong>IP Whitelist:</strong> Your terminal IP is pre-authorized</li>
         </ul>
         
@@ -556,7 +556,7 @@ display_deployment_summary() {
     
     echo -e "\n${BLUE}🔐 Authentication:${NC}"
     echo -e "   • Username: ${YELLOW}founders${NC}"
-    echo -e "   • Password: ${YELLOW}omega2024${NC}"
+    echo -e "   • Password: ${YELLOW}value of FOUNDERS_PASSWORD${NC}"
     echo -e "   • IP Whitelist: ${CYAN}${OVE_IP}, ${RYAN_IP}${NC}"
     
     echo -e "\n${BLUE}📧 Email Templates:${NC}"
@@ -708,6 +708,8 @@ main() {
         esac
     done
     
+    : "${FOUNDERS_PASSWORD:?set FOUNDERS_PASSWORD}"
+
     # Execute deployment steps
     check_prerequisites
     set_context

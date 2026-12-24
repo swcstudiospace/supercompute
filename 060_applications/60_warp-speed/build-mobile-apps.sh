@@ -164,7 +164,7 @@ cat > deployment/production/DISTRIBUTION.md << 'EOF'
 
 **Credentials**:
 - Username: `founders`
-- Password: `omega2024`
+- Password: `[FOUNDERS_PASSWORD]`
 
 ## Features
 

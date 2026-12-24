@@ -5,6 +5,8 @@
 
 set -e
 
+: "${FOUNDERS_PASSWORD:?set FOUNDERS_PASSWORD}"
+
 # Configuration from deployment
 NAMESPACE="warp-speed-founders"
 DOMAIN="${1:-founders.warp-speed.omega}"
@@ -373,7 +375,7 @@ cat > ove_terminal_access.html << EOF
             <h3>🔐 Authentication Credentials</h3>
             <p style="color: #ddd; margin: 10px 0;">
                 Username: <code>founders</code><br>
-                Password: <code>omega2024</code>
+                Password: <code>${FOUNDERS_PASSWORD}</code>
             </p>
         </div>
 
@@ -754,7 +756,7 @@ cat > ryan_terminal_access.html << EOF
             <h3>🔐 Authentication Credentials</h3>
             <p style="color: #ddd; margin: 10px 0;">
                 Username: <code>founders</code><br>
-                Password: <code>omega2024</code>
+                Password: <code>${FOUNDERS_PASSWORD}</code>
             </p>
         </div>
 

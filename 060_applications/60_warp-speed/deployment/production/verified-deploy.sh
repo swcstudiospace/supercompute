@@ -68,6 +68,8 @@ read -p "Select option (1-5): " OPTION
 
 case $OPTION in
     1)
+        : "${FOUNDERS_PASSWORD:?set FOUNDERS_PASSWORD}"
+        export FOUNDERS_PASSWORD
         print_status "Setting up Python-based deployment..."
         
         # Create proper Python application with authentication
@@ -76,6 +78,7 @@ case $OPTION in
 import http.server
 import socketserver
 import base64
+import os
 import sys
 import json
 from urllib.parse import urlparse, parse_qs
@@ -83,7 +86,7 @@ from urllib.parse import urlparse, parse_qs
 PORT = 8080
 DOMAIN = sys.argv[1] if len(sys.argv) > 1 else "localhost"
 USERNAME = "founders"
-PASSWORD = "omega2024"
+PASSWORD = os.environ["FOUNDERS_PASSWORD"]
 
 class AuthHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
@@ -121,7 +124,7 @@ class AuthHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('WWW-Authenticate', 'Basic realm="Warp-Speed Omega"')
         self.send_header('Content-type', 'text/html')
         self.end_headers()
-        self.wfile.write(b'<h1>Authentication Required</h1><p>Username: founders / Password: omega2024</p>')
+        self.wfile.write(b'<h1>Authentication Required</h1><p>Username: founders</p>')
     
     def serve_dashboard(self, terminal):
         self.send_response(200)
@@ -214,7 +217,7 @@ class AuthHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(json.dumps(data).encode())
 
 print(f"🌌 Starting Warp-Speed Omega Server on port {PORT}")
-print(f"🔐 Authentication: {USERNAME} / {PASSWORD}")
+print(f"🔐 Authentication: user {USERNAME}, password from FOUNDERS_PASSWORD")
 print(f"🌐 Access at: http://localhost:{PORT} or http://{DOMAIN}:{PORT}")
 
 with socketserver.TCPServer(("", PORT), AuthHandler) as httpd:
@@ -234,13 +237,13 @@ PYTHON
         sleep 2
         
         # Test the server
-        if curl -s -u founders:omega2024 http://localhost:8080 > /dev/null; then
+        if curl -s -u "founders:$FOUNDERS_PASSWORD" http://localhost:8080 > /dev/null; then
             print_success "Server running successfully!"
             echo
             echo -e "${GREEN}Access URLs:${NC}"
             echo "  • Local: http://localhost:8080"
             echo "  • External: http://$DOMAIN:8080"
-            echo "  • Credentials: founders / omega2024"
+            echo "  • Credentials: founders (password: value of FOUNDERS_PASSWORD)"
             echo
             echo "Server PID: $SERVER_PID (kill with: kill $SERVER_PID)"
         else
@@ -315,7 +318,7 @@ echo -e "${CYAN}Summary:${NC}"
 echo "  • Container runtime: Podman (Docker symlinked)"
 echo "  • Recommended: Python-based deployment (Option 1)"
 echo "  • Emails: Ready with spectrumweb.co URLs"
-echo "  • Authentication: founders / omega2024"
+echo "  • Authentication: founders (password: value of FOUNDERS_PASSWORD)"
 echo
 echo -e "${YELLOW}Next Steps:${NC}"
 echo "  1. Use Option 1 for local testing"

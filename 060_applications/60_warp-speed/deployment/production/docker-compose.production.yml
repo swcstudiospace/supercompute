@@ -237,6 +237,7 @@ services:
       - POSTGRES_USER=warp
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - TIMESCALEDB_TELEMETRY=off
+      - WARPSPEED_APP_PASSWORD=${WARPSPEED_APP_PASSWORD:?set WARPSPEED_APP_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./init-scripts/pgvector-init.sql:/docker-entrypoint-initdb.d/01-pgvector.sql:ro
@@ -279,6 +280,7 @@ services:
       - MONGO_INITDB_ROOT_USERNAME=admin
       - MONGO_INITDB_ROOT_PASSWORD=${MONGODB_PASSWORD}
       - MONGO_INITDB_DATABASE=warpspeed
+      - WARPSPEED_APP_PASSWORD=${WARPSPEED_APP_PASSWORD:?set WARPSPEED_APP_PASSWORD}
     volumes:
       - mongodb-data:/data/db
       - mongodb-logs:/var/log/mongodb

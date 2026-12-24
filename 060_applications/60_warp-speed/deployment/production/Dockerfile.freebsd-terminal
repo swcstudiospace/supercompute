@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # FreeBSD Terminal Container with Native Optimizations
 # Note: This requires FreeBSD Docker support or bhyve/jail conversion
 
@@ -31,9 +32,12 @@ RUN pkg update && pkg install -y \
     htop \
     nmap
 
-# Create warp-speed user
-RUN pw useradd -n warpspeed -u 1000 -d /home/warpspeed -m -s /bin/sh && \
-    echo 'warpspeed:omega2024' | chpasswd
+# Create warp-speed user. Build with:
+#   docker build --secret id=warpspeed_password,env=WARPSPEED_PASSWORD ...
+RUN --mount=type=secret,id=warpspeed_password,required=true \
+    test -s /run/secrets/warpspeed_password && \
+    pw useradd -n warpspeed -u 1000 -d /home/warpspeed -m -s /bin/sh && \
+    { printf 'warpspeed:'; cat /run/secrets/warpspeed_password; } | chpasswd
 
 # Set kernel parameters for huge pages and network
 RUN sysctl -w vm.pmap.pti=0 && \

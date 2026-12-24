@@ -98,7 +98,7 @@ pandoc founder_email_ryan.md -o founder_email_ryan.html
 - [ ] System deployed successfully
 - [ ] Dashboard accessible at deployment URL
 - [ ] Replaced all `[DEPLOYMENT_URL]` placeholders
-- [ ] Verified authentication works (founders/omega2024)
+- [ ] Verified authentication works (founders/[FOUNDERS_PASSWORD])
 - [ ] Checked both terminal IPs are reachable
 - [ ] GPU service is running
 

@@ -12,8 +12,6 @@ use chrono::Utc;
 use uuid::Uuid;
 
 // Constants
-const USERNAME: &str = "founders";
-const PASSWORD: &str = "omega2024";
 const OMEGA_MULTIPLIER: f64 = 35.0;
 const DAILY_TARGET_PER_TERMINAL: f64 = 20000.0;
 const COLLABORATION_BONUS: f64 = 1.25;
@@ -42,15 +40,36 @@ enum TerminalStatus {
     Syncing,
 }
 
-#[derive(Debug, Clone)]
+struct Credentials {
+    username: String,
+    password: String,
+}
+
+impl Credentials {
+    fn from_env() -> std::io::Result<Self> {
+        let required = |name: &str| {
+            std::env::var(name)
+                .ok()
+                .filter(|value| !value.is_empty())
+                .ok_or_else(|| std::io::Error::other(format!("{name} must be set")))
+        };
+        Ok(Self {
+            username: required("WARP_AUTH_USERNAME")?,
+            password: required("WARP_AUTH_PASSWORD")?,
+        })
+    }
+}
+
+#[derive(Clone)]
 struct AppState {
+    credentials: Arc<Credentials>,
     terminals: Arc<RwLock<Vec<Terminal>>>,
     collaboration_active: Arc<RwLock<bool>>,
     start_time: chrono::DateTime<Utc>,
 }
 
 impl AppState {
-    fn new() -> Self {
+    fn new(credentials: Credentials) -> Self {
         let terminals = vec![
             Terminal {
                 id: "OVE_TERMINAL_1".to_string(),
@@ -83,6 +102,7 @@ impl AppState {
         ];
 
         Self {
+            credentials: Arc::new(credentials),
             terminals: Arc::new(RwLock::new(terminals)),
             collaboration_active: Arc::new(RwLock::new(true)),
             start_time: Utc::now(),
@@ -91,7 +111,7 @@ impl AppState {
 }
 
 // Authentication middleware
-async fn check_auth(req: &HttpRequest) -> Result<bool> {
+async fn check_auth(req: &HttpRequest, expected: &Credentials) -> Result<bool> {
     if let Some(auth_header) = req.headers().get("Authorization") {
         if let Ok(auth_str) = auth_header.to_str() {
             if auth_str.starts_with("Basic ") {
@@ -99,7 +119,7 @@ async fn check_auth(req: &HttpRequest) -> Result<bool> {
                 if let Ok(decoded) = base64::decode(credentials) {
                     if let Ok(creds) = String::from_utf8(decoded) {
                         let parts: Vec<&str> = creds.splitn(2, ':').collect();
-                        if parts.len() == 2 && parts[0] == USERNAME && parts[1] == PASSWORD {
+                        if parts.len() == 2 && parts[0] == expected.username && parts[1] == expected.password {
                             return Ok(true);
                         }
                     }
@@ -143,14 +163,13 @@ async fn dashboard_handler(
     data: web::Data<AppState>,
     query: web::Query<std::collections::HashMap<String, String>>,
 ) -> Result<HttpResponse> {
-    if !check_auth(&req).await? {
+    if !check_auth(&req, &data.credentials).await? {
         return Ok(HttpResponse::Unauthorized()
             .append_header(("WWW-Authenticate", "Basic realm=\"Warp-Speed Omega\""))
             .body(r#"
                 <html>
                 <body style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; font-family: system-ui; padding: 40px;">
                     <h1 style="text-align: center;">🌌 Authentication Required 🌌</h1>
-                    <p style="text-align: center;">Username: founders | Password: omega2024</p>
                 </body>
                 </html>
             "#));
@@ -172,7 +191,7 @@ async fn api_terminal_handler(
     data: web::Data<AppState>,
     path: web::Path<String>,
 ) -> Result<HttpResponse> {
-    if !check_auth(&req).await? {
+    if !check_auth(&req, &data.credentials).await? {
         return Ok(HttpResponse::Unauthorized()
             .json(serde_json::json!({
                 "error": "Authentication required"
@@ -210,7 +229,7 @@ async fn api_status_handler(
     req: HttpRequest,
     data: web::Data<AppState>,
 ) -> Result<HttpResponse> {
-    if !check_auth(&req).await? {
+    if !check_auth(&req, &data.credentials).await? {
         return Ok(HttpResponse::Unauthorized()
             .json(serde_json::json!({
                 "error": "Authentication required"
@@ -453,7 +472,7 @@ fn generate_dashboard_html(terminals: &[Terminal], collaboration_active: bool, a
     </div>
 </body>
 </html>
-    "#, terminal_html, annual_combined / 1_000_000_000.0, bonus_text)
+    "#, annual_combined / 1_000_000_000.0)
 }
 
 // Utility functions
@@ -473,11 +492,11 @@ fn rand() -> f64 {
 async fn main() -> std::io::Result<()> {
     env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
     
-    let state = web::Data::new(AppState::new());
+    let state = web::Data::new(AppState::new(Credentials::from_env()?));
     
     println!("🌌 ∞ Ω ∞ WARP-SPEED OMEGA SERVER ∞ Ω ∞ 🌌");
     println!("⚙️  Powered by Rust - Production Ready");
-    println!("🔐 Authentication: {} / {}", USERNAME, PASSWORD);
+    println!("🔐 Basic authentication enabled");
     println!("🌐 Starting server on http://0.0.0.0:8080");
     println!("📊 Omega Studio Founders Dashboard Active");
     
@@ -499,4 +518,36 @@ async fn main() -> std::io::Result<()> {
     .bind("0.0.0.0:8080")?
     .run()
     .await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use actix_web::{body::to_bytes, http::StatusCode, test};
+
+    #[actix_web::test]
+    async fn only_configured_credentials_are_accepted_and_never_echoed() {
+        let state = web::Data::new(AppState::new(Credentials {
+            username: "user".into(),
+            password: "test-only-value".into(),
+        }));
+        let app = test::init_service(
+            App::new()
+                .app_data(state)
+                .route("/", web::get().to(dashboard_handler)),
+        )
+        .await;
+
+        let denied = test::call_service(&app, test::TestRequest::get().uri("/").to_request()).await;
+        assert_eq!(denied.status(), StatusCode::UNAUTHORIZED);
+        let body = to_bytes(denied.into_body()).await.unwrap();
+        assert!(!String::from_utf8_lossy(&body).contains("test-only-value"));
+
+        let header = format!("Basic {}", base64::encode("user:test-only-value"));
+        let request = test::TestRequest::get()
+            .uri("/")
+            .insert_header(("Authorization", header))
+            .to_request();
+        assert_eq!(test::call_service(&app, request).await.status(), StatusCode::OK);
+    }
 }
