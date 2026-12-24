@@ -1,5 +1,7 @@
 //! Backend selection for REASSEMBLY computations
-//! Task orchestration lives in the `task-scheduler` crate.
+//! The former TaskScheduler/DagScheduler/Task API moved to the
+//! `reassembly-task-scheduler` crate (`task-scheduler/`); only
+//! `AdaptiveScheduler` remains in this module.
 //! Author: Oveshen Govender | SupercomputeR
 
 use anyhow::Result;
