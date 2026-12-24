@@ -3,8 +3,6 @@ name: PR Automation
 on:
   pull_request_target:
     types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft]
-  issue_comment:
-    types: [created]
   pull_request_review:
     types: [submitted]
   workflow_dispatch:
@@ -84,16 +82,9 @@ jobs:
             // Check conventional commit format
             const conventionalCommitRegex = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?: .+/;
             
+            // Fail this check only; a title is no reason to file a blocking review.
             if (!conventionalCommitRegex.test(title)) {
-              await github.rest.pulls.createReview({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: pr.number,
-                body: '⚠️ PR title does not follow conventional commit format!\n\nPlease use: `type(scope): description`\n\nExamples:\n- feat(core): add new component\n- fix(remix): resolve routing issue\n- docs: update README',
-                event: 'REQUEST_CHANGES'
-              });
-              
-              core.setFailed('PR title must follow conventional commit format');
+              core.setFailed('PR title must follow conventional commit format: type(scope): description');
             }
 
       - name: Check PR description
@@ -121,130 +112,6 @@ jobs:
                 repo: context.repo.repo,
                 issue_number: pr.number,
                 body: `⚠️ PR description is missing required sections:\n\n${missingSections.map(s => `- ${s}`).join('\n')}\n\nPlease update your PR description using the template.`
-              });
-            }
-
-  auto-assign:
-    name: Auto Assign
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request_target' && github.event.action == 'opened'
-    steps:
-      - name: Auto assign reviewers
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const pr = context.payload.pull_request;
-            const author = pr.user.login;
-            
-            // Get CODEOWNERS or team members
-            const codeowners = ['reviewer1', 'reviewer2', 'reviewer3']; // Replace with actual reviewers
-            
-            // Filter out PR author
-            const reviewers = codeowners.filter(r => r !== author);
-            
-            // Assign reviewers based on PR size
-            const { data: prDetails } = await github.rest.pulls.get({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: pr.number
-            });
-            
-            const changes = prDetails.additions + prDetails.deletions;
-            let numReviewers = 1;
-            if (changes > 100) numReviewers = 2;
-            if (changes > 500) numReviewers = 3;
-            
-            const selectedReviewers = reviewers.slice(0, numReviewers);
-            
-            if (selectedReviewers.length > 0) {
-              await github.rest.pulls.requestReviewers({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: pr.number,
-                reviewers: selectedReviewers
-              });
-            }
-
-  commands:
-    name: Handle PR Commands
-    runs-on: ubuntu-latest
-    if: github.event_name == 'issue_comment' && contains(github.event.issue.html_url, '/pull/')
-    steps:
-      - name: Parse command
-        id: command
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const comment = context.payload.comment.body;
-            const author = context.payload.comment.user.login;
-            
-            // Check if comment is a command
-            if (!comment.startsWith('/')) return;
-            
-            const command = comment.split(' ')[0];
-            core.setOutput('command', command);
-            core.setOutput('author', author);
-
-      - name: Handle /rebase command
-        if: steps.command.outputs.command == '/rebase'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: '🔄 Rebasing PR...'
-            });
-            
-            // Trigger rebase workflow
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'rebase.yml',
-              ref: 'main',
-              inputs: {
-                pr_number: context.issue.number.toString()
-              }
-            });
-
-      - name: Handle /deploy command
-        if: steps.command.outputs.command == '/deploy'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            // Check if author has deploy permissions
-            const { data: teams } = await github.rest.teams.listMembersInOrg({
-              org: context.repo.owner,
-              team_slug: 'deploy-team'
-            });
-            
-            const hasPermission = teams.some(member => member.login === steps.command.outputs.author);
-            
-            if (hasPermission) {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: '🚀 Deploying to preview environment...'
-              });
-              
-              // Trigger deploy workflow
-              await github.rest.actions.createWorkflowDispatch({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                workflow_id: 'deploy-preview.yml',
-                ref: 'main',
-                inputs: {
-                  pr_number: context.issue.number.toString()
-                }
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: '❌ You do not have permission to deploy.'
               });
             }
 
@@ -306,7 +173,11 @@ jobs:
   auto-merge:
     name: Auto Merge Dependabot
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request_review' && github.event.review.state == 'approved' && github.event.pull_request.user.login == 'dependabot[bot]'
+    if: |
+      github.event_name == 'pull_request_review' &&
+      github.event.review.state == 'approved' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association) &&
+      github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
       - name: Auto merge Dependabot PRs
         uses: actions/github-script@v7

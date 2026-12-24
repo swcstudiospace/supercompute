@@ -19,9 +19,16 @@ on:
   repository_dispatch:
     types: [ai-task-sequence]
 
-env:
-  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+# Each task is a node whose phase is kept in GitHub, not in the run:
+#   proposed - in the dispatched task list
+#   active   - a matrix leg is working on it
+#   gated    - an open PR labelled task-<key> is waiting for review
+#   landed   - that PR is merged
+#   held     - an open "AI task held: <key>" issue records why
+# Dispatching the same list again resumes it: gated and landed tasks are
+# skipped, held and blocked ones are tried again.
+permissions:
+  contents: read
 
 jobs:
   task-orchestrator:
@@ -33,53 +40,109 @@ jobs:
     steps:
       - name: Parse Task Input
         id: parse
+        env:
+          TASKS: ${{ github.event.inputs.task_list || toJSON(github.event.client_payload.tasks) }}
+          STRATEGY: ${{ github.event.inputs.strategy || github.event.client_payload.strategy || 'sequential' }}
         run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            echo "tasks=${{ github.event.inputs.task_list }}" >> $GITHUB_OUTPUT
-            echo "strategy=${{ github.event.inputs.strategy }}" >> $GITHUB_OUTPUT
-          else
-            echo "tasks=${{ github.event.client_payload.tasks }}" >> $GITHUB_OUTPUT
-            echo "strategy=${{ github.event.client_payload.strategy || 'sequential' }}" >> $GITHUB_OUTPUT
-          fi
-          
-      - name: Validate Tasks
-        run: |
-          echo '${{ steps.parse.outputs.tasks }}' | jq '.' || {
-            echo "Invalid JSON task list"
+          TASKS_LINE=$(printf '%s' "$TASKS" | jq -ce '
+            if type == "string" then fromjson else . end
+            | if type == "array" and length > 0
+                 and all(.[]; type == "object"
+                   and (.id | type == "string" and length > 0)
+                   and (.description | type == "string" and length > 0)
+                   and (.dependencies == null or (.dependencies | type == "array")))
+                 and (map(.id) | length == (unique | length))
+              then . else error("invalid task list") end') || {
+            echo "::error::Invalid task list: need a JSON array of objects with unique id and description"
             exit 1
           }
+          case "$STRATEGY" in
+            sequential|parallel-safe|dependency-aware) ;;
+            *) echo "::error::Invalid strategy"; exit 1 ;;
+          esac
+          {
+            echo "tasks=$TASKS_LINE"
+            echo "strategy=$STRATEGY"
+          } >> "$GITHUB_OUTPUT"
           
   ai-task-executor:
     needs: task-orchestrator
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     strategy:
+      fail-fast: false
       matrix:
         task: ${{ fromJson(needs.task-orchestrator.outputs.tasks) }}
       max-parallel: ${{ needs.task-orchestrator.outputs.strategy == 'sequential' && 1 || 4 }}
+    env:
+      TASK_JSON: ${{ toJson(matrix.task) }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
           
-      - name: Setup Task Environment
+      - name: Resolve Task Phase
+        id: node
         run: |
-          npm install -g @anthropic-ai/sdk
-          
-          # Create unique branch for this task
-          TASK_ID=$(echo "${{ matrix.task.id || github.run_id }}-${{ strategy.job-index }}" | tr '[:upper:]' '[:lower:]')
-          echo "TASK_ID=$TASK_ID" >> $GITHUB_ENV
-          echo "BRANCH_NAME=ai-task-$TASK_ID" >> $GITHUB_ENV
-          
-          git config --global user.name "Claude Code[bot]"
-          git config --global user.email "claude-code[bot]@users.noreply.github.com"
+          # Same key for an id and for the title it was derived from.
+          task_key() {
+            local slug hash
+            slug=$(jq -rn --arg s "$1" '$s | gsub("[^a-zA-Z0-9]"; "-") | ascii_downcase')
+            hash=$(printf '%s' "$slug" | sha256sum | cut -c1-8)
+            echo "${slug:0:36}-$hash"
+          }
+          count_prs() {
+            gh pr list --state "$1" --label "task-$2" --json number -q length
+          }
+
+          KEY=$(task_key "$(jq -r '.id' <<< "$TASK_JSON")")
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          echo "branch=ai-task-$KEY-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+          gh label create ai-task --force
+          gh label create ai-task-held --force
+          gh label create "task-$KEY" --force
+
+          PHASE=proposed
+          REASON=""
+          MERGED=$(count_prs merged "$KEY")
+          OPEN=$(count_prs open "$KEY")
+          if [ "$MERGED" -gt 0 ]; then
+            PHASE=landed
+          elif [ "$OPEN" -gt 0 ]; then
+            PHASE=gated
+          else
+            DEPENDENCIES=$(jq -r '.dependencies // [] | .[] | tostring' <<< "$TASK_JSON")
+            while IFS= read -r DEP; do
+              [ -n "$DEP" ] || continue
+              LANDED=$(count_prs merged "$(task_key "$DEP")")
+              if [ "$LANDED" -eq 0 ]; then
+                PHASE=held
+                REASON="dependency has not landed: $DEP"
+                break
+              fi
+            done <<< "$DEPENDENCIES"
+          fi
+          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
+          echo "reason=$REASON" >> "$GITHUB_OUTPUT"
           
       - name: Execute AI Task
         id: execute
+        if: steps.node.outputs.phase == 'proposed'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          cat > execute-task.js << 'EOF'
+          npm install -g @anthropic-ai/sdk
+          export NODE_PATH="$(npm root -g)"
+          
+          cat > "$RUNNER_TEMP/execute-task.js" << 'EOF'
           const { Anthropic } = require('@anthropic-ai/sdk');
           const fs = require('fs');
           const { execSync } = require('child_process');
@@ -117,14 +180,14 @@ jobs:
           Provide a structured response with:
           - Analysis of the task
           - Implementation plan
-          - Code changes (with file paths)
+          - Code changes, each as a line 'FILE: <path>' followed by a fenced block with the full file content
           - Test cases
           - Documentation updates
           - Success criteria verification
           `;
             
             const response = await anthropic.messages.create({
-              model: 'claude-3-opus-20240229',
+              model: 'claude-sonnet-5-5',
               max_tokens: 8000,
               system: systemPrompt,
               messages: [{ role: 'user', content: taskPrompt }],
@@ -133,74 +196,77 @@ jobs:
             return response.content[0].text;
           }
           
-          const task = JSON.parse(process.env.TASK_DATA);
+          const task = JSON.parse(process.env.TASK_JSON);
           
           executeTask(task)
             .then(result => {
-              fs.writeFileSync('task-execution.json', JSON.stringify({
+              fs.writeFileSync(`${process.env.RUNNER_TEMP}/task-execution.json`, JSON.stringify({
                 task,
                 result,
                 timestamp: new Date().toISOString(),
               }, null, 2));
               console.log('Task execution completed');
             })
-            .catch(console.error);
+            .catch(e => { console.error(e); process.exit(1); });
           EOF
           
-          TASK_DATA='${{ toJson(matrix.task) }}' node execute-task.js
+          node "$RUNNER_TEMP/execute-task.js"
           
       - name: Apply Changes
+        id: apply
+        if: steps.node.outputs.phase == 'proposed'
         run: |
-          # Create new branch for this task
-          git checkout -b ${{ env.BRANCH_NAME }}
-          
-          # Parse and apply changes from AI response
-          node -e "
+          cat > "$RUNNER_TEMP/apply-changes.js" << 'EOF'
           const fs = require('fs');
-          const { execSync } = require('child_process');
+          const path = require('path');
           
-          const execution = JSON.parse(fs.readFileSync('task-execution.json', 'utf8'));
-          const result = execution.result;
+          const { result } = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/task-execution.json`, 'utf8'));
           
-          // Extract code blocks and file paths
-          const codeBlocks = result.match(/FILE: (.+?)\\n```[\\w]*\\n([\\s\\S]*?)```/g) || [];
-          
-          let filesChanged = [];
-          
-          codeBlocks.forEach(block => {
-            const match = block.match(/FILE: (.+?)\\n```[\\w]*\\n([\\s\\S]*?)```/);
-            if (match) {
-              const filePath = match[1].trim();
-              const content = match[2];
-              
-              // Ensure directory exists
-              const dir = require('path').dirname(filePath);
-              execSync(\`mkdir -p \${dir}\`);
-              
-              // Write file
-              fs.writeFileSync(filePath, content);
-              filesChanged.push(filePath);
-              console.log(\`Updated: \${filePath}\`);
+          for (const [, name, content] of result.matchAll(/FILE: (.+?)\n```\w*\n([\s\S]*?)```/g)) {
+            const file = path.relative(process.cwd(), path.resolve(name.trim()));
+            // Paths are model output: stay inside the checkout.
+            if (file.startsWith('..') || /^\.(git|github)(\/|$)/.test(file)) {
+              throw new Error(`Refusing to write ${name}`);
             }
-          });
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            fs.writeFileSync(file, content);
+            console.log(`Updated: ${file}`);
+          }
+          EOF
           
-          // Save changed files list
-          fs.writeFileSync('changed-files.json', JSON.stringify(filesChanged, null, 2));
-          "
+          node "$RUNNER_TEMP/apply-changes.js"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "::error::The task produced no changes"
+            exit 1
+          fi
           
+      # Landing needs test evidence: no suite covering the change holds the task.
       - name: Run Tests
         id: tests
-        continue-on-error: true
+        if: steps.node.outputs.phase == 'proposed'
+        env:
+          GH_TOKEN: ''
         run: |
-          # Run relevant tests
-          if [ -f "package.json" ]; then
-            npm test -- --passWithNoTests || echo "Tests failed"
+          if [ -f package.json ]; then
+            npm ci
+            npm test
+          elif ! git diff --cached --name-only | grep -qv '^crates/'; then
+            cargo test --manifest-path crates/Cargo.toml --workspace --locked
+          else
+            echo "::error::No test suite covers this change"
+            exit 1
           fi
           
       - name: Validate Changes
+        id: validate
+        if: steps.node.outputs.phase == 'proposed'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          # AI self-validation
-          cat > validate-task.js << 'EOF'
+          export NODE_PATH="$(npm root -g)"
+          
+          cat > "$RUNNER_TEMP/validate-task.js" << 'EOF'
           const { Anthropic } = require('@anthropic-ai/sdk');
           const fs = require('fs');
           const { execSync } = require('child_process');
@@ -210,11 +276,11 @@ jobs:
           });
           
           async function validateTask() {
-            const execution = JSON.parse(fs.readFileSync('task-execution.json', 'utf8'));
-            const changedFiles = JSON.parse(fs.readFileSync('changed-files.json', 'utf8'));
+            const execution = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/task-execution.json`, 'utf8'));
+            const changedFiles = execSync('git diff --cached --name-only').toString().trim().split('\n');
             
-            // Get diff of changes
-            const diff = execSync('git diff').toString();
+            // Staged diff, so new files are included.
+            const diff = execSync('git diff --cached', { maxBuffer: 32 * 1024 * 1024 }).toString();
             
             const prompt = `
           You are Claude Code validating your own work.
@@ -231,13 +297,14 @@ jobs:
           2. Are there any potential issues or bugs?
           3. Is the code quality acceptable?
           4. Are tests adequate?
-          5. Overall success assessment (PASS/FAIL)
+          5. Overall success assessment
           
           Be honest and critical in your assessment.
+          End with exactly one final line: VERDICT: PASS or VERDICT: FAIL.
           `;
             
             const response = await anthropic.messages.create({
-              model: 'claude-3-opus-20240229',
+              model: 'claude-sonnet-5-5',
               max_tokens: 2000,
               messages: [{ role: 'user', content: prompt }],
             });
@@ -247,169 +314,146 @@ jobs:
           
           validateTask()
             .then(validation => {
-              fs.writeFileSync('task-validation.json', JSON.stringify({ validation }, null, 2));
+              fs.writeFileSync(`${process.env.RUNNER_TEMP}/task-validation.json`, JSON.stringify({ validation }, null, 2));
               
-              if (validation.includes('FAIL')) {
+              // Only an explicit PASS counts; anything else holds the task.
+              if (validation.trim().split('\n').pop().trim() !== 'VERDICT: PASS') {
                 console.error('Task validation failed');
                 process.exit(1);
               }
             })
-            .catch(console.error);
+            .catch(e => { console.error(e); process.exit(1); });
           EOF
           
-          node validate-task.js
-          
-      - name: Commit Task Changes
-        run: |
-          git add -A
-          git commit -m "feat: AI task implementation - ${{ matrix.task.id }}
-
-          Task: ${{ matrix.task.description }}
-          
-          Automated implementation by Claude Code
-          Task ID: ${{ env.TASK_ID }}
-          
-          Co-authored-by: Claude <claude-code[bot]@users.noreply.github.com>" || echo "No changes to commit"
+          node "$RUNNER_TEMP/validate-task.js"
           
       - name: Create Task PR
         id: pr
+        if: steps.node.outputs.phase == 'proposed'
+        env:
+          KEY: ${{ steps.node.outputs.key }}
+          BRANCH: ${{ steps.node.outputs.branch }}
         run: |
-          # Only create PR if there are changes
-          if git diff --cached --exit-code; then
-            echo "No changes to push"
-            echo "pr_created=false" >> $GITHUB_OUTPUT
-          else
-            git push origin ${{ env.BRANCH_NAME }}
-            
-            PR_BODY=$(cat << 'EOF'
-          ## 🤖 AI Task Implementation
+          TASK_ID=$(jq -r '.id' <<< "$TASK_JSON")
+          DESCRIPTION=$(jq -r '.description' <<< "$TASK_JSON")
+          TITLE=$(printf 'AI Task: %s - %s' "$TASK_ID" "$DESCRIPTION" | head -n 1 | cut -c1-200)
           
-          **Task ID:** ${{ matrix.task.id }}
-          **Description:** ${{ matrix.task.description }}
+          git config user.name "Claude Code[bot]"
+          git config user.email "claude-code[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -m "feat: AI task implementation - $TASK_ID" -m "$DESCRIPTION"
+          git push origin "$BRANCH"
           
-          ### Task Details
+          {
+            echo "## AI Task Implementation"
+            echo
+            echo "Tests passed and self-validation returned PASS in $RUN_URL."
+            echo
+            echo '````json'
+            printf '%s\n' "$TASK_JSON"
+            echo '````'
+          } > "$RUNNER_TEMP/pr-body.md"
           
-          <details>
-          <summary>Full task specification</summary>
+          PR_URL=$(gh pr create \
+            --title "$TITLE" \
+            --body-file "$RUNNER_TEMP/pr-body.md" \
+            --base main \
+            --head "$BRANCH" \
+            --label "ai-task" \
+            --label "task-$KEY")
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
           
-          ```json
-          ${{ toJson(matrix.task) }}
-          ```
-          
-          </details>
-          
-          ### Implementation Summary
-          
-          See `task-execution.json` for full AI reasoning.
-          
-          ### Validation Status
-          
-          See `task-validation.json` for self-assessment.
-          
-          ### Dependencies
-          
-          ${{ matrix.task.dependencies && join(matrix.task.dependencies, ', ') || 'None' }}
-          
-          ---
-          
-          *This PR was generated as part of an AI task sequence*
-          EOF
-          )
-            
-            PR_URL=$(gh pr create \
-              --title "AI Task: ${{ matrix.task.id }} - ${{ matrix.task.description }}" \
-              --body "$PR_BODY" \
-              --base main \
-              --head ${{ env.BRANCH_NAME }} \
-              --label "ai-task" \
-              --label "task-${{ matrix.task.id }}")
-              
-            echo "pr_url=$PR_URL" >> $GITHUB_OUTPUT
-            echo "pr_created=true" >> $GITHUB_OUTPUT
-          fi
-          
-      - name: Update Task Status
+      - name: Record Task Phase
+        if: always()
+        env:
+          KEY: ${{ steps.node.outputs.key || format('unresolved-{0}', strategy.job-index) }}
+          NODE_PHASE: ${{ steps.node.outputs.phase }}
+          NODE_REASON: ${{ steps.node.outputs.reason }}
+          PR_URL: ${{ steps.pr.outputs.pr_url }}
+          STEP_RESULTS: >-
+            execute=${{ steps.execute.outcome }} apply=${{ steps.apply.outcome }}
+            tests=${{ steps.tests.outcome }} validate=${{ steps.validate.outcome }}
+            pr=${{ steps.pr.outcome }}
         run: |
-          # Report task completion status
-          STATUS="completed"
-          if [ "${{ steps.pr.outputs.pr_created }}" != "true" ]; then
-            STATUS="no-changes"
-          fi
+          case "$NODE_PHASE" in
+            landed|gated) PHASE="$NODE_PHASE"; REASON="" ;;
+            held) PHASE=held; REASON="$NODE_REASON" ;;
+            *)
+              if [ -n "$PR_URL" ]; then
+                PHASE=gated; REASON=""
+              else
+                PHASE=held; REASON="run did not reach a pull request ($STEP_RESULTS)"
+              fi
+              ;;
+          esac
           
-          # Create status artifact
-          echo '{
-            "task_id": "${{ matrix.task.id }}",
-            "status": "'$STATUS'",
-            "pr_url": "${{ steps.pr.outputs.pr_url }}",
-            "branch": "${{ env.BRANCH_NAME }}",
-            "timestamp": "'$(date -u +"%Y-%m-%dT%H:%M:%SZ")'"
-          }' > task-status-${{ env.TASK_ID }}.json
+          jq -n --argjson task "$TASK_JSON" --arg phase "$PHASE" --arg reason "$REASON" --arg pr "$PR_URL" \
+            '{task_id: $task.id, phase: $phase, reason: $reason, pr_url: $pr}' > "$RUNNER_TEMP/task-status-$KEY.json"
+          
+          TITLE="AI task held: $KEY"
+          HELD=$(gh issue list --state open --label ai-task-held --limit 500 --json number,title \
+            | jq -r --arg title "$TITLE" 'map(select(.title == $title)) | first | .number // empty')
+          if [ "$PHASE" = held ]; then
+            {
+              echo "Held: $REASON"
+              echo "Run: $RUN_URL"
+              echo
+              echo "Dispatch the task list again to resume."
+              echo
+              echo '````json'
+              printf '%s\n' "$TASK_JSON"
+              echo '````'
+            } > "$RUNNER_TEMP/held.md"
+            if [ -n "$HELD" ]; then
+              gh issue comment "$HELD" --body-file "$RUNNER_TEMP/held.md"
+            else
+              gh issue create --title "$TITLE" --label ai-task-held --body-file "$RUNNER_TEMP/held.md"
+            fi
+          elif [ -n "$HELD" ]; then
+            gh issue close "$HELD" --comment "Task is now $PHASE. $PR_URL"
+          fi
           
       - name: Upload Task Results
-        uses: actions/upload-artifact@v3
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: task-results-${{ env.TASK_ID }}
+          name: task-results-${{ strategy.job-index }}
+          overwrite: true
           path: |
-            task-execution.json
-            task-validation.json
-            task-status-*.json
-            changed-files.json
+            ${{ runner.temp }}/task-execution.json
+            ${{ runner.temp }}/task-validation.json
+            ${{ runner.temp }}/task-status-*.json
             
   task-aggregator:
-    needs: ai-task-executor
+    needs: [task-orchestrator, ai-task-executor]
     runs-on: ubuntu-latest
-    if: always()
+    if: always() && needs.task-orchestrator.result == 'success'
     
     steps:
       - name: Download All Results
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           path: task-results
           
       - name: Aggregate Results
+        env:
+          TASKS: ${{ needs.task-orchestrator.outputs.tasks }}
         run: |
-          # Combine all task results
-          echo "# Task Execution Summary" > summary.md
-          echo "" >> summary.md
+          mapfile -t FILES < <(find task-results -name 'task-status-*.json' -type f)
+          {
+            echo "# Task Execution Summary"
+            echo
+            for FILE in "${FILES[@]}"; do
+              jq -r '"- Task \(.task_id): \(.phase) \(.pr_url) \(.reason)"' "$FILE"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
           
-          find task-results -name "task-status-*.json" -type f | while read -r file; do
-            TASK_ID=$(jq -r '.task_id' "$file")
-            STATUS=$(jq -r '.status' "$file")
-            PR_URL=$(jq -r '.pr_url // "N/A"' "$file")
-            
-            echo "- Task $TASK_ID: $STATUS (PR: $PR_URL)" >> summary.md
-          done
-          
-          cat summary.md >> $GITHUB_STEP_SUMMARY
-          
-      - name: Create Meta PR
-        if: needs.task-orchestrator.outputs.strategy == 'sequential'
-        run: |
-          # Create a meta PR that combines all task PRs
-          META_BODY=$(cat << 'EOF'
-          ## 🤖 AI Task Sequence Completed
-          
-          This meta-PR tracks the completion of an AI task sequence.
-          
-          ### Task Summary
-          
-          See individual PRs for detailed implementations.
-          
-          ### Next Steps
-          
-          1. Review individual task PRs
-          2. Merge in dependency order
-          3. Run integration tests
-          
-          ---
-          
-          *This is an automated task sequence coordination PR*
-          EOF
-          )
-          
-          # Create issue to track meta progress
-          gh issue create \
-            --title "AI Task Sequence: Completed" \
-            --body "$META_BODY" \
-            --label "ai-sequence" \
-            --label "meta-task"
+          EXPECTED=$(jq length <<< "$TASKS")
+          if [ "${#FILES[@]}" -ne "$EXPECTED" ]; then
+            echo "::error::${#FILES[@]} of $EXPECTED tasks recorded a phase"
+            exit 1
+          fi
+          if jq -e -s 'any(.[]; .phase == "held")' "${FILES[@]}" > /dev/null; then
+            echo "::error::Some tasks are held; see the open ai-task-held issues"
+            exit 1
+          fi

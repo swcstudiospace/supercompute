@@ -72,9 +72,11 @@ jobs:
               .filter(item => item.type === 'blob')
               .map(item => item.path);
             
-            core.setOutput('issue', JSON.stringify(issue));
+            // Both can exceed the size limit of an env var, so pass them as files.
+            const fs = require('fs');
+            fs.writeFileSync(`${process.env.RUNNER_TEMP}/issue.json`, JSON.stringify(issue));
+            fs.writeFileSync(`${process.env.RUNNER_TEMP}/file-structure.json`, JSON.stringify(fileStructure));
             core.setOutput('related_prs', JSON.stringify(relatedPRs));
-            core.setOutput('file_structure', JSON.stringify(fileStructure));
 
       - name: Perform AI analysis
         id: analysis
@@ -86,8 +88,9 @@ jobs:
             const OpenAI = require('openai');
             const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
             
-            const issue = JSON.parse('${{ steps.context.outputs.issue }}');
-            const fileStructure = JSON.parse('${{ steps.context.outputs.file_structure }}');
+            const fs = require('fs');
+            const issue = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/issue.json`, 'utf8'));
+            const fileStructure = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/file-structure.json`, 'utf8'));
             const analysisType = '${{ github.event.inputs.analysis_type }}';
             
             const systemPrompts = {
@@ -163,11 +166,13 @@ jobs:
 
       - name: Post analysis results
         uses: actions/github-script@v7
+        env:
+          ANALYSIS: ${{ steps.analysis.outputs.result }}
         with:
           script: |
             const issueNumber = ${{ github.event.inputs.issue_number }};
             const analysisType = '${{ github.event.inputs.analysis_type }}';
-            const analysis = `${{ steps.analysis.outputs.result }}`;
+            const analysis = JSON.parse(process.env.ANALYSIS);
             
             // Create detailed comment with analysis
             const comment = `# 🤖 AI ${analysisType.charAt(0).toUpperCase() + analysisType.slice(1)} Analysis

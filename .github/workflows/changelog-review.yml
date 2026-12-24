@@ -68,7 +68,7 @@ jobs:
             const diff = ${{ steps.diff.outputs.result }};
             
             const message = await anthropic.messages.create({
-              model: 'claude-3-opus-20240229',
+              model: 'claude-sonnet-5-5',
               max_tokens: 2000,
               temperature: 0.3,
               system: `You are a changelog expert reviewer. Review changelog entries for:

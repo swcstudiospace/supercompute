@@ -137,6 +137,7 @@ jobs:
             - Use `mcp__github__get_pull_request` to get the title, body, and metadata about the pull request.
             - Use `mcp__github__get_pull_request_files` to get the list of files that were added, removed, and changed in the pull request.
             - Use `mcp__github__get_pull_request_diff` to get the diff from the pull request. The diff includes code versions with line numbers for the before (LEFT) and after (RIGHT) code snippets for each diff.
+            - GitHub refuses the full diff for pull requests over 300 files. If `mcp__github__get_pull_request_diff` fails, review the per-file patches from `mcp__github__get_pull_request_files` instead, and state in the summary that the review may be partial.
 
             -----
 
