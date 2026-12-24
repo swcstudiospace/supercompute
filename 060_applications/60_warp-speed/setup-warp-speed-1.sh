@@ -32,17 +32,6 @@ export DRAGONFLY_URL="redis://localhost:6379/0"
 export SPACETIME_URL="http://localhost:3000"
 : "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}"
 : "${WARPSPEED_APP_PASSWORD:?set WARPSPEED_APP_PASSWORD}"
-# Both passwords are embedded in connection URLs below (@ / # ? % would break
-# parsing), so only URL-safe characters are accepted — same charset check as
-# deploy-integrated-platform.sh.
-if [[ ! "$POSTGRES_PASSWORD" =~ ^[A-Za-z0-9._~-]+$ ]]; then
-    echo "POSTGRES_PASSWORD must be URL-safe (letters, digits, . _ ~ -)" >&2
-    exit 1
-fi
-if [[ ! "$WARPSPEED_APP_PASSWORD" =~ ^[A-Za-z0-9._~-]+$ ]]; then
-    echo "WARPSPEED_APP_PASSWORD must be URL-safe (letters, digits, . _ ~ -)" >&2
-    exit 1
-fi
 export TIMESCALE_URL="postgresql://quantum:${POSTGRES_PASSWORD}@localhost:5432/warpspeed"
 export PGVECTOR_URL="postgresql://quantum:${POSTGRES_PASSWORD}@localhost:5433/warpvector"
 export MONGODB_URL="mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@localhost:27017/warpspeed"

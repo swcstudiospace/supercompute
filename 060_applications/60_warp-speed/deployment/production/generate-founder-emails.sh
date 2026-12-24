@@ -7,19 +7,6 @@ set -e
 
 : "${FOUNDERS_PASSWORD:?set FOUNDERS_PASSWORD}"
 
-# Escape a value for safe embedding in generated HTML (mirrors escape_html
-# in warp-server-oauth/src/main.rs; & first so later entities survive).
-escape_html() {
-    local s=$1
-    s=${s//&/&amp;}
-    s=${s//</&lt;}
-    s=${s//>/&gt;}
-    s=${s//\"/&quot;}
-    s=${s//\'/&#39;}
-    printf '%s' "$s"
-}
-FOUNDERS_PASSWORD_ESCAPED="$(escape_html "$FOUNDERS_PASSWORD")"
-
 # Configuration from deployment
 NAMESPACE="warp-speed-founders"
 DOMAIN="${1:-founders.warp-speed.omega}"
@@ -391,7 +378,7 @@ cat > ove_terminal_access.html << EOF
             <h3>🔐 Authentication Credentials</h3>
             <p style="color: #ddd; margin: 10px 0;">
                 Username: <code>founders</code><br>
-                Password: <code>${FOUNDERS_PASSWORD_ESCAPED}</code>
+                Password: <code>${FOUNDERS_PASSWORD}</code>
             </p>
         </div>
 
@@ -772,7 +759,7 @@ cat > ryan_terminal_access.html << EOF
             <h3>🔐 Authentication Credentials</h3>
             <p style="color: #ddd; margin: 10px 0;">
                 Username: <code>founders</code><br>
-                Password: <code>${FOUNDERS_PASSWORD_ESCAPED}</code>
+                Password: <code>${FOUNDERS_PASSWORD}</code>
             </p>
         </div>
 

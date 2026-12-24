@@ -196,11 +196,9 @@ fi
 env_value() {
     sed -n "s/^$1=//p" "$ENV_FILE" | tail -n 1 | sed "s/^[\"']//; s/[\"']\$//"
 }
-# Values from an existing file are re-validated: a URL-breaking password already
-# on disk would otherwise persist and break downstream URL interpolation.
 for name in "${SECRET_NAMES[@]}"; do
-    if [[ ! "$(env_value "$name")" =~ ^[A-Za-z0-9._~-]+$ ]]; then
-        echo -e "${RED}✗ $name must be present and URL-safe (letters, digits, . _ ~ -) in $ENV_FILE${NC}" >&2
+    if [ -z "$(env_value "$name")" ]; then
+        echo -e "${RED}✗ $name is missing from $ENV_FILE${NC}" >&2
         exit 1
     fi
 done

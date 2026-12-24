@@ -37,18 +37,6 @@ founder_log() {
     echo -e "${GOLD}[$(date '+%Y-%m-%d %H:%M:%S')] ${GOLD}[FOUNDER]${NC} $1"
 }
 
-# Escape a value for safe embedding in generated HTML (mirrors escape_html
-# in warp-server-oauth/src/main.rs; & first so later entities survive).
-escape_html() {
-    local s=$1
-    s=${s//&/&amp;}
-    s=${s//</&lt;}
-    s=${s//>/&gt;}
-    s=${s//\"/&quot;}
-    s=${s//\'/&#39;}
-    printf '%s' "$s"
-}
-
 # Configuration for OVHcloud Infrastructure
 NAMESPACE="warp-speed-founders"
 DOMAIN="${FOUNDERS_DOMAIN:-founders.warp-speed.tech}"
@@ -237,19 +225,14 @@ prepare_node_labels() {
 create_founder_auth() {
     log "Setting up founder authentication..."
     
-    # Create basic auth for founders (user founders). mktemp avoids the fixed
-    # /tmp/founder-auth symlink race; chmod 600 keeps the hash off other users;
-    # the EXIT trap removes it even when a command fails under set -e.
-    local auth_file; auth_file=$(mktemp)
-    chmod 600 "$auth_file"
-    trap 'rm -f "$auth_file"' EXIT
-    printf '%s' "$FOUNDERS_PASSWORD" | htpasswd -c -i "$auth_file" founders
+    # Create basic auth for founders (user founders)
+    printf '%s' "$FOUNDERS_PASSWORD" | htpasswd -c -i /tmp/founder-auth founders
     kubectl create secret generic founder-auth \
-        --from-file=auth="$auth_file" \
+        --from-file=auth=/tmp/founder-auth \
         -n "$NAMESPACE" \
         --dry-run=client -o yaml | kubectl apply -f -
-    rm -f "$auth_file"
-    trap - EXIT
+    
+    rm /tmp/founder-auth
     success "Founder authentication configured"
 }
 
@@ -383,7 +366,6 @@ create_email_templates() {
     previous_umask=$(umask)
     umask 077
     rm -f founder_email_ove.html founder_email_ryan.html
-    FOUNDERS_PASSWORD_ESCAPED="$(escape_html "$FOUNDERS_PASSWORD")"
 
     # Create email for Ove
     cat > founder_email_ove.html << EOF
@@ -448,7 +430,7 @@ create_email_templates() {
         <h3>🔐 Authentication:</h3>
         <ul>
             <li><strong>Username:</strong> founders</li>
-            <li><strong>Password:</strong> ${FOUNDERS_PASSWORD_ESCAPED}</li>
+            <li><strong>Password:</strong> ${FOUNDERS_PASSWORD}</li>
             <li><strong>IP Whitelist:</strong> Your terminal IP is pre-authorized</li>
         </ul>
         
@@ -528,7 +510,7 @@ EOF
         <h3>🔐 Authentication:</h3>
         <ul>
             <li><strong>Username:</strong> founders</li>
-            <li><strong>Password:</strong> ${FOUNDERS_PASSWORD_ESCAPED}</li>
+            <li><strong>Password:</strong> ${FOUNDERS_PASSWORD}</li>
             <li><strong>IP Whitelist:</strong> Your terminal IP is pre-authorized</li>
         </ul>
         

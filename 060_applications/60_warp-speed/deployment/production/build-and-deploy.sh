@@ -9,19 +9,6 @@ set -e
 : "${WARPSPEED_PASSWORD:?set WARPSPEED_PASSWORD}"
 export WARPSPEED_PASSWORD
 
-# Escape a value for safe embedding in generated HTML (mirrors escape_html
-# in warp-server-oauth/src/main.rs; & first so later entities survive).
-escape_html() {
-    local s=$1
-    s=${s//&/&amp;}
-    s=${s//</&lt;}
-    s=${s//>/&gt;}
-    s=${s//\"/&quot;}
-    s=${s//\'/&#39;}
-    printf '%s' "$s"
-}
-FOUNDERS_PASSWORD_ESCAPED="$(escape_html "$FOUNDERS_PASSWORD")"
-
 # Color codes for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -330,7 +317,7 @@ cat > founder_email_ove.html << EOF
             <h3>🔐 Authentication:</h3>
             <ul>
                 <li><strong>Username:</strong> <code>founders</code></li>
-                <li><strong>Password:</strong> <code>${FOUNDERS_PASSWORD_ESCAPED}</code></li>
+                <li><strong>Password:</strong> <code>${FOUNDERS_PASSWORD}</code></li>
             </ul>
         </div>
         
@@ -418,7 +405,7 @@ cat > founder_email_ryan.html << EOF
             <h3>🔐 Authentication:</h3>
             <ul>
                 <li><strong>Username:</strong> <code>founders</code></li>
-                <li><strong>Password:</strong> <code>${FOUNDERS_PASSWORD_ESCAPED}</code></li>
+                <li><strong>Password:</strong> <code>${FOUNDERS_PASSWORD}</code></li>
             </ul>
         </div>
         

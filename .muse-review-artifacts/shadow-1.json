@@ -1,10 +1,10 @@
 {
-  "briefHash": "b22c4e0596189ec715cb16dec26931fc9c1721f228c1c6cec96ee347cdabed7a",
+  "briefHash": "a2c137c88c23f8122da340f6eb010a7a83932aa1fa05f364efe2e59693f1e028",
   "verdict": {
-    "briefHash": "b22c4e0596189ec715cb16dec26931fc9c1721f228c1c6cec96ee347cdabed7a",
+    "briefHash": "a2c137c88c23f8122da340f6eb010a7a83932aa1fa05f364efe2e59693f1e028",
     "repo": "swcstudiospace/supercompute",
     "pr": 43,
-    "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+    "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
     "round": 1,
     "score": {
       "score": 0,
@@ -25,12 +25,12 @@
         "id": "F-1",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "deploy-founders.sh: create_founder_auth uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp, without umask 077, and never removes the file, leaving a predictable shared-tmp symlink race and",
-        "body": "deploy-founders.sh: create_founder_auth uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp, without umask 077, and never removes the file, leaving a predictable shared-tmp symlink race and a world-readable bcrypt hash.",
+        "title": "warp-server/src/main.rs generate_dashboard_html: format args changed from terminal_html, annual_combined/1e9, bonus_text to only annual_combined/1e9 with no template change in the diff, causing format",
+        "body": "warp-server/src/main.rs generate_dashboard_html: format args changed from terminal_html, annual_combined/1e9, bonus_text to only annual_combined/1e9 with no template change in the diff, causing format! arity mismatch (compile error) and loss of per-terminal list and collaboration bonus rendering.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -42,12 +42,12 @@
         "id": "F-2",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "verified-deploy.sh: FOUNDERS_PASSWORD charset validation prints error and kills PID but does not exit, then still runs printf 'user = \"%s:%s\"' | curl -s -K - (without -f) so invalid passwords break th",
-        "body": "verified-deploy.sh: FOUNDERS_PASSWORD charset validation prints error and kills PID but does not exit, then still runs printf 'user = \"%s:%s\"' | curl -s -K - (without -f) so invalid passwords break the curl config and HTTP 401 still returns success.",
+        "title": "build-rust-server.sh and verified-deploy.sh: printf writing user = \"%s:%s\" piped to curl -K - interpolates username/password into curl config without escaping double-quote/backslash/newline, so passwo",
+        "body": "build-rust-server.sh and verified-deploy.sh: printf writing user = \"%s:%s\" piped to curl -K - interpolates username/password into curl config without escaping double-quote/backslash/newline, so passwords containing those characters break the health check or inject additional curl directives; verified-deploy.sh uses curl -s without -f so HTTP 401 still exits 0 and reports success.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -59,12 +59,12 @@
         "id": "F-3",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "setup-warp-speed-1.sh and setup-warp-speed-2.sh: interpolate raw POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_AP",
-        "body": "setup-warp-speed-1.sh and setup-warp-speed-2.sh: interpolate raw POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@ URLs with only a non-empty check, so @ : / # ? % break URL parsing; charset validation is missing unlike deploy-integrated-platform.sh creation path.",
+        "title": "setup-warp-speed-1.sh/setup-warp-speed-2.sh embed raw POSTGRES_PASSWORD/WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@ UR",
+        "body": "setup-warp-speed-1.sh/setup-warp-speed-2.sh embed raw POSTGRES_PASSWORD/WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@ URLs with only a non-empty check, so passwords containing @ : / # ? % break URL parsing; deploy-integrated-platform.sh restricts to URL-safe charset but setup scripts do not.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -76,12 +76,12 @@
         "id": "F-4",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "deploy-integrated-platform.sh: URL-safe charset validation for SECRET_NAMES runs only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-brea",
-        "body": "deploy-integrated-platform.sh: URL-safe charset validation for SECRET_NAMES runs only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-breaking passwords already on disk persist and break downstream PGPASSWORD/mongosh/docker-compose URLs.",
+        "title": "deploy-founders.sh uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp or umask 077 and never removes the file, leaving a predictable shared-tmp symlink race and a world-readable bcrypt has",
+        "body": "deploy-founders.sh uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp or umask 077 and never removes the file, leaving a predictable shared-tmp symlink race and a world-readable bcrypt hash after deployment.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -93,12 +93,12 @@
         "id": "F-5",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "build-and-deploy.sh, deploy-founders.sh, generate-founder-emails.sh: embed ${FOUNDERS_PASSWORD} raw as <code>${FOUNDERS_PASSWORD}</code> into HTML emails without HTML escaping and without charset vali",
-        "body": "build-and-deploy.sh, deploy-founders.sh, generate-founder-emails.sh: embed ${FOUNDERS_PASSWORD} raw as <code>${FOUNDERS_PASSWORD}</code> into HTML emails without HTML escaping and without charset validation for FOUNDERS_PASSWORD, so <>& in the password breaks markup and injects HTML.",
+        "title": "deploy-integrated-platform.sh validates SECRET_NAMES URL-safe charset only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-breaking passwo",
+        "body": "deploy-integrated-platform.sh validates SECRET_NAMES URL-safe charset only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-breaking passwords already on disk persist and break downstream PGPASSWORD/mongosh/docker-compose URLs.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -110,12 +110,12 @@
         "id": "F-6",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "110_REASSEMBLY/rust-engine/src/scheduler.rs: deletes the public TaskScheduler, DagScheduler, Task and Priority API with no caller updates in the diff, leaving only unused ComputeBackend/SchedulingPoli",
-        "body": "110_REASSEMBLY/rust-engine/src/scheduler.rs: deletes the public TaskScheduler, DagScheduler, Task and Priority API with no caller updates in the diff, leaving only unused ComputeBackend/SchedulingPolicy imports plus a dangling ADAPTIVE SCHEDULER header, breaking downstream users of crate::scheduler.",
+        "title": "build-and-deploy.sh/deploy-founders.sh/generate-founder-emails.sh embed FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWORD}</code> in HTML emails without HTML escaping (unlike new OAuth escape_html), ",
+        "body": "build-and-deploy.sh/deploy-founders.sh/generate-founder-emails.sh embed FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWORD}</code> in HTML emails without HTML escaping (unlike new OAuth escape_html), so passwords containing <>& break markup and can inject HTML.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -127,12 +127,12 @@
         "id": "F-7",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "headSha": "bd4d18adac82a6cc8192272373d09e6473743a47",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs: calls std::fs::File::try_lock() but task-scheduler/Cargo.toml does not depend on fs2 and the file does not import fs2::FileExt, so the new crate d",
-        "body": "110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs: calls std::fs::File::try_lock() but task-scheduler/Cargo.toml does not depend on fs2 and the file does not import fs2::FileExt, so the new crate does not compile.",
+        "title": "110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the public TaskScheduler/DagScheduler/Task/Priority API and leaves only unused ComputeBackend/SchedulingPolicy imports plus a dangling ADAPTIVE SCHE",
+        "body": "110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the public TaskScheduler/DagScheduler/Task/Priority API and leaves only unused ComputeBackend/SchedulingPolicy imports plus a dangling ADAPTIVE SCHEDULER header with no engine caller updates in the diff, breaking downstream users of crate::scheduler.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -145,12 +145,12 @@
       {
         "stage": "kb-context",
         "status": "ran",
-        "detail": "4 parts across 30 files"
+        "detail": "3 parts across 29 files"
       },
       {
         "stage": "ember",
         "status": "ran",
-        "detail": "score 0 confidence 0.88"
+        "detail": "score 2 confidence 0.75"
       },
       {
         "stage": "claude",
@@ -170,7 +170,7 @@
       {
         "stage": "opengrep",
         "status": "ran",
-        "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine cache)"
+        "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine cache)"
       },
       {
         "stage": "ai-security",
@@ -279,8 +279,8 @@
         }
       ]
     },
-    "synthesisAt": 1798144232816,
-    "signature": "ab642d86e4133a9bd852d0bd96c5ab9a673d27ce9ee9e2a60d97c66027143806"
+    "synthesisAt": 1798143906607,
+    "signature": "826eba3a2d9d11dfe8bad09dfe6e0b40b02df0a946c06a4e3542a3d336e48a89"
   },
   "panelScore": {
     "score": 0,
@@ -297,13 +297,13 @@
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 0,
+    "score": 1,
     "rubricVersion": "v2",
-    "openBlockers": 0,
-    "openMajors": 6,
-    "openMinors": 0,
+    "openBlockers": 1,
+    "openMajors": 3,
+    "openMinors": 2,
     "openNits": 0,
-    "minorDeduction": 0,
+    "minorDeduction": 1,
     "caps": [],
     "missingStages": [],
     "stagesComplete": true
@@ -321,32 +321,32 @@
     {
       "stage": "opengrep",
       "status": "ran",
-      "detail": "0 finding(s) from 0 match(es) on added lines (29 file(s) scanned, engine pinned-download)"
+      "detail": "0 finding(s) from 0 match(es) on added lines (28 file(s) scanned, engine pinned-download)"
     },
     {
       "stage": "ai-security",
       "status": "ran",
-      "detail": "0 AI finding(s) after ceiling enforcement"
+      "detail": "2 AI finding(s) after ceiling enforcement"
     }
   ],
   "diff": {
     "agreed": [],
     "panelOnly": [
-      "|correctness|110_REASSEMBLY/rust-engine/src/scheduler.rs: deletes the public TaskScheduler, DagScheduler, Task and Priority API with ",
-      "|correctness|110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs: calls std::fs::File::try_lock() but task-scheduler/Cargo.toml does",
-      "|correctness|build-and-deploy.sh, deploy-founders.sh, generate-founder-emails.sh: embed ${FOUNDERS_PASSWORD} raw as <code>${FOUNDERS_",
-      "|correctness|deploy-founders.sh: create_founder_auth uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp, without umask 07",
-      "|correctness|deploy-integrated-platform.sh: URL-safe charset validation for SECRET_NAMES runs only when creating .env.production; the",
-      "|correctness|setup-warp-speed-1.sh and setup-warp-speed-2.sh: interpolate raw POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD into postg",
-      "|correctness|verified-deploy.sh: FOUNDERS_PASSWORD charset validation prints error and kills PID but does not exit, then still runs p"
+      "|correctness|110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the public TaskScheduler/DagScheduler/Task/Priority API and leaves o",
+      "|correctness|build-and-deploy.sh/deploy-founders.sh/generate-founder-emails.sh embed FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWO",
+      "|correctness|build-rust-server.sh and verified-deploy.sh: printf writing user = \"%s:%s\" piped to curl -K - interpolates username/pass",
+      "|correctness|deploy-founders.sh uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp or umask 077 and never removes the fil",
+      "|correctness|deploy-integrated-platform.sh validates SECRET_NAMES URL-safe charset only when creating .env.production; the existing-f",
+      "|correctness|setup-warp-speed-1.sh/setup-warp-speed-2.sh embed raw POSTGRES_PASSWORD/WARPSPEED_APP_PASSWORD into postgresql://quantum",
+      "|correctness|warp-server/src/main.rs generate_dashboard_html: format args changed from terminal_html, annual_combined/1e9, bonus_text"
     ],
     "incumbentOnly": [
-      "060_applications/60_warp-speed/deploy-integrated-platform.sh|correctness|Validates SECRET_NAMES against URL-safe charset ^[A-Za-z0-9._~-]+$ only when creating .env.production; the existing-file",
-      "060_applications/60_warp-speed/deployment/production/build-and-deploy.sh|security|Embeds FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWORD}</code> in generated HTML without HTML escaping (deploy-founde",
-      "060_applications/60_warp-speed/deployment/production/deploy-founders.sh|security|Fixed /tmp/founder-auth via htpasswd -c -i without mktemp or restrictive umask and never removed, leaving a predictable ",
-      "060_applications/60_warp-speed/deployment/production/verified-deploy.sh|correctness|Charset check kills the server on failure but does not exit, so execution continues into the health check, and the check",
-      "060_applications/60_warp-speed/setup-warp-speed-1.sh|correctness|Interpolates POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD raw into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongod",
-      "110_REASSEMBLY/rust-engine/src/scheduler.rs|pattern-consistency|Deletes the public TaskScheduler/DagScheduler/Task/Priority/SchedulingStrategy API and leaves only unused anyhow::Result"
+      "060_applications/60_warp-speed/.gitignore|security|The new .gitignore covers generated HTML/.eml files but deploy-integrated-platform.sh now writes real secrets to .env.pr",
+      "060_applications/60_warp-speed/.gitignore|security|deploy-integrated-platform.sh now requires real, randomly generated database and application passwords and writes them, ",
+      "060_applications/60_warp-speed/deployment/production/build-rust-server.sh|correctness|The login check interpolates the raw username/password into a curl -K config line with \"%s:%s\" quoting. A password conta",
+      "060_applications/60_warp-speed/deployment/production/emails/ove_terminal_access.html|security|Deleting hardcoded credentials and the founder email files removes them from HEAD only. The same credentials (omega2024,",
+      "060_applications/60_warp-speed/deployment/production/verified-deploy.sh|correctness|Same unescaped interpolation into \"user = \\\"%s:%s\\\"\\n\" for curl -K. A FOUNDERS_PASSWORD containing a quote/backslash/new",
+      "060_applications/60_warp-speed/deployment/production/warp-server/src/main.rs|correctness|generate_dashboard_html now calls format! with one argument but the format string is unchanged and previously consumed t"
     ]
   },
   "perLens": [
@@ -387,7 +387,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-43-1b862718bd35",
+    "runId": "ci-swcstudiospace/supercompute-43-bd4d18adac82",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }

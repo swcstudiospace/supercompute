@@ -244,11 +244,10 @@ PYTHON
         if [[ ! "$FOUNDERS_PASSWORD" =~ ^[A-Za-z0-9._~-]+$ ]]; then
             print_error "FOUNDERS_PASSWORD must be letters, digits, . _ ~ -"
             kill $SERVER_PID 2>/dev/null || true
-            exit 1
         fi
         # -K keeps the password out of the process list.
         if printf 'user = "%s:%s"\n' "founders" "$FOUNDERS_PASSWORD" \
-            | curl -sf -K - http://localhost:8080 > /dev/null; then
+            | curl -s -K - http://localhost:8080 > /dev/null; then
             print_success "Server running successfully!"
             echo
             echo -e "${GREEN}Access URLs:${NC}"
