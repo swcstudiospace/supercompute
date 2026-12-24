@@ -1,16 +1,16 @@
 {
-  "briefHash": "9344b369806e01e3c162d00b30733a83e68bdcd569748a14f0e536f7f7d46313",
+  "briefHash": "b22c4e0596189ec715cb16dec26931fc9c1721f228c1c6cec96ee347cdabed7a",
   "verdict": {
-    "briefHash": "9344b369806e01e3c162d00b30733a83e68bdcd569748a14f0e536f7f7d46313",
+    "briefHash": "b22c4e0596189ec715cb16dec26931fc9c1721f228c1c6cec96ee347cdabed7a",
     "repo": "swcstudiospace/supercompute",
     "pr": 43,
-    "headSha": "1452ae7aa173c7623e2167ae2b83515ac72ada57",
+    "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
     "round": 1,
     "score": {
-      "score": 3,
+      "score": 0,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 2,
+      "openMajors": 7,
       "openMinors": 0,
       "openNits": 0,
       "minorDeduction": 0,
@@ -25,12 +25,12 @@
         "id": "F-1",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1452ae7aa173c7623e2167ae2b83515ac72ada57",
+        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs calls std::fs::File::try_lock() but task-scheduler/Cargo.toml has no fs2 dependency and the file does not import fs2::FileExt, so the new crate doe",
-        "body": "110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs calls std::fs::File::try_lock() but task-scheduler/Cargo.toml has no fs2 dependency and the file does not import fs2::FileExt, so the new crate does not compile",
+        "title": "deploy-founders.sh: create_founder_auth uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp, without umask 077, and never removes the file, leaving a predictable shared-tmp symlink race and",
+        "body": "deploy-founders.sh: create_founder_auth uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp, without umask 077, and never removes the file, leaving a predictable shared-tmp symlink race and a world-readable bcrypt hash.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -42,12 +42,97 @@
         "id": "F-2",
         "repo": "swcstudiospace/supercompute",
         "pr": 43,
-        "headSha": "1452ae7aa173c7623e2167ae2b83515ac72ada57",
+        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
         "kind": "correctness",
         "severity": "major",
         "provenance": "panel:ember",
-        "title": "110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the entire public TaskScheduler/DagScheduler/Task/Priority API with no in-diff updates to existing call sites, breaking downstream users of crate::s",
-        "body": "110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the entire public TaskScheduler/DagScheduler/Task/Priority API with no in-diff updates to existing call sites, breaking downstream users of crate::scheduler",
+        "title": "verified-deploy.sh: FOUNDERS_PASSWORD charset validation prints error and kills PID but does not exit, then still runs printf 'user = \"%s:%s\"' | curl -s -K - (without -f) so invalid passwords break th",
+        "body": "verified-deploy.sh: FOUNDERS_PASSWORD charset validation prints error and kills PID but does not exit, then still runs printf 'user = \"%s:%s\"' | curl -s -K - (without -f) so invalid passwords break the curl config and HTTP 401 still returns success.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 43,
+        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "setup-warp-speed-1.sh and setup-warp-speed-2.sh: interpolate raw POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_AP",
+        "body": "setup-warp-speed-1.sh and setup-warp-speed-2.sh: interpolate raw POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@ URLs with only a non-empty check, so @ : / # ? % break URL parsing; charset validation is missing unlike deploy-integrated-platform.sh creation path.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-4",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 43,
+        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "deploy-integrated-platform.sh: URL-safe charset validation for SECRET_NAMES runs only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-brea",
+        "body": "deploy-integrated-platform.sh: URL-safe charset validation for SECRET_NAMES runs only when creating .env.production; the existing-file branch only checks non-empty via sed-based env_value, so URL-breaking passwords already on disk persist and break downstream PGPASSWORD/mongosh/docker-compose URLs.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-5",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 43,
+        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "build-and-deploy.sh, deploy-founders.sh, generate-founder-emails.sh: embed ${FOUNDERS_PASSWORD} raw as <code>${FOUNDERS_PASSWORD}</code> into HTML emails without HTML escaping and without charset vali",
+        "body": "build-and-deploy.sh, deploy-founders.sh, generate-founder-emails.sh: embed ${FOUNDERS_PASSWORD} raw as <code>${FOUNDERS_PASSWORD}</code> into HTML emails without HTML escaping and without charset validation for FOUNDERS_PASSWORD, so <>& in the password breaks markup and injects HTML.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-6",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 43,
+        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "110_REASSEMBLY/rust-engine/src/scheduler.rs: deletes the public TaskScheduler, DagScheduler, Task and Priority API with no caller updates in the diff, leaving only unused ComputeBackend/SchedulingPoli",
+        "body": "110_REASSEMBLY/rust-engine/src/scheduler.rs: deletes the public TaskScheduler, DagScheduler, Task and Priority API with no caller updates in the diff, leaving only unused ComputeBackend/SchedulingPolicy imports plus a dangling ADAPTIVE SCHEDULER header, breaking downstream users of crate::scheduler.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-7",
+        "repo": "swcstudiospace/supercompute",
+        "pr": 43,
+        "headSha": "1b862718bd35d1c7c1d9327876ea989e4aa3215f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs: calls std::fs::File::try_lock() but task-scheduler/Cargo.toml does not depend on fs2 and the file does not import fs2::FileExt, so the new crate d",
+        "body": "110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs: calls std::fs::File::try_lock() but task-scheduler/Cargo.toml does not depend on fs2 and the file does not import fs2::FileExt, so the new crate does not compile.",
         "disposition": {
           "status": "open",
           "round": 1
@@ -65,7 +150,7 @@
       {
         "stage": "ember",
         "status": "ran",
-        "detail": "score 1 confidence 0.9"
+        "detail": "score 0 confidence 0.88"
       },
       {
         "stage": "claude",
@@ -194,14 +279,14 @@
         }
       ]
     },
-    "synthesisAt": 1798144602748,
-    "signature": "a774684f45895f55b34b58e5488ba2a1e243498ab50b61506177b541ac9e4167"
+    "synthesisAt": 1798144232816,
+    "signature": "ab642d86e4133a9bd852d0bd96c5ab9a673d27ce9ee9e2a60d97c66027143806"
   },
   "panelScore": {
-    "score": 3,
+    "score": 0,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 2,
+    "openMajors": 7,
     "openMinors": 0,
     "openNits": 0,
     "minorDeduction": 0,
@@ -212,16 +297,14 @@
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 2,
+    "score": 0,
     "rubricVersion": "v2",
-    "openBlockers": 1,
-    "openMajors": 0,
-    "openMinors": 1,
+    "openBlockers": 0,
+    "openMajors": 6,
+    "openMinors": 0,
     "openNits": 0,
-    "minorDeduction": 0.5,
-    "caps": [
-      "1 open blocker(s): capped at 2/5"
-    ],
+    "minorDeduction": 0,
+    "caps": [],
     "missingStages": [],
     "stagesComplete": true
   },
@@ -249,12 +332,21 @@
   "diff": {
     "agreed": [],
     "panelOnly": [
-      "|correctness|110_REASSEMBLY/rust-engine/src/scheduler.rs deletes the entire public TaskScheduler/DagScheduler/Task/Priority API with ",
-      "|correctness|110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs calls std::fs::File::try_lock() but task-scheduler/Cargo.toml has n"
+      "|correctness|110_REASSEMBLY/rust-engine/src/scheduler.rs: deletes the public TaskScheduler, DagScheduler, Task and Priority API with ",
+      "|correctness|110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs: calls std::fs::File::try_lock() but task-scheduler/Cargo.toml does",
+      "|correctness|build-and-deploy.sh, deploy-founders.sh, generate-founder-emails.sh: embed ${FOUNDERS_PASSWORD} raw as <code>${FOUNDERS_",
+      "|correctness|deploy-founders.sh: create_founder_auth uses fixed /tmp/founder-auth via htpasswd -c -i without mktemp, without umask 07",
+      "|correctness|deploy-integrated-platform.sh: URL-safe charset validation for SECRET_NAMES runs only when creating .env.production; the",
+      "|correctness|setup-warp-speed-1.sh and setup-warp-speed-2.sh: interpolate raw POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD into postg",
+      "|correctness|verified-deploy.sh: FOUNDERS_PASSWORD charset validation prints error and kills PID but does not exit, then still runs p"
     ],
     "incumbentOnly": [
-      "060_applications/60_warp-speed/init-scripts/timescale-init.sql|security|\\getenv always defines the psql variable (empty string when the env var is unset), so :{?app_password} is always true an",
-      "110_REASSEMBLY/rust-engine/task-scheduler/src/lib.rs|correctness|JoinSet::spawn returns tokio::task::JoinHandle, but it is inserted into State.running which is HashMap<String, AbortHand"
+      "060_applications/60_warp-speed/deploy-integrated-platform.sh|correctness|Validates SECRET_NAMES against URL-safe charset ^[A-Za-z0-9._~-]+$ only when creating .env.production; the existing-file",
+      "060_applications/60_warp-speed/deployment/production/build-and-deploy.sh|security|Embeds FOUNDERS_PASSWORD raw as <code>${FOUNDERS_PASSWORD}</code> in generated HTML without HTML escaping (deploy-founde",
+      "060_applications/60_warp-speed/deployment/production/deploy-founders.sh|security|Fixed /tmp/founder-auth via htpasswd -c -i without mktemp or restrictive umask and never removed, leaving a predictable ",
+      "060_applications/60_warp-speed/deployment/production/verified-deploy.sh|correctness|Charset check kills the server on failure but does not exit, so execution continues into the health check, and the check",
+      "060_applications/60_warp-speed/setup-warp-speed-1.sh|correctness|Interpolates POSTGRES_PASSWORD and WARPSPEED_APP_PASSWORD raw into postgresql://quantum:${POSTGRES_PASSWORD}@ and mongod",
+      "110_REASSEMBLY/rust-engine/src/scheduler.rs|pattern-consistency|Deletes the public TaskScheduler/DagScheduler/Task/Priority/SchedulingStrategy API and leaves only unused anyhow::Result"
     ]
   },
   "perLens": [
@@ -267,7 +359,7 @@
     },
     {
       "lens": "ember",
-      "raised": 2,
+      "raised": 7,
       "matched": 0,
       "precision": 0,
       "recall": 0
@@ -295,7 +387,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/supercompute-43-1452ae7aa173",
+    "runId": "ci-swcstudiospace/supercompute-43-1b862718bd35",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }
