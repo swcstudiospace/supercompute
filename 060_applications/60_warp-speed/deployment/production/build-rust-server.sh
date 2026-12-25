@@ -18,13 +18,6 @@ DOMAIN="${1:-spectrumweb.co}"
 # The server refuses to start without these.
 : "${WARP_AUTH_USERNAME:?set WARP_AUTH_USERNAME}"
 : "${WARP_AUTH_PASSWORD:?set WARP_AUTH_PASSWORD}"
-# curl -K config cannot safely represent " \ or newlines; reject them so the
-# health check cannot be broken or inject extra config directives.
-for _cred in "$WARP_AUTH_USERNAME" "$WARP_AUTH_PASSWORD"; do
-  case "$_cred" in
-    *'"'*|*'\'*|*$'\n'*|*$'\r'*) print_error "WARP_AUTH credentials must not contain a double quote, backslash, or newline"; exit 1 ;;
-  esac
-done
 export WARP_AUTH_USERNAME WARP_AUTH_PASSWORD
 
 echo -e "${MAGENTA}🌌 ∞ Ω ∞ WARP-SPEED RUST SERVER DEPLOYMENT ∞ Ω ∞ 🌌${NC}"

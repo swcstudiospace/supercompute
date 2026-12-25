@@ -6,10 +6,6 @@ use anyhow::Result;
 use crate::backends::ComputeBackend;
 use crate::types::SchedulingPolicy;
 
-// Task orchestration API lives in the reassembly-task-scheduler crate;
-// re-export it here so existing `crate::scheduler` callers keep working.
-pub use reassembly_task_scheduler::*;
-
 // ═══════════════════════════════════════════════════════════════
 //                    ADAPTIVE SCHEDULER
 // ═══════════════════════════════════════════════════════════════
