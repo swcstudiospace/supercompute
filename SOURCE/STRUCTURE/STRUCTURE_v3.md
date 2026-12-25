@@ -173,8 +173,6 @@ supercompute/
 #### 70_agents/ - Autonomous Blockchain Agents
 ```
 70_agents/
-├── 10_perfection_validator/
-│   └── perfection_validator.jl           # Smart contract auditing
 ├── 11_quantum_orchestrator/
 │   └── quantum_orchestrator.jl           # Quantum state management
 ├── 12_physics_manifester/

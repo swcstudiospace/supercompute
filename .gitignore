@@ -4,35 +4,26 @@
 # Omega Point Theory Implementation
 # ============================================
 
-# Claude Code Configuration - Sensitive Data Exclusions
+# Local agent state and configuration (never commit)
 # ======================================================
-
-# EXCLUDE: Personal/Sensitive Claude Data
+# Session transcripts, hooks, permissions, IDE locks and MCP server
+# definitions are per-machine and can contain credentials.
 .claude/.credentials.json
+.claude/projects/
 .claude/shell-snapshots/
 .claude/todos/
 .claude/statsig/
 .claude/downloads/
 .claude/plugins/
-.claude/projects/*/sensitive/
-.claude/projects/*/credentials/
-.claude/projects/*/.env
-.claude/projects/*/.secrets
-
-# EXCLUDE: Personal Session Data
-.claude/hooks/julia_business_automation/data/
-.claude/hooks/*/personal_data/
+.claude/hooks/
+.claude/ide/
+.claude/autonomous/
+.claude/settings.json
+.claude/settings.local.json
+.claude/claude.mcp.json
 .claude/autonomous_test_results.json
 .claude/schemantics-uplift.log
-
-# INCLUDE: Essential Claude Configuration (will be manually staged)
-# .claude/commands/          # Agent command definitions
-# .claude/agents/           # Agent specifications
-# .claude/hooks/           # Quantum hooks and scripts (filtered)
-# .claude/settings.json    # Configuration (will be filtered)
-# .claude/CLAUDE.md        # Documentation
-# .claude/output-styles/   # Output style definitions
-# .claude/ide/            # IDE configurations
+.muse-review-artifacts/
 
 # Build Artifacts & Dependencies - AGGRESSIVE CLEANUP
 # ===================================================
