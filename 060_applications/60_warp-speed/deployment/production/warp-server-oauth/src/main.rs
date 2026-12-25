@@ -5,7 +5,7 @@ use chrono::{DateTime, Utc};
 use jsonwebtoken::{decode, encode, Algorithm, DecodingKey, EncodingKey, Header, Validation};
 use oauth2::{
     basic::BasicClient, AuthUrl, AuthorizationCode, ClientId, ClientSecret, CsrfToken,
-    PkceCodeChallenge, RedirectUrl, RevocationUrl, Scope, TokenResponse, TokenUrl,
+    PkceCodeChallenge, PkceCodeVerifier, RedirectUrl, RevocationUrl, Scope, TokenResponse, TokenUrl,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -105,6 +105,24 @@ fn create_oauth_client(config: &GoogleConfig) -> BasicClient {
         Some(TokenUrl::new(config.token_uri.clone()).unwrap()),
     )
     .set_redirect_uri(RedirectUrl::new(config.redirect_uri.clone()).unwrap())
+}
+
+/// Terminal for an authorized account, matched on the whole address.
+fn terminal_for(email: &str) -> &'static str {
+    match email {
+        "oveshen.govender@gmail.com" => "ove",
+        "quinesryan@gmail.com" => "ryan",
+        _ => "default",
+    }
+}
+
+fn escape_html(value: &str) -> String {
+    value
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
 }
 
 // Routes
@@ -217,10 +235,10 @@ async fn index() -> Result<HttpResponse> {
     "#))
 }
 
-async fn google_auth(data: web::Data<AppState>) -> Result<HttpResponse> {
-    let (pkce_challenge, _pkce_verifier) = PkceCodeChallenge::new_random_sha256();
+async fn google_auth(data: web::Data<AppState>, session: Session) -> Result<HttpResponse> {
+    let (pkce_challenge, pkce_verifier) = PkceCodeChallenge::new_random_sha256();
     
-    let (auth_url, _csrf_token) = data
+    let (auth_url, csrf_token) = data
         .oauth_client
         .authorize_url(CsrfToken::new_random)
         .add_scope(Scope::new("openid".to_string()))
@@ -228,6 +246,10 @@ async fn google_auth(data: web::Data<AppState>) -> Result<HttpResponse> {
         .add_scope(Scope::new("profile".to_string()))
         .set_pkce_challenge(pkce_challenge)
         .url();
+    
+    // Bound to this browser and checked by the callback.
+    session.insert("oauth_state", csrf_token.secret())?;
+    session.insert("pkce_verifier", pkce_verifier.secret())?;
     
     Ok(HttpResponse::Found()
         .append_header(("Location", auth_url.to_string()))
@@ -239,6 +261,16 @@ async fn google_callback(
     params: web::Query<HashMap<String, String>>,
     session: Session,
 ) -> Result<HttpResponse> {
+    // Both values are single use.
+    let expected_state = session.remove_as::<String>("oauth_state").and_then(|v| v.ok());
+    let verifier = session.remove_as::<String>("pkce_verifier").and_then(|v| v.ok());
+    let (Some(expected_state), Some(verifier)) = (expected_state, verifier) else {
+        return Ok(HttpResponse::Unauthorized().body("Login was not started in this session"));
+    };
+    if params.get("state") != Some(&expected_state) {
+        return Ok(HttpResponse::Unauthorized().body("Invalid OAuth state"));
+    }
+    
     let code = params.get("code").ok_or_else(|| {
         actix_web::error::ErrorBadRequest("Missing authorization code")
     })?;
@@ -247,6 +279,7 @@ async fn google_callback(
     let token_result = data
         .oauth_client
         .exchange_code(AuthorizationCode::new(code.clone()))
+        .set_pkce_verifier(PkceCodeVerifier::new(verifier))
         .request_async(oauth2::reqwest::async_http_client)
         .await;
     
@@ -277,18 +310,14 @@ async fn google_callback(
     };
     
     // Check if email is authorized
-    if !data.oauth_config.google.authorized_emails.contains(&user_info.email) {
+    if !user_info.verified_email
+        || !data.oauth_config.google.authorized_emails.contains(&user_info.email)
+    {
         return Ok(HttpResponse::Forbidden().body("Email not authorized for this system"));
     }
     
     // Determine terminal assignment
-    let terminal = if user_info.email.contains("ove") {
-        "ove"
-    } else if user_info.email.contains("ryan") || user_info.email.contains("quines") {
-        "ryan"
-    } else {
-        "default"
-    };
+    let terminal = terminal_for(&user_info.email);
     
     // Create user session
     let user = User {
@@ -315,6 +344,7 @@ async fn google_callback(
     ).unwrap();
     
     // Store in session
+    session.renew();
     session.insert("user", &user).unwrap();
     session.insert("token", &token).unwrap();
     
@@ -468,11 +498,11 @@ async fn dashboard(session: Session) -> Result<HttpResponse> {
             "#,
                 u.terminal.to_uppercase(),
                 if let Some(pic) = u.picture {
-                    format!(r#"<img src="{}" class="user-avatar">"#, pic)
+                    format!(r#"<img src="{}" class="user-avatar">"#, escape_html(&pic))
                 } else {
                     String::from("👤")
                 },
-                u.name,
+                escape_html(&u.name),
                 u.terminal.to_uppercase()
             )))
         }
@@ -491,7 +521,12 @@ async fn logout(session: Session) -> Result<HttpResponse> {
         .finish())
 }
 
-async fn api_status(data: web::Data<AppState>) -> Result<HttpResponse> {
+async fn api_status(data: web::Data<AppState>, session: Session) -> Result<HttpResponse> {
+    if session.get::<User>("user")?.is_none() {
+        return Ok(HttpResponse::Unauthorized()
+            .json(serde_json::json!({ "error": "Authentication required" })));
+    }
+    
     let terminals = data.terminals.lock().unwrap();
     let sessions = data.sessions.lock().unwrap();
     
@@ -590,4 +625,64 @@ async fn main() -> std::io::Result<()> {
     .bind(("0.0.0.0", 8888))?
     .run()
     .await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use actix_web::{http::StatusCode, test};
+
+    fn state() -> web::Data<AppState> {
+        let google = GoogleConfig {
+            client_id: "id".into(),
+            client_secret: "unused".into(),
+            redirect_uri: "https://localhost/auth/google/callback".into(),
+            auth_uri: "https://localhost/auth".into(),
+            token_uri: "https://localhost/token".into(),
+            scopes: vec![],
+            authorized_emails: vec![],
+        };
+        web::Data::new(AppState {
+            oauth_client: create_oauth_client(&google),
+            oauth_config: OAuthConfig {
+                google,
+                jwt: JwtConfig { secret: "unused".into(), expiry: "24h".into() },
+                session: SessionConfig { secret: "unused".into(), max_age: 60 },
+            },
+            terminals: Mutex::new(HashMap::new()),
+            sessions: Mutex::new(HashMap::new()),
+        })
+    }
+
+    #[actix_web::test]
+    async fn status_needs_a_session_and_callback_needs_the_issued_state() {
+        let app = test::init_service(
+            App::new()
+                .app_data(state())
+                .wrap(SessionMiddleware::new(CookieSessionStore::default(), cookie::Key::generate()))
+                .route("/auth/google", web::get().to(google_auth))
+                .route("/auth/google/callback", web::get().to(google_callback))
+                .route("/api/v1/status", web::get().to(api_status)),
+        )
+        .await;
+
+        let status = test::TestRequest::get().uri("/api/v1/status").to_request();
+        assert_eq!(test::call_service(&app, status).await.status(), StatusCode::UNAUTHORIZED);
+
+        let start = test::TestRequest::get().uri("/auth/google").to_request();
+        let started = test::call_service(&app, start).await;
+        let cookie = started.response().cookies().next().expect("session cookie").into_owned();
+        let forged = test::TestRequest::get()
+            .uri("/auth/google/callback?code=x&state=forged")
+            .cookie(cookie)
+            .to_request();
+        assert_eq!(test::call_service(&app, forged).await.status(), StatusCode::UNAUTHORIZED);
+    }
+
+    #[::core::prelude::v1::test]
+    fn terminal_assignment_is_exact_and_markup_is_escaped() {
+        assert_eq!(terminal_for("oveshen.govender@gmail.com"), "ove");
+        assert_eq!(terminal_for("love@example.com"), "default");
+        assert_eq!(escape_html(r#"<b a="'&">"#), "&lt;b a=&quot;&#39;&amp;&quot;&gt;");
+    }
 }

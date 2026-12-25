@@ -5,6 +5,8 @@
 
 set -e
 
+: "${FOUNDERS_PASSWORD:?set FOUNDERS_PASSWORD}"
+
 # Configuration from deployment
 NAMESPACE="warp-speed-founders"
 DOMAIN="${1:-founders.warp-speed.omega}"
@@ -49,8 +51,11 @@ RYAN_IP="15.204.28.65"
 TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
 
 # Create email directory
+# The HTML embeds the live password: keep it readable by the operator only.
+umask 077
 mkdir -p emails
 cd emails
+rm -f ove_terminal_access.html ryan_terminal_access.html
 
 # Generate Ove's personalized email
 cat > ove_terminal_access.html << EOF
@@ -373,7 +378,7 @@ cat > ove_terminal_access.html << EOF
             <h3>🔐 Authentication Credentials</h3>
             <p style="color: #ddd; margin: 10px 0;">
                 Username: <code>founders</code><br>
-                Password: <code>omega2024</code>
+                Password: <code>${FOUNDERS_PASSWORD}</code>
             </p>
         </div>
 
@@ -754,7 +759,7 @@ cat > ryan_terminal_access.html << EOF
             <h3>🔐 Authentication Credentials</h3>
             <p style="color: #ddd; margin: 10px 0;">
                 Username: <code>founders</code><br>
-                Password: <code>omega2024</code>
+                Password: <code>${FOUNDERS_PASSWORD}</code>
             </p>
         </div>
 

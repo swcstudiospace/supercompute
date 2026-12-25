@@ -175,7 +175,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         
         <div class="auth-info">
             <h3>🔐 Authentication</h3>
-            <p>Username: <code>founders</code> | Password: <code>omega2024</code></p>
+            <p>Username: <code>founders</code> | Password: provided separately</p>
         </div>
         
         <div class="terminals">

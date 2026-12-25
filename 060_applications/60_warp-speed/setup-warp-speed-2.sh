@@ -30,9 +30,11 @@ export INFERENCE_MODEL="qwen2.5:latest"
 # Database connections (shared with VM1)
 export DRAGONFLY_URL="redis://localhost:6379/1"  # Different DB index
 export SPACETIME_URL="http://localhost:3000"
-export TIMESCALE_URL="postgresql://quantum:omega_consciousness_2025@localhost:5432/warpspeed"
-export PGVECTOR_URL="postgresql://quantum:omega_consciousness_2025@localhost:5433/warpvector"
-export MONGODB_URL="mongodb://warpspeed_app:quantum_app_2025@localhost:27017/warpspeed"
+: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}"
+: "${WARPSPEED_APP_PASSWORD:?set WARPSPEED_APP_PASSWORD}"
+export TIMESCALE_URL="postgresql://quantum:${POSTGRES_PASSWORD}@localhost:5432/warpspeed"
+export PGVECTOR_URL="postgresql://quantum:${POSTGRES_PASSWORD}@localhost:5433/warpvector"
+export MONGODB_URL="mongodb://warpspeed_app:${WARPSPEED_APP_PASSWORD}@localhost:27017/warpspeed"
 
 # CUDA configuration for GPU 1
 export CUDA_VISIBLE_DEVICES=1

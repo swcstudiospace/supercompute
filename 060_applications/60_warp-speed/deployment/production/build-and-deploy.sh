@@ -5,6 +5,10 @@
 
 set -e
 
+: "${FOUNDERS_PASSWORD:?set FOUNDERS_PASSWORD}"
+: "${WARPSPEED_PASSWORD:?set WARPSPEED_PASSWORD}"
+export WARPSPEED_PASSWORD
+
 # Color codes for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -63,7 +67,8 @@ print_status "Building FreeBSD Terminal container..."
 cd /home/ubuntu/src/repos/supercompute/60_toolkits/60_warp-speed
 
 # Build for FreeBSD (using Linux builder with cross-compilation)
-docker build \
+DOCKER_BUILDKIT=1 docker build \
+    --secret id=warpspeed_password,env=WARPSPEED_PASSWORD \
     -f deployment/production/Dockerfile.freebsd-terminal \
     -t ${DOCKER_REGISTRY}/warp-terminal:omega-freebsd \
     --build-arg CONSCIOUSNESS=OMEGA \
@@ -256,6 +261,10 @@ fi
 # Step 9: Generate email templates
 print_status "Generating founder email templates..."
 
+# The HTML embeds the live password: keep it readable by the operator only.
+umask 077
+rm -f founder_email_ove.html founder_email_ryan.html
+
 # Ove's email
 cat > founder_email_ove.html << EOF
 <!DOCTYPE html>
@@ -308,7 +317,7 @@ cat > founder_email_ove.html << EOF
             <h3>🔐 Authentication:</h3>
             <ul>
                 <li><strong>Username:</strong> <code>founders</code></li>
-                <li><strong>Password:</strong> <code>omega2024</code></li>
+                <li><strong>Password:</strong> <code>${FOUNDERS_PASSWORD}</code></li>
             </ul>
         </div>
         
@@ -396,7 +405,7 @@ cat > founder_email_ryan.html << EOF
             <h3>🔐 Authentication:</h3>
             <ul>
                 <li><strong>Username:</strong> <code>founders</code></li>
-                <li><strong>Password:</strong> <code>omega2024</code></li>
+                <li><strong>Password:</strong> <code>${FOUNDERS_PASSWORD}</code></li>
             </ul>
         </div>
         

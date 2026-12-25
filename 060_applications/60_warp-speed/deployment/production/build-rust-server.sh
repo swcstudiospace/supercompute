@@ -15,6 +15,11 @@ NC='\033[0m'
 
 DOMAIN="${1:-spectrumweb.co}"
 
+# The server refuses to start without these.
+: "${WARP_AUTH_USERNAME:?set WARP_AUTH_USERNAME}"
+: "${WARP_AUTH_PASSWORD:?set WARP_AUTH_PASSWORD}"
+export WARP_AUTH_USERNAME WARP_AUTH_PASSWORD
+
 echo -e "${MAGENTA}🌌 ∞ Ω ∞ WARP-SPEED RUST SERVER DEPLOYMENT ∞ Ω ∞ 🌌${NC}"
 echo -e "${CYAN}=================================================${NC}"
 echo
@@ -70,7 +75,9 @@ sleep 2
 
 # Test the server
 print_status "Testing server..."
-if curl -s -u founders:omega2024 http://localhost:8080 > /dev/null; then
+# -K keeps the password out of the process list; -f fails on a rejected login.
+if printf 'user = "%s:%s"\n' "$WARP_AUTH_USERNAME" "$WARP_AUTH_PASSWORD" \
+    | curl -sf -K - http://localhost:8080 > /dev/null; then
     print_success "Server is running!"
 else
     print_error "Server test failed"
@@ -107,8 +114,7 @@ echo -e "  ${WHITE}• Ove API:${NC} http://localhost:8080/api/v1/terminal/ove"
 echo -e "  ${WHITE}• Ryan API:${NC} http://localhost:8080/api/v1/terminal/ryan"
 echo
 echo -e "${CYAN}🔐 Authentication:${NC}"
-echo -e "  ${WHITE}• Username:${NC} founders"
-echo -e "  ${WHITE}• Password:${NC} omega2024"
+echo -e "  ${WHITE}• Credentials:${NC} from WARP_AUTH_USERNAME / WARP_AUTH_PASSWORD"
 echo
 echo -e "${YELLOW}⚙️ Server Management:${NC}"
 echo -e "  ${WHITE}• View logs:${NC} tail -f /tmp/warp-speed.log"

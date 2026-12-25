@@ -26,6 +26,10 @@ echo -e "  • Ryan: ${GREEN}${RYAN_EMAIL}${NC}"
 echo -e "  • Studio: ${YELLOW}${STUDIO_NAME}${NC}"
 echo
 
+# The .eml copies embed the live password: keep them readable by the operator only.
+umask 077
+rm -f emails/*.eml
+
 # Generate the emails first
 echo -e "${CYAN}Generating personalized emails...${NC}"
 ./generate-founder-emails.sh

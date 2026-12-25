@@ -103,7 +103,12 @@ SELECT add_retention_policy('quantum_metrics.consciousness_states', INTERVAL '30
 SELECT add_retention_policy('quantum_metrics.training_metrics', INTERVAL '90 days');
 
 -- Create user for application access
-CREATE USER warpspeed_app WITH PASSWORD 'quantum_app_2025';
+\getenv app_password WARPSPEED_APP_PASSWORD
+\if :{?app_password}
+\else
+  DO $$ BEGIN RAISE EXCEPTION 'WARPSPEED_APP_PASSWORD must be set'; END $$;
+\endif
+CREATE USER warpspeed_app WITH PASSWORD :'app_password';
 GRANT USAGE ON SCHEMA quantum_metrics TO warpspeed_app;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA quantum_metrics TO warpspeed_app;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA quantum_metrics TO warpspeed_app;

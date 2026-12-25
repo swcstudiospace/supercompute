@@ -126,6 +126,14 @@ cargo test
 cargo doc --open
 ```
 
+The task scheduler is a standalone crate (Rust 1.89+). It persists every task as a phase node
+(`proposed`, `active`, `held`, `landed`) in an append-only log; failed, timed-out, cancelled and
+interrupted tasks are held until reproposed.
+
+```bash
+cargo test --manifest-path task-scheduler/Cargo.toml  # from rust-engine/
+```
+
 ## Integration with Supercompute Modules
 
 ### Module Mapping
